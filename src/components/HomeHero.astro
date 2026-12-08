@@ -26,10 +26,10 @@ const editions = [
           <h2>{copy.slides[index].title.map(line => <span>{line}</span>)}</h2>
           <p>{copy.slides[index].intro}</p>
         </div>
-        <a class="explore" href={getLocalizedPath("/kollektionen/", lang)}><span aria-hidden="true">→</span>{copy.discover}</a>
+        <a class="explore" href={getLocalizedPath("/kollektionen/", lang)}><span aria-hidden="true">→</span><span class="link-label">{copy.discover}</span></a>
         <a class="feature" href={shop + item.slug + "/"}>
           <img alt="" src={`${assets}/${item.thumbnail}.webp`} width="106" height="106" />
-          <span><strong>{item.label}</strong><small>{copy.detail} ↗</small></span>
+          <span><strong class="link-label">{item.label}</strong><small>{copy.detail} <span aria-hidden="true">↗</span></small></span>
         </a>
       </div>
     </div>
@@ -51,13 +51,12 @@ const editions = [
   .hero-text p { max-width: 34ch; font-size: clamp(1.02rem,1.35vw,1.4rem); line-height: 1.4; margin-top: 25px; }
   .explore, .feature { text-decoration: none; align-self: end; display: inline-flex; gap: .75em; align-items: center; width: fit-content; }
   .explore { min-height: 44px; font-size: .96rem; font-weight: 600; }
-  .explore span { font-size: 1.2em; }
+  .explore [aria-hidden] { font-size: 1.2em; }
   .feature { text-shadow: 0 1px 5px #29261d; background: rgba(37,34,26,.58); padding-right: 14px; }
   .feature img { width: clamp(64px,6.6vw,106px); height: auto; aspect-ratio: 1; object-fit: cover; }
   .feature strong,.feature small { display: block; }
   .feature strong { font-size: .95rem; }
   .feature small { margin-top: .3em; font-size: .77rem; }
-  .feature:hover strong,.explore:hover { text-decoration: underline; text-underline-offset: .3em; }
   .dots { position: absolute; top: 50%; right: max(2%,calc((100% - 1670px)/2)); transform: translateY(-50%); display: grid; }
   .dots button { display: grid; place-items:center; width: 34px; height: 30px; cursor:pointer; }
   .dots span { width: 9px; height: 9px; border: 1px solid white; box-shadow: 0 0 1px 1px #615e54; border-radius: 50%; }

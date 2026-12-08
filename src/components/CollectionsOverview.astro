@@ -40,7 +40,7 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
             <article class="range" id={range.id} aria-labelledby={`${range.id}-title`}>
               <a class="range-top" href={shop + (range.shop ?? range.id) + "/"} aria-labelledby={`${range.id}-title`}>
                 <img src={range.image ?? `/images/kollektionen/${range.id}.webp`} width="720" height="576" loading="lazy" decoding="async" alt={range.alt[lang]} />
-                <h3 id={`${range.id}-title`}>{range.name}<span aria-hidden="true">↗</span></h3>
+                <h3 id={`${range.id}-title`}><span class="link-label">{range.name}</span><span aria-hidden="true">↗</span></h3>
               </a>
               <p>{range.description[lang]}</p>
             </article>
@@ -52,7 +52,7 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
     <section class="further" id="weitere" aria-labelledby="further-title">
       <h2 id="further-title">{copy.further}</h2>
       <ul>
-        {furtherRanges.map(range => <li><a href={shop + range.id + "/"}>{range.name} <span aria-hidden="true">↗</span></a></li>)}
+        {furtherRanges.map(range => <li><a href={shop + range.id + "/"}><span class="link-label">{range.name}</span> <span aria-hidden="true">↗</span></a></li>)}
       </ul>
     </section>
   </div>
@@ -74,7 +74,7 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
   .hero-links a, .contents a { display: inline-flex; gap: .55em; align-items: center; min-height: 44px; font-weight: 600; font-size: .94rem; }
   .hero-links a { text-decoration: underline; text-underline-offset: .24em; }
   .hero-links a:last-child { font-size: .82rem; }
-  a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: .24em; }
+  .contents a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .24em; }
   .contents { display: flex; flex-wrap: wrap; column-gap: clamp(24px, 3vw, 56px); padding-block: 12px; border-bottom: 1px solid #c8c4b8; }
   .contents a { font-size: .9rem; }
   .range-section, .further { padding-block: clamp(48px, 5.2vw, 88px); border-bottom: 1px solid #c8c4b8; }
@@ -86,7 +86,7 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
   .range-top { display: block; text-decoration: none; }
   .range-top img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; }
   h3 { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-top: 14px; letter-spacing: -.035em; font-size: clamp(1.25rem, 1.55vw, 1.75rem); line-height: 1.12; }
-  h3 span { font-size: .8em; font-weight: 500; }
+  h3 [aria-hidden] { font-size: .8em; font-weight: 500; }
   .range p { max-width: 47ch; margin-top: 8px; font-size: 1rem; }
   .further { display: grid; grid-template-columns: .9fr 1.1fr; gap: 8%; }
   .further h2 { max-width: 14ch; }

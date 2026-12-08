@@ -21,7 +21,7 @@ const details = [
   <section id="kollektionen" class="frame collections" aria-labelledby="collections-title">
     <div class="section-top">
       <h2 id="collections-title">{copy.collections}</h2>
-      <a class="quiet-link" href={getLocalizedPath("/kollektionen/", lang)}>{copy.all} <span aria-hidden="true">→</span></a>
+      <a class="quiet-link" href={getLocalizedPath("/kollektionen/", lang)}><span class="link-label">{copy.all}</span> <span aria-hidden="true">→</span></a>
     </div>
     <div class="cards">
       {collections.map((name,i) => (
@@ -42,7 +42,7 @@ const details = [
       <div>
         <h2 id="story-title">{copy.heritageTitle}</h2>
         <p>{copy.heritageText}</p>
-        <a class="quiet-link" href={getLocalizedPath("/ueber-die-marke/", lang)}>{copy.storyLink} <span aria-hidden="true">→</span></a>
+        <a class="quiet-link" href={getLocalizedPath("/ueber-die-marke/", lang)}><span class="link-label">{copy.storyLink}</span> <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <img class="craft" src={`${images}/handwerk.webp`} alt={lang === "de" ? "Zwei Hände prüfen ein Porzellangefäß mit einem Messschieber." : "A porcelain vessel is measured by hand with a caliper."} width="829" height="1173" loading="lazy" />
@@ -73,7 +73,7 @@ const details = [
       <p class="label">{copy.contactLabel}</p>
       <h2 id="contact-title">{copy.contactTitle}</h2>
       <p>{copy.contactText}</p>
-      <a class="quiet-link" href={`mailto:${CONTACT_EMAIL}`}>{copy.contactAction} <span aria-hidden="true">↗</span></a>
+      <a class="quiet-link" href={`mailto:${CONTACT_EMAIL}`}><span class="link-label">{copy.contactAction}</span> <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 </div>
@@ -85,8 +85,9 @@ const details = [
   h2 { font-size: clamp(2.15rem,3.8vw,4.4rem); }
   p { margin: 0; line-height: 1.48; }
   .section-top { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: clamp(20px,3vw,44px); }
-  .quiet-link { display: inline-flex; align-items: center; gap: .6em; min-height: 42px; font-size: .94rem; font-weight: 600; text-decoration: underline; text-underline-offset: .28em; }
-  .quiet-link:hover,.object:hover strong { text-decoration-thickness: 2px; }
+  .quiet-link { display: inline-flex; align-items: center; gap: .6em; min-height: 42px; font-size: .94rem; font-weight: 600; }
+  .quiet-link .link-label { text-decoration-line: underline; }
+  .quiet-link:is(:hover, :focus-visible) .link-label,.object:hover strong { text-decoration-thickness: 2px; }
   .collections,.live-feed { padding-block: clamp(54px,7vw,118px); }
   .cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(14px,2.55vw,45px); }
   .card,.object { color: inherit; text-decoration: none; }
