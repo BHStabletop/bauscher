@@ -33,15 +33,6 @@ const details = [
     <img class="performance-photo" src={`${images}/edge-stapel.webp`} alt={copy.performanceAlt} width="1000" height="979" loading="lazy" />
   </section>
 
-  <section id="herkunft" class="frame story" aria-labelledby="story-title">
-    <div class="story-copy">
-      <h2 id="story-title">{copy.heritageTitle}</h2>
-      <p>{copy.heritageText}</p>
-      <a class="quiet-link" href={getLocalizedPath("/ueber-die-marke/", lang)}><span class="link-label">{copy.storyLink}</span> <span aria-hidden="true">→</span></a>
-    </div>
-    <img class="craft" src={`${images}/handwerk.webp`} alt={brand[lang].qualityAlt} width="829" height="1173" loading="lazy" />
-  </section>
-
   <section id="vorteile" class="benefits" aria-labelledby="benefits-title">
     <div class="frame">
       <h2 id="benefits-title">{copy.benefitsTitle}</h2>
@@ -128,6 +119,15 @@ const details = [
     ))}
   </section>
 
+  <section id="herkunft" class="frame story" aria-labelledby="story-title">
+    <div class="story-copy">
+      <h2 id="story-title">{copy.heritageTitle}</h2>
+      <p>{copy.heritageText}</p>
+      <a class="quiet-link" href={getLocalizedPath("/ueber-die-marke/", lang)}><span class="link-label">{copy.storyLink}</span> <span aria-hidden="true">→</span></a>
+    </div>
+    <img class="craft" src={`${images}/handwerk.webp`} alt={brand[lang].qualityAlt} width="829" height="1173" loading="lazy" />
+  </section>
+
   <section id="instagram" class="live-feed" aria-labelledby="instagram-title">
     <div class="frame">
       <div class="section-top">
@@ -172,7 +172,7 @@ const details = [
   .performance-photo { width: 100%; height: auto; }
   .performance p { max-width: 45ch; margin-block: 20px 0; }
   .performance p + p { margin-top: 12px; }
-  .performance + .story { padding-top: 0; }
+  .editorial + .story { padding-top: 0; }
   .craft { width: 100%; aspect-ratio: 1.58; height: auto; object-fit: cover; object-position: 54% 60%; }
   .benefits { background: var(--color-usp); }
   .benefits .frame { padding-block: clamp(50px, 5.6vw, 94px); }
