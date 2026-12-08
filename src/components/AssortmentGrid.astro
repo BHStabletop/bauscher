@@ -6,14 +6,13 @@ interface Item {
   image: string;
   alt: string;
   description: string;
-  einsatz?: string[];
 }
 interface Props { items: Item[]; compact?: boolean }
 const { items, compact = false } = Astro.props;
 ---
 <div class:list={["ranges", { "service-ranges": compact }]}>
   {items.map(item => (
-    <article class="range" id={item.id} data-einsatz={item.einsatz?.join(" ")} aria-labelledby={`${item.id}-title`}>
+    <article class="range" id={item.id} aria-labelledby={`${item.id}-title`}>
       <a class="range-top" href={item.href} aria-labelledby={`${item.id}-title`}>
         <img src={item.image} width="720" height="576" loading="lazy" decoding="async" alt={item.alt} />
         <h3 id={`${item.id}-title`}><span class="link-label">{item.name}</span><span aria-hidden="true">↗</span></h3>

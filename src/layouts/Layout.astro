@@ -30,7 +30,6 @@ const contactHref = page === "brand" ? "#kontakt" : getLocalizedPath("/#kontakt"
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/png" href={catalog ? "/images/startseite/marke.png" : "/favicon.png"} />
-    {page === "collections" && <link rel="canonical" href={new URL(getLocalizedPath("/kollektionen/", lang), Astro.site)} />}
     <meta name="robots" content="noindex" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />

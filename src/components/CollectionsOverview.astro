@@ -2,16 +2,13 @@
 import AssortmentGrid from "./AssortmentGrid.astro";
 import AssortmentHero from "./AssortmentHero.astro";
 import { groups, furtherRanges, overview } from "../data/overview";
-import { settingCopy, settings, settingKeys } from "../data/settings";
-import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
+import { getLangFromUrl } from "../i18n/ui";
 
 const lang = getLangFromUrl(Astro.url);
 const copy = overview[lang];
-const filterCopy = settingCopy[lang];
-const total = groups.reduce((sum, group) => sum + group.ranges.length, furtherRanges.length);
 const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/bauscher/`;
 ---
-<article class="overview" data-collections>
+<article class="overview">
   <AssortmentHero title={copy.title} intro={copy.intro} image="/images/kollektionen/rays-am-tisch.webp"
     srcset="/images/kollektionen/rays-am-tisch-klein.webp 690w, /images/kollektionen/rays-am-tisch.webp 1245w"
     width={1245} height={1759} alt={copy.heroAlt}>
@@ -20,41 +17,29 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
   </AssortmentHero>
 
   <div class="frame">
-    <div id="uebersicht" class="filter-panel">
-      <div class="filter-buttons" role="group" aria-label={filterCopy.filter} data-setting-filter hidden>
-        <button type="button" value="alle" aria-pressed="true">{filterCopy.reset}</button>
-        {settingKeys.map(key => <button type="button" value={key} aria-pressed="false">{settings[key][lang].name}</button>)}
-      </div>
-      <div class="results">
-        <h2 data-results-heading>{filterCopy.all}</h2>
-        <p data-results-count aria-live="polite" aria-atomic="true">{total} {filterCopy.plural}</p>
-      </div>
-      <p data-empty-results hidden>{filterCopy.empty} <a href={getLocalizedPath("/#kontakt", lang)}>{filterCopy.contact}</a></p>
-    </div>
-    <nav class="contents" aria-label={copy.navigation}>
+    <nav id="uebersicht" class="contents" aria-label={copy.navigation}>
       {groups.map(group => <a href={`#${group.id}`}>{group.title[lang]}</a>)}
       <a href="#weitere">{copy.further}</a>
     </nav>
 
     {groups.map(group => (
-      <section id={group.id} class="range-section" data-range-group aria-labelledby={`${group.id}-title`}>
+      <section id={group.id} class="range-section" aria-labelledby={`${group.id}-title`}>
         <div class="section-head">
           <h2 id={`${group.id}-title`}>{group.title[lang]}</h2>
           <p>{group.intro[lang]}</p>
         </div>
         <AssortmentGrid items={group.ranges.map(range => ({
-          id: range.id, name: range.name, einsatz: range.einsatz,
-          href: (range.care ? shop.replace("/bauscher/", "/bauscher-care/") : shop) + (range.shop ?? range.id) + "/",
+          id: range.id, name: range.name, href: shop + (range.shop ?? range.id) + "/",
           image: range.image ?? `/images/kollektionen/${range.id}.webp`,
           alt: range.alt[lang], description: range.description[lang],
         }))} compact={group.id === "buffet-service"} />
       </section>
     ))}
 
-    <section class="further" id="weitere" data-range-group aria-labelledby="further-title">
+    <section class="further" id="weitere" aria-labelledby="further-title">
       <h2 id="further-title">{copy.further}</h2>
       <ul>
-        {furtherRanges.map(range => <li data-einsatz={range.einsatz.join(" ")}><a href={shop + range.id + "/"}><span class="link-label">{range.name}</span> <span aria-hidden="true">↗</span></a></li>)}
+        {furtherRanges.map(range => <li><a href={shop + range.id + "/"}><span class="link-label">{range.name}</span> <span aria-hidden="true">↗</span></a></li>)}
       </ul>
     </section>
   </div>
@@ -65,16 +50,6 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
   .frame { width: min(100%, 1680px); margin-inline: auto; padding-inline: var(--inset); }
   h2 { margin: 0; }
   p { margin: 0; }
-  .filter-panel { padding-top: clamp(32px, 4vw, 64px); }
-  .filter-buttons { display: flex; flex-wrap: wrap; gap: 6px clamp(8px, 1.4vw, 24px); }
-  .filter-buttons button { min-height: 44px; padding: 6px 4px; background: transparent; color: inherit; border: 0; border-bottom: 2px solid transparent; font: inherit; font-size: .98rem; cursor: pointer; }
-  .filter-buttons button[aria-pressed="true"] { border-color: currentColor; font-weight: 650; }
-  .filter-buttons button:hover { text-decoration: underline; text-underline-offset: .25em; }
-  .results { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .6rem 2rem; margin-block: clamp(22px, 3vw, 42px) 12px; }
-  .results h2 { font-size: clamp(1.6rem, 3vw, 2.8rem); overflow-wrap: anywhere; hyphens: auto; }
-  .results p, [data-empty-results] { font-size: var(--type-body); }
-  [data-empty-results] a { text-decoration: underline; }
-  .overview :global([hidden]) { display: none !important; }
   .contents a { display: inline-flex; gap: .55em; align-items: center; min-height: 44px; font-weight: 600; font-size: .94rem; }
   .contents a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .24em; }
   .contents { display: flex; flex-wrap: wrap; column-gap: clamp(24px, 3vw, 56px); padding-block: 12px; border-bottom: 1px solid #c8c4b8; }
@@ -94,7 +69,3 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
     .further ul { margin-top: 12px; }
   }
 </style>
-
-<script>
-  import "../scripts/collectionFilter";
-</script>

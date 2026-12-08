@@ -3,7 +3,6 @@ import { getLangFromUrl, getLocalizedPath, useTranslations } from "../i18n/ui";
 import { CONTACT_EMAIL, INSTAGRAM_URL } from "../consts";
 import { brand } from "../data/brand";
 import { home } from "../data/home";
-import SettingsEntry from "./SettingsEntry.astro";
 import HomeHero from "./HomeHero.astro";
 import FeedWall from "./FeedWall.astro";
 
@@ -26,7 +25,6 @@ const details = [
 ---
 <div class="catalog-home">
   <HomeHero {lang} />
-  <SettingsEntry {lang} />
   <section id="lasting-performance" class="frame story performance" aria-labelledby="performance-title">
     <div>
       <h2 id="performance-title">{copy.performanceTitle}</h2>
