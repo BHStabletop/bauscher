@@ -1,0 +1,60 @@
+---
+import type { Lang } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const settings = [
+  {
+    image: "/images/kollektionen/maitre.webp",
+    de: { name: "Hotellerie", text: "Morgens am Frühstücksbuffet, abends auf der eingedeckten Banketttafel.", alt: "Ein gedeckter Tisch mit MAÎTRE-Tellern und Weingläsern." },
+    en: { name: "Hotels", text: "From the morning breakfast buffet to the evening banquet.", alt: "A table set with MAÎTRE plates and wine glasses." },
+  },
+  {
+    image: "/images/einsatzbereiche/restaurant.webp",
+    de: { name: "Restaurant", text: "Beim Anrichten bleibt Platz für Beilagen, Kräuter und Sauce.", alt: "Hände richten ein Gericht auf einem weißen Teller an." },
+    en: { name: "Restaurants", text: "Room on the plate for garnishes, fresh herbs and sauce.", alt: "Hands adding the finishing touches to a dish on a white plate." },
+  },
+  {
+    image: "/images/einsatzbereiche/airflow-tablett.webp",
+    de: { name: "Gemeinschaftsverpflegung", text: "Teller, Schale und Becher passen gemeinsam auf ein Tablett.", alt: "Ein Tablett mit AIRFLOW-Geschirr, Brot, Aufschnitt und einem Becher." },
+    en: { name: "Contract catering", text: "Plate, bowl and mug fit together on one meal tray.", alt: "A meal tray with AIRFLOW tableware, bread, cold cuts and a mug." },
+  },
+  {
+    image: "/images/einsatzbereiche/systemgastronomie.webp",
+    de: { name: "Systemgastronomie", text: "Für dasselbe Gericht steht an jedem Standort dieselbe Schale bereit.", alt: "Eine gefüllte EDGE-Schale mit GRADIENT-Dekor neben einem Becher." },
+    en: { name: "Chain restaurants", text: "Every branch serves the same dish in the same bowl.", alt: "Food served in an EDGE bowl with GRADIENT decoration beside a beaker." },
+  },
+];
+---
+<section id="einsatzbereiche" aria-labelledby="settings-title">
+  <h2 id="settings-title">{lang === "de" ? "Einsatzgebiete" : "Service settings"}</h2>
+  <ul>
+    {settings.map(setting => (
+      <li>
+        <img src={setting.image} alt={setting[lang].alt} width="600" height="750" loading="lazy" decoding="async" />
+        <h3>{setting[lang].name}</h3>
+        <p>{setting[lang].text}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  section { width: min(100%, 1680px); margin-inline: auto; padding: 0 var(--inset) clamp(64px, 7.5vw, 126px); }
+  h2 { margin: 0 0 clamp(24px, 3vw, 46px); }
+  ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(16px, 1.9vw, 32px); list-style: none; margin: 0; padding: 0; }
+  li { min-width: 0; display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+  img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  h3 { margin: 14px 0 7px; font-size: clamp(1.05rem, 1.55vw, 1.75rem); line-height: 1.15; hyphens: auto; overflow-wrap: anywhere; }
+  p { margin: 0; font-size: var(--type-body); line-height: 1.5; }
+  @media (max-width: 1023px) {
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    li:nth-child(n+3) img { margin-top: 26px; }
+    img { aspect-ratio: 4 / 3; }
+    h3 { font-size: clamp(1rem, 2.8vw, 1.5rem); }
+  }
+  @media (max-width: 670px) {
+    ul { column-gap: 14px; }
+    p { font-size: .93rem; }
+  }
+</style>
