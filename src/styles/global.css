@@ -13,14 +13,14 @@
 }
 
 :root {
-  /* Bauscher catalogue 2027: white pages and grey-green section backgrounds. */
+  /* Catalogue palette: black and white throughout, grey-green reserved for the homepage USPs. */
   --color-ground: #ffffff;
-  --color-surface: #babeb5;
-  --color-text: #202019;
-  --color-text-muted: #50534c;
-  --color-accent: #8a1c2b; /* PLATZHALTER */
+  --color-usp: #babeb5;
+  --color-text: #000000;
+  --color-text-muted: #505050;
+  --color-accent: var(--color-text);
   --color-accent-contrast: #ffffff;
-  --color-rule: #b7bab1;
+  --color-rule: #b9b9b9;
   --color-placeholder: #d9d9d9;
 
   --font-sans-stack:
@@ -224,7 +224,6 @@ a:is(:hover, :focus-visible) .link-label { text-decoration-line: underline; }
 body.catalog-edition {
   --inset: clamp(20px, 8.2vw, 138px);
   --font-sans-stack: "Helvetica Neue", Arial, sans-serif;
-  --color-accent: #37372f;
   font-family: var(--font-sans-stack);
 }
 body.catalog-edition .pg-footer {

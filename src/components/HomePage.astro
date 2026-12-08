@@ -3,6 +3,7 @@ import { getLangFromUrl, getLocalizedPath, useTranslations } from "../i18n/ui";
 import { CONTACT_EMAIL, INSTAGRAM_URL } from "../consts";
 import { brand } from "../data/brand";
 import { home } from "../data/home";
+import SettingsEntry from "./SettingsEntry.astro";
 import HomeHero from "./HomeHero.astro";
 import FeedWall from "./FeedWall.astro";
 
@@ -25,6 +26,7 @@ const details = [
 ---
 <div class="catalog-home">
   <HomeHero {lang} />
+  <SettingsEntry {lang} />
   <section id="lasting-performance" class="frame story performance" aria-labelledby="performance-title">
     <div>
       <h2 id="performance-title">{copy.performanceTitle}</h2>
@@ -164,7 +166,7 @@ const details = [
   .card-image:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,rgba(32,29,23,.66), transparent 61%); }
   .card-image img { width: 100%; aspect-ratio: .77; height: auto; object-fit: cover; transition: transform .35s ease; }
   .card:hover img { transform: scale(1.025); }
-  .card h3 { position: absolute; z-index: 1; inset: 14% 12px auto; color: #fffdf5; text-align: center; font-size: clamp(1.2rem,2.7vw,3rem); }
+  .card h3 { position: absolute; z-index: 1; inset: 14% 12px auto; color: #fff; text-align: center; font-size: clamp(1.2rem,2.7vw,3rem); }
   .card p { font-size: clamp(.85rem,1.08vw,1.05rem); margin-top: 12px; }
   .story { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 9%; }
   .story h2 { max-width: 13ch; }
@@ -174,7 +176,7 @@ const details = [
   .performance p + p { margin-top: 12px; }
   .performance + .story { padding-top: 0; }
   .craft { width: 100%; aspect-ratio: 1.58; height: auto; object-fit: cover; object-position: 54% 60%; }
-  .benefits { background: var(--color-surface); }
+  .benefits { background: var(--color-usp); }
   .benefits .frame { padding-block: clamp(50px, 5.6vw, 94px); }
   .benefits ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 72px); margin: clamp(28px, 3.2vw, 52px) 0 0; padding: 0; list-style: none; }
   .benefit-icon { display: block; width: 48px; height: 48px; margin-bottom: 16px; }
@@ -189,7 +191,7 @@ const details = [
   .news-item:nth-child(2) img { aspect-ratio: 1.2; object-position: 50% 63%; }
   .news-item h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-block: 14px 8px; font-size: var(--type-product); }
   .news-item h3 [aria-hidden] { font-size: .73em; font-weight: 500; }
-  .references { background: var(--color-surface); }
+  .references { background: var(--color-text); color: var(--color-ground); }
   .references-inner { display: grid; grid-template-columns: .9fr 1.1fr; gap: 9%; align-items: center; }
   .references h2 { max-width: 12ch; }
   .reference-photo p { max-width: 46ch; margin: 14px 0 0; font-size: var(--type-body); }
@@ -212,17 +214,17 @@ const details = [
   .object-2 img { aspect-ratio: .84; }
   .object-3 { grid-column: 1; grid-row: 3; width: 67%; justify-self: center; padding-top: 9%; }
   .object-3 img { aspect-ratio: 1.05; }
-  .live-feed { background: var(--color-surface); }
-  .contact { isolation: isolate; position: relative; color: #fffdf5; background: #2a2a25; }
+  .live-feed { background: var(--color-ground); }
+  .contact { isolation: isolate; position: relative; color: #fff; background: #000; }
   .contact-photo,.contact:after { position: absolute; inset: 0; width: 100%; height: 100%; }
   .contact-photo { z-index: -2; inset-inline: auto 0; width: 64%; object-fit: cover; object-position: 55% 40%; }
-  .contact:after { content: ""; z-index: -1; background: linear-gradient(90deg,#2a2a25 36%,rgba(42,42,37,.9) 43%,rgba(25,23,19,.14) 83%); }
+  .contact:after { content: ""; z-index: -1; background: linear-gradient(90deg,#000 36%,rgba(0,0,0,.9) 43%,rgba(0,0,0,.14) 83%); }
   .contact h2 { font-size: var(--type-contact); max-width: 12ch; margin-bottom: 16px; }
   .contact h2 + p { max-width: 35ch; font-size: 1.05rem; }
   .contact a { margin-top: 18px; }
   @media(max-width: 670px) {
     .contact-photo { width: 100%; }
-    .contact:after { background: linear-gradient(90deg,rgba(25,23,19,.92),rgba(25,23,19,.55)); }
+    .contact:after { background: linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.55)); }
     .section-top { flex-wrap: wrap; gap: 4px 16px; }
     .cards { display: flex; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
     .card { flex: 0 0 76%; scroll-snap-align: start; }

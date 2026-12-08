@@ -109,9 +109,9 @@ const copy = brand[lang];
   .frame { width: min(100%, 1680px); margin-inline: auto; padding-inline: var(--inset); }
   h1, h2 { margin: 0; }
   p, figure { margin: 0; }
-  .hero { position: relative; isolation: isolate; color: #fffdf6; background: #151413; }
+  .hero { position: relative; isolation: isolate; color: #fff; background: #000; }
   .hero-photo { position: absolute; z-index: -2; inset: 0 0 0 auto; width: 66%; height: 100%; object-fit: cover; object-position: 50% 49%; }
-  .hero::after { content: ""; z-index: -1; position: absolute; inset: 0; background: linear-gradient(90deg, #151413 30%, rgb(21 20 19 / 95%) 35%, transparent 68%), linear-gradient(180deg, rgb(10 9 8 / 55%), transparent 26%); }
+  .hero::after { content: ""; z-index: -1; position: absolute; inset: 0; background: linear-gradient(90deg, #000 30%, rgb(0 0 0 / 95%) 35%, transparent 68%), linear-gradient(180deg, rgb(0 0 0 / 55%), transparent 26%); }
   .hero-inner { display: grid; align-content: end; gap: clamp(16px, 1.55vw, 28px); padding-block: 108px clamp(28px, 3vw, 54px); }
   .hero-inner p { margin-top: 18px; max-width: 33ch; font-size: var(--type-intro); line-height: 1.43; }
   .story-link, .collection-link { display: inline-flex; align-items: center; gap: .65em; min-height: 44px; width: fit-content; font-size: .94rem; font-weight: 600; }
@@ -126,7 +126,7 @@ const copy = brand[lang];
   .label { margin-bottom: .5rem; font-size: .88rem; font-weight: 600; }
   figure img { width: 100%; height: auto; }
   figcaption { margin-top: 9px; color: #57564d; font-size: .82rem; }
-  .kiln { background: var(--color-surface); padding-block: clamp(36px, 5.3vw, 90px); }
+  .kiln { background: var(--color-text); color: var(--color-ground); padding-block: clamp(36px, 5.3vw, 90px); }
   .kiln-photo { width: 100%; height: auto; aspect-ratio: 2.8; object-fit: cover; object-position: 50% 64%; }
   .kiln-copy { display: grid; grid-template-columns: 1.1fr .9fr; gap: 8%; align-items: end; margin-top: clamp(25px, 3.2vw, 56px); }
   .kiln-copy h2 { max-width: 13ch; }
@@ -140,7 +140,7 @@ const copy = brand[lang];
   .quality { align-items: center; }
   .quality img { width: 85%; aspect-ratio: 1.12; object-fit: cover; object-position: center 57%; }
   .quality h2 { max-width: 13ch; }
-  .service-notes { background: var(--color-surface); }
+  .service-notes { background: var(--color-ground); }
   .service-grid { display: grid; grid-template-columns: 1.05fr 1fr 1fr; gap: 5%; padding-block: clamp(42px, 5vw, 86px); }
   .service-grid h2 { max-width: 11ch; }
   .service-grid h3 { margin: 0 0 12px; }
@@ -151,7 +151,7 @@ const copy = brand[lang];
   .decor-pair img { aspect-ratio: 1.22; object-fit: cover; object-position: 50% 58%; }
   .decor figcaption { max-width: 47ch; color: inherit; margin-top: 14px; }
   .decor figcaption strong { display: block; margin-bottom: 5px; }
-  .brand-contact { background: var(--color-surface); }
+  .brand-contact { background: var(--color-text); color: var(--color-ground); }
   .contact-inner { display: grid; grid-template-columns: .65fr 1fr; align-items: center; gap: 10%; padding-block: clamp(42px, 5vw, 82px); }
   .contact-inner img { width: 100%; aspect-ratio: 1.25; object-fit: cover; object-position: center 45%; }
   .contact-inner h2 { max-width: 17ch; font-size: var(--type-contact); }
@@ -166,7 +166,7 @@ const copy = brand[lang];
     .decor-pair { gap: 32px; }
     .contact-inner img { aspect-ratio: 1.85; }
     .hero-photo { width: 100%; object-position: center 42%; }
-    .hero::after { background: linear-gradient(180deg, rgb(17 16 15 / 70%), transparent 32%, rgb(17 16 15 / 83%) 67%, #151413); }
+    .hero::after { background: linear-gradient(180deg, rgb(0 0 0 / 70%), transparent 32%, rgb(0 0 0 / 83%) 67%, #000); }
     .hero-inner { padding-block: 150px 19px; gap: 20px; }
     .hero-inner p { max-width: 32ch; margin-top: 16px; }
     .history, .range, .kiln-copy { grid-template-columns: 1fr; gap: 25px; }

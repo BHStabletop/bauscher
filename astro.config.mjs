@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://bauscher-redesign.pages.dev",
   i18n: {
     locales: ['de', 'en'],
     defaultLocale: 'de',
