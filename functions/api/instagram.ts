@@ -25,10 +25,30 @@ export const onRequestGet: PagesFunction<Env> = async ({ env, request }) => {
   const cached = await cache.match(cacheKey);
   if (cached?.headers.get("X-Robots-Tag") === "noindex") return cached;
 
-  if (!env.IG_ACCESS_TOKEN || !env.IG_BUSINESS_ID) {
-    return jsonResponse({ error: "not_configured", posts: [] }, 501);
-  }
+  const response = env.IG_ACCESS_TOKEN && env.IG_BUSINESS_ID
+    ? await loadAccountPosts(env)
+    : await loadPublicBauscherFeed();
+  if (response.ok) await cache.put(cacheKey, response.clone());
+  return response;
+};
 
+// The personal preview uses the same published brand feed as the original Bauscher site.
+async function loadPublicBauscherFeed(): Promise<Response> {
+  try {
+    const source = await fetch("https://bauscher.pages.dev/api/instagram");
+    if (source.ok) {
+      const feed = await source.json<{ posts?: unknown[]; hashtag?: string }>();
+      if (Array.isArray(feed.posts) && feed.hashtag === "mybauschermoment") {
+        return jsonResponse({ posts: feed.posts, hashtag: feed.hashtag }, 200, { "cache-control": "public, max-age=900" });
+      }
+    }
+  } catch {
+    // Keep an unavailable feed retryable.
+  }
+  return jsonResponse({ error: "upstream_unavailable", posts: [] }, 502);
+}
+
+async function loadAccountPosts(env: Env): Promise<Response> {
   // Only show posts tagged with this hashtag (case-insensitive).
   const hashtag = (env.IG_HASHTAG || "MyBauscherMoment").replace(/^#/, "").toLowerCase();
 
@@ -81,13 +101,11 @@ export const onRequestGet: PagesFunction<Env> = async ({ env, request }) => {
     commentsCount: m.comments_count ?? null,
   }));
 
-  const response = jsonResponse({ posts, hashtag }, 200, {
+  return jsonResponse({ posts, hashtag }, 200, {
     "cache-control": "public, max-age=900",
   });
 
-  await cache.put(cacheKey, response.clone());
-  return response;
-};
+}
 
 function jsonResponse(body: unknown, status: number, extraHeaders: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {

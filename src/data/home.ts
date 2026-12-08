@@ -27,8 +27,7 @@ export const home = {
     "contactTitle": "Porzellan für Ihren Betrieb.",
     "contactText": "Sie planen eine Erstausstattung oder möchten Ihr Sortiment ergänzen? Wir beraten Sie bei der Auswahl.",
     "contactAction": "Kontakt aufnehmen",
-    "instagramTitle": "BAUSCHER im Einsatz",
-    "heroTitle": "Porzellan für Hotels und Restaurants.",
+    "instagramTitle": "BAUSCHER auf Instagram",
     "heroIntro": "Ein letzter Löffel Sauce, dann trägt der Service das Gericht zum Gast. BAUSCHER entwickelt Porzellan für diesen Alltag.",
     "heroLink": "Unsere Geschichte",
     "newsTitle": "Neuheiten",
@@ -73,7 +72,7 @@ export const home = {
         "text": "Viele Serien lassen sich auch Jahre später um einzelne Stücke ergänzen."
       }
     ],
-    "referenceAlt": "Ein Dessert mit Sorbet auf einem weißen Teller im Restaurant & Hotel Schlossberg Thun."
+    "referenceAlt": "Weiß gedeckte Tische und violette Gläser im Gastraum des Restaurant & Hotel Schlossberg Thun."
   },
   "en": {
     "description": "Porcelain from Weiden for hotels and restaurants. Discover BAUSCHER, new tableware and projects in professional service.",
@@ -103,8 +102,7 @@ export const home = {
     "contactTitle": "Porcelain for your operation.",
     "contactText": "Planning an opening or adding to an existing range? Our team can help you choose your tableware.",
     "contactAction": "Contact our team",
-    "instagramTitle": "BAUSCHER in service",
-    "heroTitle": "Porcelain for hotels and restaurants.",
+    "instagramTitle": "BAUSCHER on Instagram",
     "heroIntro": "One last spoonful of sauce, then a server carries the dish to the table. BAUSCHER designs porcelain for this daily routine.",
     "heroLink": "Our story",
     "newsTitle": "New arrivals",
@@ -149,6 +147,6 @@ export const home = {
         "text": "Many ranges let you add individual pieces years after the first order."
       }
     ],
-    "referenceAlt": "A plated dessert with sorbet at Restaurant & Hotel Schlossberg Thun."
+    "referenceAlt": "Tables set with white linen and violet glasses in the dining room at Restaurant & Hotel Schlossberg Thun."
   }
 } as const;

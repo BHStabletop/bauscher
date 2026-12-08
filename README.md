@@ -52,7 +52,7 @@ npx wrangler pages dev dist
 
 1. Dieses Repo im Cloudflare-Dashboard als neues Pages-Projekt verbinden.
 2. Build-Befehl: `npm run build` — Output-Verzeichnis: `dist`.
-3. Für den Instagram-Feed als Secrets hinterlegen:
+3. Die Redesign-Vorschau bezieht die veröffentlichten Beiträge von `https://bauscher.pages.dev/api/instagram`. Für eine direkte Meta-Anbindung in Cloudflare hinterlegen:
    - `IG_ACCESS_TOKEN` (Meta-Langzeit-Token, eigener Account)
    - `IG_BUSINESS_ID`
    - optional `IG_HASHTAG` (Filter; leer = alle Beiträge)
