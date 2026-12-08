@@ -37,6 +37,13 @@ export const home = {
       "Ein Teller soll beim Servieren gut in der Hand liegen und nach dem Abräumen sicher auf dem Stapel stehen. Solche Handgriffe bestimmen, wie wir Rand und Fuß gestalten.",
       "Robuste Kanten bewähren sich Tag für Tag. Die klaren Formen lassen dem Gericht Raum, auch wenn sich die Speisekarte über die Jahre verändert."
     ],
+    "design": {
+      "title": "Zeitloses Design. Langlebiges Porzellan.",
+      "text": "In der weißen PURITY-Schale fallen das tiefe Rot der Vorspeise und die zarten grünen Blätter sofort ins Auge. Die sanfte Rundung lässt Platz zum Anrichten. Beim Brennen erhält das Porzellan seine dichte Oberfläche, die dem täglichen Spülen standhält.",
+      "link": "Alle Produkte ansehen",
+      "productsPath": "alle-produkte/",
+      "alt": "Zwei weiße PURITY-Schalen mit einer dunkelroten Vorspeise, daneben rosafarbene Gläser."
+    },
     "newsTitle": "Neuheiten",
     "newsIntro": "Ein Relief, das Licht einfängt, und ein Dekor, das Farbe an den Rand bringt.",
     "newsItems": {
@@ -123,6 +130,13 @@ export const home = {
       "A plate should feel secure in the hand on the way to the table and stack neatly once it’s cleared. Those everyday movements guide the way we shape its rim and foot.",
       "Durable rims stand up to daily use. The clean lines keep the focus on the food, even as the menu changes over the years."
     ],
+    "design": {
+      "title": "Timeless design. Lasting porcelain.",
+      "text": "The deep red of the starter and its delicate green leaves stand out against the white PURITY bowl. Its gentle curve leaves room to plate the dish. Firing gives the porcelain a dense surface that stands up to daily washing.",
+      "link": "View all products",
+      "productsPath": "all-products/",
+      "alt": "Two white PURITY bowls holding a deep red starter, with pink glasses alongside."
+    },
     "newsTitle": "New arrivals",
     "newsIntro": "An embossed rim that catches the light and a decoration that brings colour to the edge.",
     "newsItems": {

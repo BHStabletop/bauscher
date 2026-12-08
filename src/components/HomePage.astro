@@ -34,6 +34,19 @@ const details = [
     <img class="performance-photo" src={`${images}/edge-stapel.webp`} alt={copy.performanceAlt} width="1000" height="979" loading="lazy" />
   </section>
 
+  <section id="design" class="frame design" aria-labelledby="design-title">
+    <div class="design-layout">
+      <div class="design-copy">
+        <h2 id="design-title">{copy.design.title}</h2>
+        <p>{copy.design.text}</p>
+        <a class="quiet-link" href={shop + copy.design.productsPath}>
+          <span class="link-label">{copy.design.link}</span><span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <img src={`${images}/purity-vorspeise.webp`} alt={copy.design.alt} width="840" height="820" loading="lazy" decoding="async" />
+    </div>
+  </section>
+
   <ServiceSettings {lang} />
 
   <section id="vorteile" class="benefits" aria-labelledby="benefits-title">
@@ -175,6 +188,27 @@ const details = [
   .performance-photo { width: 100%; height: auto; }
   .performance p { max-width: 45ch; margin-block: 20px 0; }
   .performance p + p { margin-top: 12px; }
+  .design { padding-bottom: clamp(64px, 7.5vw, 126px); }
+  .design-layout {
+    --offset: clamp(44px, 6vw, 96px);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    color: var(--color-ground);
+  }
+  .design-layout::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: var(--offset) 16% 0 0;
+    background: var(--color-text);
+  }
+  .design-copy { padding: calc(var(--offset) + 32px) clamp(28px, 4vw, 70px) clamp(36px, 4.5vw, 78px); }
+  .design-copy h2 { max-width: 16ch; }
+  .design-copy p { margin-block: 24px 12px; max-width: 37ch; font-size: var(--type-story); }
+  .design-layout img { width: 100%; height: auto; margin-bottom: calc(var(--offset) / 2); }
   .editorial + .story { padding-top: 0; }
   .craft { width: 100%; aspect-ratio: 1.58; height: auto; object-fit: cover; object-position: 54% 60%; }
   .benefits { background: var(--color-usp); }
@@ -231,6 +265,10 @@ const details = [
     .card { flex: 0 0 76%; scroll-snap-align: start; }
     .card h3 { font-size: 1.8rem; }
     .story { grid-template-columns: 1fr; gap: 32px; }
+    .design-layout { grid-template-columns: 1fr; }
+    .design-layout::before { inset: 0 0 28px; }
+    .design-copy { padding: 32px 24px 20px; }
+    .design-layout img { width: calc(100% - 24px); justify-self: end; margin: 0; }
     .benefits ul, .news-head, .news-grid, .references-inner { grid-template-columns: 1fr; }
     .benefits li { display: grid; grid-template-columns: 42px minmax(0, 1fr); column-gap: 16px; }
     .benefit-icon { grid-row: span 2; width: 42px; height: 42px; margin: 0; }
