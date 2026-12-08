@@ -1,0 +1,40 @@
+---
+interface Props {
+  title: string;
+  intro: string;
+  image: string;
+  srcset?: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+const { title, intro, image, srcset, width, height, alt } = Astro.props;
+---
+<header class="hero">
+  <img class="hero-photo" src={image} {srcset} sizes={srcset ? "(max-width: 670px) 100vw, 66vw" : undefined} {width} {height} {alt} fetchpriority="high" />
+  <div class="frame hero-inner catalog-hero-frame">
+    <div>
+      <h1>{title}</h1>
+      <p class="lead">{intro}</p>
+    </div>
+    <div class="hero-links"><slot /></div>
+  </div>
+</header>
+<style>
+  .frame { width: min(100%, 1680px); margin-inline: auto; padding-inline: var(--inset); }
+  h1, p { margin: 0; }
+  .hero { position: relative; isolation: isolate; background: #15110e; color: #fffdf6; }
+  .hero-photo { position: absolute; z-index: -2; inset: 0 0 0 auto; width: 66%; height: 100%; object-fit: cover; object-position: 54% 51%; }
+  .hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #15110e 34%, rgb(21 17 14 / 90%) 40%, transparent 68%), linear-gradient(180deg, rgb(15 12 10 / 69%), rgb(15 12 10 / 47%) 13%, transparent 29%, transparent 73%, rgb(15 12 10 / 66%)); }
+  .hero-inner { display: grid; align-content: end; gap: clamp(44px, 5vw, 80px); padding-block: 145px clamp(28px, 3vw, 54px); }
+  .lead { max-width: 35ch; margin-top: 21px; font-size: var(--type-intro); line-height: 1.45; }
+  .hero-links { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .hero-links :global(a) { display: inline-flex; gap: .55em; align-items: center; min-height: 44px; font-weight: 600; font-size: .94rem; text-decoration: underline; text-underline-offset: .24em; }
+  .hero-links :global(a + a) { font-size: .82rem; }
+  @media (max-width: 670px) {
+    .hero-photo { width: 100%; object-position: 50% 40%; }
+    .hero::after { background: linear-gradient(180deg, rgb(17 13 10 / 52%), transparent 30%, rgb(17 13 10 / 55%) 49%, rgb(17 13 10 / 95%) 68%, #15110e); }
+    .hero-inner { padding-block: 285px 19px; gap: 18px; }
+    .lead { max-width: 33ch; margin-top: 16px; }
+  }
+</style>

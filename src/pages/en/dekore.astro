@@ -1,0 +1,10 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import DecorsOverview from "../../components/DecorsOverview.astro";
+import { decors } from "../../data/decors";
+
+const copy = decors.en;
+---
+<Layout page="decors" title={`${copy.title} | BAUSCHER`} description={copy.intro}>
+  <DecorsOverview />
+</Layout>

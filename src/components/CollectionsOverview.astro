@@ -1,4 +1,5 @@
 ---
+import AssortmentHero from "./AssortmentHero.astro";
 import { groups, furtherRanges, overview } from "../data/overview";
 import { getLangFromUrl } from "../i18n/ui";
 
@@ -7,21 +8,12 @@ const copy = overview[lang];
 const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/bauscher/`;
 ---
 <article class="overview">
-  <header class="hero">
-    <img class="hero-photo" src="/images/kollektionen/rays-am-tisch.webp"
-      srcset="/images/kollektionen/rays-am-tisch-klein.webp 690w, /images/kollektionen/rays-am-tisch.webp 1245w"
-      sizes="(max-width: 670px) 100vw, 66vw" width="1245" height="1759" fetchpriority="high" alt={copy.heroAlt} />
-    <div class="frame hero-inner catalog-hero-frame">
-      <div>
-        <h1>{copy.title}</h1>
-        <p class="lead">{copy.intro}</p>
-      </div>
-      <div class="hero-links">
-        <a href="#uebersicht">{copy.browse}</a>
-        <a href="#purity-rays">PURITY RAYS</a>
-      </div>
-    </div>
-  </header>
+  <AssortmentHero title={copy.title} intro={copy.intro} image="/images/kollektionen/rays-am-tisch.webp"
+    srcset="/images/kollektionen/rays-am-tisch-klein.webp 690w, /images/kollektionen/rays-am-tisch.webp 1245w"
+    width={1245} height={1759} alt={copy.heroAlt}>
+    <a href="#uebersicht">{copy.browse}</a>
+    <a href="#purity-rays">PURITY RAYS</a>
+  </AssortmentHero>
 
   <div class="frame">
     <nav id="uebersicht" class="contents" aria-label={copy.navigation}>
@@ -63,15 +55,7 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
   .frame { width: min(100%, 1680px); margin-inline: auto; padding-inline: var(--inset); }
   h1, h2, h3 { margin: 0; }
   p { margin: 0; }
-  .hero { position: relative; isolation: isolate; background: #15110e; color: #fffdf6; }
-  .hero-photo { position: absolute; z-index: -2; inset: 0 0 0 auto; width: 66%; height: 100%; object-fit: cover; object-position: 54% 51%; }
-  .hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #15110e 34%, rgb(21 17 14 / 90%) 40%, transparent 68%), linear-gradient(180deg, rgb(15 12 10 / 69%), rgb(15 12 10 / 47%) 13%, transparent 29%, transparent 73%, rgb(15 12 10 / 66%)); }
-  .hero-inner { display: grid; align-content: end; gap: clamp(44px, 5vw, 80px); padding-block: 145px clamp(28px, 3vw, 54px); }
-  .lead { max-width: 35ch; margin-top: 21px; font-size: var(--type-intro); line-height: 1.45; }
-  .hero-links { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .hero-links a, .contents a { display: inline-flex; gap: .55em; align-items: center; min-height: 44px; font-weight: 600; font-size: .94rem; }
-  .hero-links a { text-decoration: underline; text-underline-offset: .24em; }
-  .hero-links a:last-child { font-size: .82rem; }
+  .contents a { display: inline-flex; gap: .55em; align-items: center; min-height: 44px; font-weight: 600; font-size: .94rem; }
   .contents a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .24em; }
   .contents { display: flex; flex-wrap: wrap; column-gap: clamp(24px, 3vw, 56px); padding-block: 12px; border-bottom: 1px solid #c8c4b8; }
   .contents a { font-size: .9rem; }
@@ -94,10 +78,6 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
   @media (min-width: 1100px) { .service-ranges { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 900px) { .ranges { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 670px) {
-    .hero-photo { width: 100%; object-position: 50% 40%; }
-    .hero::after { background: linear-gradient(180deg, rgb(17 13 10 / 52%), transparent 30%, rgb(17 13 10 / 55%) 49%, rgb(17 13 10 / 95%) 68%, #15110e); }
-    .hero-inner { padding-block: 285px 19px; gap: 18px; }
-    .lead { max-width: 33ch; margin-top: 16px; }
     .contents { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
     .section-head, .further { grid-template-columns: 1fr; gap: 16px; }
     .further ul { margin-top: 12px; }

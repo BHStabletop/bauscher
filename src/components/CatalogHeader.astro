@@ -15,6 +15,7 @@ const t = useTranslations(lang);
     </a>
     <nav aria-label={t("nav.main")}>
       <a href={getLocalizedPath("/kollektionen/", lang)} aria-current={pagePath === "/kollektionen" ? "page" : undefined}>{t("nav.collections")}</a>
+      <a href={getLocalizedPath("/dekore/", lang)} aria-current={pagePath === "/dekore" ? "page" : undefined}>{t("nav.decors")}</a>
       <a href={getLocalizedPath("/ueber-die-marke/", lang)} aria-current={pagePath === "/ueber-die-marke" ? "page" : undefined}>{t("nav.about")}</a>
       <a href={contactHref}>{t("nav.contact")}</a>
     </nav>
@@ -39,9 +40,13 @@ const t = useTranslations(lang);
   .languages a { font-size: .79rem; }
   .languages [aria-current] { text-decoration: underline; text-underline-offset: .3em; }
   .languages span { font-size: .72rem; }
-  @media(max-width: 670px) {
+  @media(max-width: 780px) {
     .catalog-bar { flex-wrap: wrap; gap: 0; align-content: center; padding-top: 10px; min-height: 94px; }
-    nav { flex-basis: 100%; justify-content: flex-start; order: 2; gap: clamp(12px,4.7vw,22px); }
-    nav a { min-height: 38px; font-size: .85rem; }
+    nav { flex-basis: 100%; justify-content: flex-start; order: 2; gap: clamp(7px,3vw,18px); }
+    nav a { min-height: 38px; font-size: .85rem; white-space: nowrap; }
+  }
+  @media (max-width: 359px) {
+    .catalog-bar { padding-inline: 10px; }
+    nav { justify-content: space-between; gap: 5px; }
   }
 </style>

@@ -1,0 +1,45 @@
+---
+import AssortmentHero from "./AssortmentHero.astro";
+import { brand } from "../data/brand";
+import { decors, featuredDecors } from "../data/decors";
+import { getLangFromUrl } from "../i18n/ui";
+
+const lang = getLangFromUrl(Astro.url);
+const copy = decors[lang];
+---
+<article class="decors">
+  <AssortmentHero title={copy.title} intro={copy.intro} image="/images/marke/gradient.webp"
+    width={830} height={1172} alt={brand[lang].gradientAlt}>
+    <a href="#fokusdekore">{copy.browse}</a>
+  </AssortmentHero>
+
+  <section id="fokusdekore" class="frame" aria-labelledby="decors-title">
+    <h2 id="decors-title">{copy.focus}</h2>
+    <ul class="tiles">
+      {featuredDecors.map(decor => (
+        <li id={decor.slug}>
+          <a class="tile" href={copy.shop + (decor.brandLanding ? "" : copy.directory + "/") + decor.slug + "/"}>
+            <img src={`/images/dekore/${decor.slug}.webp`} width="500" height="281" loading="lazy" decoding="async" alt="" />
+            <h3><span class="link-label">{decor.name}</span><span aria-hidden="true">↗</span></h3>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="all" href={copy.catalogue}><span class="link-label">{copy.all}</span><span aria-hidden="true">↗</span></a>
+  </section>
+</article>
+
+<style>
+  .decors { background: #f2efe9; color: #202019; }
+  .frame { width: min(100%, 1680px); margin-inline: auto; padding: clamp(64px, 7.5vw, 126px) var(--inset); }
+  h2 { margin: 0 0 clamp(26px, 3.3vw, 52px); }
+  .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(32px, 4vw, 60px) clamp(18px, 2.4vw, 38px); }
+  .tile { display: block; text-decoration: none; }
+  .tile img { width: 100%; height: auto; }
+  h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 12px 0 0; font-size: var(--type-product); }
+  h3 [aria-hidden] { font-size: .73em; }
+  .all { display: inline-flex; align-items: center; gap: .6em; min-height: 44px; margin-top: clamp(32px, 4vw, 60px); font-size: .94rem; font-weight: 600; }
+  .all .link-label { text-decoration-line: underline; }
+  @media (max-width: 1000px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 499px) { .tiles { grid-template-columns: 1fr; } }
+</style>

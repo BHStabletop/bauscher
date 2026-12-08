@@ -16,6 +16,7 @@ export const ui = {
     // Navigation
     "nav.home": "Startseite",
     "nav.collections": "Kollektionen",
+    "nav.decors": "Dekore",
     "nav.about": "Über die Marke",
     "nav.contact": "Kontakt",
     "nav.menu": "Menü öffnen",
@@ -84,6 +85,7 @@ export const ui = {
 
     "nav.home": "Home",
     "nav.collections": "Collections",
+    "nav.decors": "Decors",
     "nav.about": "About the brand",
     "nav.contact": "Contact",
     "nav.menu": "Open menu",
@@ -153,6 +155,6 @@ export function useTranslations(lang: Lang) {
 }
 
 export function getLocalizedPath(path: string, lang: Lang): string {
-  const cleanPath = path.replace(/^\/(de|en)/, "") || "/";
+  const cleanPath = path.replace(/^\/(de|en)(?=\/|$)/, "") || "/";
   return lang === defaultLang ? cleanPath : `/en${cleanPath}`;
 }

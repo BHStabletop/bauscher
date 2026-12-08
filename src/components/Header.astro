@@ -11,6 +11,7 @@ const path = (p: string) => getLocalizedPath(p, lang);
 const items = [
   { href: path("/"), label: t("nav.home") },
   { href: path("/kollektionen/"), label: t("nav.collections"), children: true },
+  { href: path("/dekore/"), label: t("nav.decors") },
   { href: path("/ueber-die-marke"), label: t("nav.about") },
 ];
 ---
