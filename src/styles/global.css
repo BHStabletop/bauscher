@@ -13,7 +13,7 @@
 }
 
 :root {
-  /* Catalogue palette: black and white throughout, grey-green reserved for the homepage USPs. */
+  /* Catalogue palette: black and white throughout, grey-green for the homepage USPs and brand service notes. */
   --color-ground: #ffffff;
   --color-usp: #babeb5;
   --color-text: #000000;
