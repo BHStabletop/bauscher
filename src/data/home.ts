@@ -40,8 +40,6 @@ export const home = {
     "design": {
       "title": "Zeitloses Design. Langlebiges Porzellan.",
       "text": "In der weißen PURITY-Schale fallen das tiefe Rot der Vorspeise und die zarten grünen Blätter sofort ins Auge. Die sanfte Rundung lässt Platz zum Anrichten. Beim Brennen erhält das Porzellan seine dichte Oberfläche, die dem täglichen Spülen standhält.",
-      "link": "Alle Produkte ansehen",
-      "productsPath": "alle-produkte/",
       "alt": "Zwei weiße PURITY-Schalen mit einer dunkelroten Vorspeise, daneben rosafarbene Gläser."
     },
     "newsTitle": "Neuheiten",
@@ -133,8 +131,6 @@ export const home = {
     "design": {
       "title": "Timeless design. Lasting porcelain.",
       "text": "The deep red of the starter and its delicate green leaves stand out against the white PURITY bowl. Its gentle curve leaves room to plate the dish. Firing gives the porcelain a dense surface that stands up to daily washing.",
-      "link": "View all products",
-      "productsPath": "all-products/",
       "alt": "Two white PURITY bowls holding a deep red starter, with pink glasses alongside."
     },
     "newsTitle": "New arrivals",

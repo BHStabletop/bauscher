@@ -39,8 +39,8 @@ const details = [
       <div class="design-copy">
         <h2 id="design-title">{copy.design.title}</h2>
         <p>{copy.design.text}</p>
-        <a class="quiet-link" href={shop + copy.design.productsPath}>
-          <span class="link-label">{copy.design.link}</span><span aria-hidden="true">↗</span>
+        <a class="quiet-link" href={getLocalizedPath("/kollektionen/", lang)}>
+          <span class="link-label">{brand[lang].collectionsLink}</span><span aria-hidden="true">→</span>
         </a>
       </div>
       <img src={`${images}/purity-vorspeise.webp`} alt={copy.design.alt} width="840" height="820" loading="lazy" decoding="async" />
@@ -195,6 +195,7 @@ const details = [
     isolation: isolate;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "photo copy";
     align-items: center;
     color: var(--color-ground);
   }
@@ -202,13 +203,13 @@ const details = [
     content: "";
     position: absolute;
     z-index: -1;
-    inset: var(--offset) 16% 0 0;
+    inset: var(--offset) 0 0 16%;
     background: var(--color-text);
   }
-  .design-copy { padding: calc(var(--offset) + 32px) clamp(28px, 4vw, 70px) clamp(36px, 4.5vw, 78px); }
+  .design-copy { grid-area: copy; padding: calc(var(--offset) + 32px) clamp(28px, 4vw, 70px) clamp(36px, 4.5vw, 78px); }
   .design-copy h2 { max-width: 16ch; }
   .design-copy p { margin-block: 24px 12px; max-width: 37ch; font-size: var(--type-story); }
-  .design-layout img { width: 100%; height: auto; margin-bottom: calc(var(--offset) / 2); }
+  .design-layout img { grid-area: photo; width: 100%; height: auto; margin-bottom: calc(var(--offset) / 2); }
   .editorial + .story { padding-top: 0; }
   .craft { width: 100%; aspect-ratio: 1.58; height: auto; object-fit: cover; object-position: 54% 60%; }
   .benefits { background: var(--color-usp); }
@@ -265,7 +266,7 @@ const details = [
     .card { flex: 0 0 76%; scroll-snap-align: start; }
     .card h3 { font-size: 1.8rem; }
     .story { grid-template-columns: 1fr; gap: 32px; }
-    .design-layout { grid-template-columns: 1fr; }
+    .design-layout { grid-template-columns: 1fr; grid-template-areas: "copy" "photo"; }
     .design-layout::before { inset: 0 0 28px; }
     .design-copy { padding: 32px 24px 20px; }
     .design-layout img { width: calc(100% - 24px); justify-self: end; margin: 0; }
