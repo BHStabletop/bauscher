@@ -23,7 +23,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ env, request }) => {
   const cacheKey = new Request(request.url, request);
 
   const cached = await cache.match(cacheKey);
-  if (cached) return cached;
+  if (cached?.headers.get("X-Robots-Tag") === "noindex") return cached;
 
   if (!env.IG_ACCESS_TOKEN || !env.IG_BUSINESS_ID) {
     return jsonResponse({ error: "not_configured", posts: [] }, 501);
@@ -92,6 +92,6 @@ export const onRequestGet: PagesFunction<Env> = async ({ env, request }) => {
 function jsonResponse(body: unknown, status: number, extraHeaders: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { "content-type": "application/json", ...extraHeaders },
+    headers: { "content-type": "application/json", "X-Robots-Tag": "noindex", ...extraHeaders },
   });
 }
