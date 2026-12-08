@@ -1,4 +1,5 @@
 ---
+import { getLocalizedPath } from "../i18n/ui";
 import { home } from "../data/home";
 import type { Lang } from "../i18n/ui";
 
@@ -25,7 +26,7 @@ const editions = [
           <h2>{copy.slides[index].title.map(line => <span>{line}</span>)}</h2>
           <p>{copy.slides[index].intro}</p>
         </div>
-        <a class="explore" href="#kollektionen"><span aria-hidden="true">↓</span>{copy.discover}</a>
+        <a class="explore" href={getLocalizedPath("/kollektionen/", lang)}><span aria-hidden="true">→</span>{copy.discover}</a>
         <a class="feature" href={shop + item.slug + "/"}>
           <img alt="" src={`${assets}/${item.thumbnail}.webp`} width="106" height="106" />
           <span><strong>{item.label}</strong><small>{copy.detail} ↗</small></span>

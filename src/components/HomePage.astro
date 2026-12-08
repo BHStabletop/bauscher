@@ -20,11 +20,11 @@ const details = [
   <section id="kollektionen" class="frame collections" aria-labelledby="collections-title">
     <div class="section-top">
       <h2 id="collections-title">{copy.collections}</h2>
-      <a class="quiet-link" href={shop}>{copy.all} <span aria-hidden="true">↗</span></a>
+      <a class="quiet-link" href={getLocalizedPath("/kollektionen/", lang)}>{copy.all} <span aria-hidden="true">→</span></a>
     </div>
     <div class="cards">
       {collections.map((name,i) => (
-        <a class="card" href={shop + name.toLowerCase() + "/"}>
+        <a class="card" href={getLocalizedPath(`/kollektionen/#${name.toLowerCase()}`, lang)}>
           <div class="card-image">
             <img src={`${images}/${name.toLowerCase()}.webp`} alt="" loading="lazy" width="720" height="1017" />
             <h3>{name}</h3>

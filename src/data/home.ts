@@ -6,7 +6,7 @@ export const home = {
     "discover": "Kollektionen entdecken",
     "detail": "Kollektion ansehen",
     "collections": "Kollektionen",
-    "all": "Gesamtes Sortiment",
+    "all": "Alle Kollektionen",
     "slides": [
       {
         "title": [
@@ -66,7 +66,7 @@ export const home = {
     "discover": "Explore collections",
     "detail": "View collection",
     "collections": "Collections",
-    "all": "Browse the full range",
+    "all": "All collections",
     "slides": [
       {
         "title": [

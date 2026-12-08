@@ -9,7 +9,7 @@ import { getLangFromUrl, useTranslations } from "../i18n/ui";
 import { GTM_ID } from "../consts";
 
 interface Props {
-  page?: "home" | "brand";
+  page?: "home" | "brand" | "collections";
   title?: string;
   description?: string;
 }
@@ -96,7 +96,7 @@ const catalog = page !== undefined;
   <body class:list={["font-sans antialiased", { "catalog-edition": catalog }]}>
     {/* GTM noscript fallback - will only work if user has given consent */}
 
-    {catalog ? <CatalogHeader activeBrand={page === "brand"} /> : <Header />}
+    {catalog ? <CatalogHeader /> : <Header />}
     <main>
       <slot />
     </main>

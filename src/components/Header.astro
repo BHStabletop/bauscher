@@ -1,6 +1,6 @@
 ---
 import { getLangFromUrl, useTranslations, getLocalizedPath } from "../i18n/ui";
-import { collections } from "../data/collections";
+import { groups } from "../data/overview";
 import Logo from "./Logo.astro";
 import LanguageSwitch from "./LanguageSwitch.astro";
 
@@ -10,7 +10,7 @@ const path = (p: string) => getLocalizedPath(p, lang);
 
 const items = [
   { href: path("/"), label: t("nav.home") },
-  { href: path("/kollektionen"), label: t("nav.collections"), children: true },
+  { href: path("/kollektionen/"), label: t("nav.collections"), children: true },
   { href: path("/ueber-die-marke"), label: t("nav.about") },
 ];
 ---
@@ -46,9 +46,9 @@ const items = [
             <a class="pg-menu__link" href={item.href}>{item.label}</a>
             {item.children && (
               <ul class="pg-menu__sub">
-                {collections.map((c) => (
+                {groups.map((group) => (
                   <li>
-                    <a href={path(`/kollektionen/${c.slug}`)}>{c.name}</a>
+                    <a href={path(`/kollektionen/#${group.id}`)}>{group.title[lang]}</a>
                   </li>
                 ))}
               </ul>

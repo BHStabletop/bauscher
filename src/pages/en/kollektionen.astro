@@ -1,8 +1,10 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import CollectionsOverview from "../../components/CollectionsOverview.astro";
----
+import { overview } from "../../data/overview";
 
-<Layout title="Collections – BAUSCHER">
+const copy = overview.en;
+---
+<Layout page="collections" title={`${copy.title} | BAUSCHER`} description={copy.description}>
   <CollectionsOverview />
 </Layout>

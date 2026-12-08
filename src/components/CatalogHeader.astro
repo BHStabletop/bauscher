@@ -1,8 +1,7 @@
 ---
 import { getLangFromUrl, getLocalizedPath, useTranslations } from "../i18n/ui";
 
-interface Props { activeBrand: boolean }
-const { activeBrand } = Astro.props;
+const pagePath = getLocalizedPath(Astro.url.pathname, "de").replace(/\/$/, "");
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -13,8 +12,8 @@ const t = useTranslations(lang);
       <img src="/images/startseite/bauscher-germany.png" alt="BAUSCHER Germany" width="468" height="86" />
     </a>
     <nav aria-label={t("nav.main")}>
-      <a href={getLocalizedPath("/#kollektionen", lang)}>{t("nav.collections")}</a>
-      <a href={getLocalizedPath("/ueber-die-marke/", lang)} aria-current={activeBrand ? "page" : undefined}>{t("nav.about")}</a>
+      <a href={getLocalizedPath("/kollektionen/", lang)} aria-current={pagePath === "/kollektionen" ? "page" : undefined}>{t("nav.collections")}</a>
+      <a href={getLocalizedPath("/ueber-die-marke/", lang)} aria-current={pagePath === "/ueber-die-marke" ? "page" : undefined}>{t("nav.about")}</a>
       <a href={getLocalizedPath("/#kontakt", lang)}>{t("nav.contact")}</a>
     </nav>
     <div class="languages" aria-label={lang === "de" ? "Sprachauswahl" : "Choose language"}>
