@@ -7,6 +7,6 @@ import { brand } from "../../data/brand";
 const lang = getLangFromUrl(Astro.url);
 ---
 
-<Layout title={brand.metaTitle[lang]} description={brand.metaDescription[lang]}>
+<Layout page="brand" title={`${brand[lang].title} | BAUSCHER`} description={brand[lang].description}>
   <BrandPage />
 </Layout>

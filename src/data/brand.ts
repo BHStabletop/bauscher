@@ -1,65 +1,44 @@
-import type { Lang } from "../i18n/ui";
-
-type Copy = Record<Lang, string>;
-
-/** Texte der Seite „Über die Marke“ (Figma 36:174). */
 export const brand = {
-  metaTitle: { de: "Über die Marke", en: "About the brand" } satisfies Copy,
-  metaDescription: {
-    de: "BAUSCHER – eine Marke der BHS tabletop AG. Platzhaltertext – der finale Text folgt mit dem Design.",
-    en: "BAUSCHER – a brand of BHS tabletop AG. Placeholder text – final copy will follow with the design.",
-  } satisfies Copy,
-  hero: { de: "Über die Marke", en: "About the brand" } satisfies Copy,
-  heroAlt: {
-    de: "Platzhalterbild",
-    en: "Placeholder image",
-  } satisfies Copy,
-  intro: {
-    heading: { de: "Headline Platzhalter", en: "Headline placeholder" } satisfies Copy,
-    body: {
-      de: "Platzhaltertext – der finale Text folgt mit dem Design. Hier steht später eine kurze Beschreibung von BAUSCHER, ihren Kollektionen und dem, was die Marke auszeichnet.",
-      en: "Placeholder text – final copy will follow with the design. This is where a short description of BAUSCHER, its collections and what makes the brand special will go.",
-    } satisfies Copy,
+  de: {
+    title: "Über die Marke",
+    description: "Seit 1881 entwickelt BAUSCHER in Weiden Porzellan für die Hotellerie und Gastronomie. Ein Blick ins Archiv, an den Brennofen und auf den gedeckten Tisch.",
+    intro: "Am Pass warten die Teller auf den Service. Jedes Gericht bekommt seinen Platz, jeder Handgriff muss sitzen. Für diesen Alltag macht BAUSCHER Porzellan.",
+    heroAlt: "Reihen weißer Teller mit frisch angerichteten Speisen am Pass.",
+    storyLink: "Zur Gründungsgeschichte",
+    historyLabel: "Weiden in der Oberpfalz",
+    historyTitle: "Zwei Brüder und eine Idee für die Hotellerie.",
+    historyText: "1881 gründeten August und Conrad Bauscher in Weiden eine Porzellanfabrik. Die Brüder spezialisierten sich auf Geschirr für Hotels. Ein Teller sollte auf der gedeckten Tafel bestehen und zugleich den täglichen Einsatz in Küche und Service aushalten.",
+    archiveAlt: "Schwarz-weiße Katalogblätter und Fotografien, darunter ein Heft zum Service Mozart.",
+    archiveCaption: "Aus dem BAUSCHER-Archiv, mit dem Service Mozart.",
+    kilnLabel: "Die Fertigung",
+    kilnTitle: "Gebrannt bei über 1.400 °C.",
+    kilnText: "Im Ofen erhält das Hartporzellan seine dichte Oberfläche. Im Service zeigt sich, was das bedeutet. Beim Abräumen stoßen Tellerkanten aneinander, beim Spülen werden dieselben Stücke immer wieder beansprucht.",
+    kilnAlt: "Porzellan auf übereinandergeschichteten Brennplatten im glühenden Ofen.",
+    rangeLabel: "Das Sortiment",
+    rangeTitle: "Heute eindecken. Morgen ergänzen.",
+    rangeText: "Wenn ein Hotel wächst oder ein Restaurant seine Karte ändert, soll das vorhandene Geschirr weiter auf den Tisch kommen. Deshalb achtet BAUSCHER auf Formen, die sich gut kombinieren, platzsparend stapeln und über Jahre ergänzen lassen.",
+    rangeAlt: "Runde Teller, eine Schale und eine rechteckige Platte aus weißem Porzellan von oben.",
+    collectionsLink: "Kollektionen entdecken",
   },
-  material: {
-    heading: { de: "Headline Platzhalter", en: "Headline placeholder" } satisfies Copy,
-    body: {
-      de: "Platzhaltertext – der finale Text folgt mit dem Design. Hier steht später eine kurze Beschreibung von BAUSCHER, ihren Kollektionen und dem, was die Marke auszeichnet.",
-      en: "Placeholder text – final copy will follow with the design. This is where a short description of BAUSCHER, its collections and what makes the brand special will go.",
-    } satisfies Copy,
-    slideAlt: {
-      de: "Platzhalterbild",
-      en: "Placeholder image",
-    } satisfies Copy,
-    /** Figma zeigt dreimal dasselbe Motiv als Platzhalter-Slides. */
-    slides: [
-      "/images/marke-material-1.jpg",
-      "/images/marke-material-2.jpg",
-      "/images/marke-material-3.jpg",
-    ],
+  en: {
+    title: "About the brand",
+    description: "BAUSCHER has been making porcelain for hotels and restaurants in Weiden since 1881. Explore the archives, step inside the kiln and see how the pieces work in service.",
+    intro: "At the pass, plates stand ready for service. There’s a place for every dish, and every movement counts. BAUSCHER makes porcelain for the people who work this way.",
+    heroAlt: "Rows of white plates holding freshly prepared dishes at the pass.",
+    storyLink: "How BAUSCHER began",
+    historyLabel: "Weiden, Upper Palatinate",
+    historyTitle: "Two brothers with an idea for hotels.",
+    historyText: "In 1881, August and Conrad Bauscher founded a porcelain factory in Weiden, Bavaria. The brothers specialised in tableware for hotels. A plate had to look at home on a formally laid table and stand up to daily use in the kitchen and dining room.",
+    archiveAlt: "Black-and-white catalogue pages and photographs, including a booklet for the Mozart service.",
+    archiveCaption: "From the BAUSCHER archives, featuring the Mozart service.",
+    kilnLabel: "Making the porcelain",
+    kilnTitle: "Fired at over 1,400 °C.",
+    kilnText: "Firing gives hard porcelain its dense surface. That matters in a busy dining room, where rims knock together as tables are cleared and each piece goes through the dishwasher again and again.",
+    kilnAlt: "Porcelain on rows of kiln shelves in the glow of the furnace.",
+    rangeLabel: "The range",
+    rangeTitle: "Set the table today. Add to it tomorrow.",
+    rangeText: "When a hotel grows or a restaurant changes its menu, the tableware it already owns should still have a place. BAUSCHER designs pieces that work together, stack neatly and can be added to over the years.",
+    rangeAlt: "Overhead view of round white plates, a bowl and a rectangular porcelain platter.",
+    collectionsLink: "Explore the collections",
   },
-  mix: {
-    heading: { de: "Headline Platzhalter", en: "Headline placeholder" } satisfies Copy,
-    body: {
-      de: "Platzhaltertext – der finale Text folgt mit dem Design. Hier steht später eine kurze Beschreibung von BAUSCHER, ihren Kollektionen und dem, was die Marke auszeichnet.",
-      en: "Placeholder text – final copy will follow with the design. This is where a short description of BAUSCHER, its collections and what makes the brand special will go.",
-    } satisfies Copy,
-    alt: {
-      de: "Platzhalterbild",
-      en: "Placeholder image",
-    } satisfies Copy,
-    image: "/images/marke-mix-match.jpg",
-    cta: { de: "Mehr auf Instagram", en: "More on Instagram" } satisfies Copy,
-  },
-  video: {
-    heading: { de: "Neuheiten Video", en: "New Arrivals Video" } satisfies Copy,
-    youtubeId: "" /* PLATZHALTER: YouTube-ID des Bauscher-Videos eintragen */,
-    title: { de: "Bauscher Video", en: "Bauscher video" } satisfies Copy,
-    consentText: {
-      de: "Dieses Video wird von YouTube (Google) bereitgestellt. Es wird erst geladen, wenn Sie in den Cookie-Einstellungen zustimmen. Erst dann werden Daten an YouTube übertragen.",
-      en: "This video is provided by YouTube (Google). It will only load once you agree in the cookie settings. Only then is data transferred to YouTube.",
-    } satisfies Copy,
-    consentCta: { de: "Cookie-Einstellungen öffnen", en: "Open cookie settings" } satisfies Copy,
-    privacyLink: { de: "Mehr in der Datenschutzerklärung", en: "More in our privacy policy" } satisfies Copy,
-  },
-};
+} as const;

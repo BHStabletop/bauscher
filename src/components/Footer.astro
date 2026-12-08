@@ -3,8 +3,8 @@ import { getLangFromUrl, useTranslations, getLocalizedPath } from "../i18n/ui";
 import { INSTAGRAM_URL, INSTAGRAM_HANDLE } from "../consts";
 import Logo from "./Logo.astro";
 
-interface Props { homepage?: boolean }
-const { homepage = false } = Astro.props;
+interface Props { catalog?: boolean }
+const { catalog = false } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
@@ -12,7 +12,7 @@ const t = useTranslations(lang);
 <footer class="pg-footer">
   <div class="pg-footer__inner">
     <a href={getLocalizedPath("/", lang)} class="pg-footer__logo">
-      {homepage
+      {catalog
         ? <img src="/images/startseite/bauscher-germany.png" alt="BAUSCHER Germany" width="188" height="35" loading="lazy" />
         : <Logo tone="white" />}
     </a>

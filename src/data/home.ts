@@ -1,7 +1,6 @@
 export const home = {
   "de": {
     "description": "Professionelles Hotelporzellan von BAUSCHER seit 1881. Entdecken Sie die Kollektionen PURITY, EDGE und SCOPE.",
-    "origin": "Herkunft",
     "pageTitle": "Hotelporzellan von BAUSCHER",
     "select": "Kollektion wählen",
     "discover": "Kollektionen entdecken",
@@ -62,7 +61,6 @@ export const home = {
   },
   "en": {
     "description": "BAUSCHER hotel porcelain since 1881. Explore PURITY, EDGE and SCOPE for restaurants, hotels and professional catering.",
-    "origin": "Our heritage",
     "pageTitle": "Hotel porcelain by BAUSCHER",
     "select": "Choose collection",
     "discover": "Explore collections",

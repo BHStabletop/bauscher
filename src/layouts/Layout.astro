@@ -2,14 +2,14 @@
 import "../styles/global.css";
 import CookieBanner from "../components/CookieBanner.astro";
 import Header from "../components/Header.astro";
-import HomeHeader from "../components/HomeHeader.astro";
+import CatalogHeader from "../components/CatalogHeader.astro";
 import { home } from "../data/home";
 import Footer from "../components/Footer.astro";
 import { getLangFromUrl, useTranslations } from "../i18n/ui";
 import { GTM_ID } from "../consts";
 
 interface Props {
-  homepage?: boolean;
+  page?: "home" | "brand";
   title?: string;
   description?: string;
 }
@@ -18,16 +18,17 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const {
-  homepage = false,
+  page,
   title = t("site.title"),
-  description = homepage ? home[lang].description : t("site.description"),
+  description = page === "home" ? home[lang].description : t("site.description"),
 } = Astro.props;
+const catalog = page !== undefined;
 ---
 
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/png" href={homepage ? "/images/startseite/marke.png" : "/favicon.png"} />
+    <link rel="icon" type="image/png" href={catalog ? "/images/startseite/marke.png" : "/favicon.png"} />
     <meta name="robots" content="noindex" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
@@ -92,14 +93,14 @@ const {
       )
     }
   </head>
-  <body class:list={["font-sans antialiased", { "home-edition": homepage }]}>
+  <body class:list={["font-sans antialiased", { "catalog-edition": catalog }]}>
     {/* GTM noscript fallback - will only work if user has given consent */}
 
-    {homepage ? <HomeHeader /> : <Header />}
+    {catalog ? <CatalogHeader activeBrand={page === "brand"} /> : <Header />}
     <main>
       <slot />
     </main>
-    <Footer homepage={homepage} />
+    <Footer {catalog} />
     <CookieBanner />
   </body>
 </html>

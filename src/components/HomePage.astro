@@ -1,5 +1,5 @@
 ---
-import { getLangFromUrl } from "../i18n/ui";
+import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
 import { home } from "../data/home";
 import HomeHero from "./HomeHero.astro";
 import FeedWall from "./FeedWall.astro";
@@ -41,7 +41,7 @@ const details = [
       <div>
         <h2 id="story-title">{copy.heritageTitle}</h2>
         <p>{copy.heritageText}</p>
-        <a class="quiet-link" href={shop}>{copy.storyLink} <span aria-hidden="true">↗</span></a>
+        <a class="quiet-link" href={getLocalizedPath("/ueber-die-marke/", lang)}>{copy.storyLink} <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <img class="craft" src={`${images}/handwerk.webp`} alt={lang === "de" ? "Zwei Hände prüfen ein Porzellangefäß mit einem Messschieber." : "A porcelain vessel is measured by hand with a caliper."} width="829" height="1173" loading="lazy" />
