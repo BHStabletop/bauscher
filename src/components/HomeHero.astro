@@ -1,90 +1,36 @@
 ---
-import { getLocalizedPath } from "../i18n/ui";
 import { home } from "../data/home";
 import type { Lang } from "../i18n/ui";
 
-interface Props { lang: Lang; shop: string }
-const { lang, shop } = Astro.props;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const copy = home[lang];
-const assets = "/images/startseite";
-const editions = [
-  { image: "reflections", thumbnail: "reflections-teller", slug: "purity-reflections", label: "PURITY Reflections" },
-  { image: "edge", thumbnail: "edge", slug: "edge", label: "EDGE" },
-  { image: "scope-detail", thumbnail: "scope", slug: "scope", label: "SCOPE" }
-];
 ---
-<section class="edition" data-edition aria-label={copy.select}>
-  <h1 class="sr-only">{copy.pageTitle}</h1>
-  {editions.map((item, index) => (
-    <div class="slide" data-slide hidden={index !== 0}>
-      <img class="backdrop" src={`${assets}/${item.image}.webp`}
-        srcset={index === 0 ? `${assets}/reflections-klein.webp 740w, ${assets}/reflections.webp 1245w` : undefined}
-        sizes={index === 0 ? "100vw" : undefined} alt={copy.slides[index].alt}
-        loading={index === 0 ? "eager" : "lazy"} fetchpriority={index === 0 ? "high" : "auto"} width="1245" height="1759" />
-      <div class="hero-frame">
-        <div class="hero-text">
-          <h2>{copy.slides[index].title.map(line => <span>{line}</span>)}</h2>
-          <p>{copy.slides[index].intro}</p>
-        </div>
-        <a class="explore" href={getLocalizedPath("/kollektionen/", lang)}><span aria-hidden="true">→</span><span class="link-label">{copy.discover}</span></a>
-        <a class="feature" href={shop + item.slug + "/"}>
-          <img alt="" src={`${assets}/${item.thumbnail}.webp`} width="106" height="106" />
-          <span><strong class="link-label">{item.label}</strong><small>{copy.detail} <span aria-hidden="true">↗</span></small></span>
-        </a>
-      </div>
-    </div>
-  ))}
-  <div class="dots" data-selectors hidden role="group" aria-label={copy.select}>
-    {editions.map((item, index) => <button type="button" aria-label={item.label} aria-pressed={index === 0 ? "true" : "false"}><span></span></button>)}
+<header class="home-hero">
+  <img class="hero-photo" src="/images/startseite/service.webp"
+    srcset="/images/startseite/service-klein.webp 800w, /images/startseite/service.webp 1600w"
+    sizes="(max-width: 670px) 100vw, 69vw" width="1600" height="1133" alt={copy.serviceAlt} fetchpriority="high" />
+  <div class="hero-frame">
+    <h1><span>{copy.heroTitle[0]}</span>{" "}<span>{copy.heroTitle[1]}</span></h1>
+    <p>{copy.heroIntro}</p>
+    <a class="explore" href="#herkunft"><span class="link-label">{copy.heroLink}</span><span aria-hidden="true">→</span></a>
   </div>
-</section>
+</header>
 <style>
-  .edition { position: relative; background: #544f43; color: #fffdf6; }
-  .slide { position: relative; isolation: isolate; }
-  .slide[hidden], .dots[hidden] { display: none; }
-  .backdrop { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 58% 47%; }
-  .slide:before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg,rgba(31,28,21,.70),rgba(40,37,29,.43) 45%,rgba(40,37,29,.17) 82%), linear-gradient(180deg,rgba(33,31,26,.29),transparent 25%,transparent 65%,rgba(31,28,21,.30)); }
-  .hero-frame { margin: auto; max-width: 1680px; min-height: clamp(590px,58vw,810px); display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto; padding: 120px var(--inset) clamp(36px,4vw,70px); gap: 20px; }
-  .hero-text { grid-column: 1/-1; align-self: center; padding-block: 36px 0; }
-  h2 { font: 720 clamp(4.5rem,8vw,9rem)/.95 var(--font-sans-stack); letter-spacing: -.065em; margin: 0; color: inherit; }
-  h2 span { display: block; }
-  .hero-text p { max-width: 34ch; font-size: clamp(1.02rem,1.35vw,1.4rem); line-height: 1.4; margin-top: 25px; }
-  .explore, .feature { text-decoration: none; align-self: end; display: inline-flex; gap: .75em; align-items: center; width: fit-content; }
-  .explore { min-height: 44px; font-size: .96rem; font-weight: 600; }
-  .explore [aria-hidden] { font-size: 1.2em; }
-  .feature { text-shadow: 0 1px 5px #29261d; background: rgba(37,34,26,.58); padding-right: 14px; }
-  .feature img { width: clamp(64px,6.6vw,106px); height: auto; aspect-ratio: 1; object-fit: cover; }
-  .feature strong,.feature small { display: block; }
-  .feature strong { font-size: .95rem; }
-  .feature small { margin-top: .3em; font-size: .77rem; }
-  .dots { position: absolute; top: 50%; right: max(2%,calc((100% - 1670px)/2)); transform: translateY(-50%); display: grid; }
-  .dots button { display: grid; place-items:center; width: 34px; height: 30px; cursor:pointer; }
-  .dots span { width: 9px; height: 9px; border: 1px solid white; box-shadow: 0 0 1px 1px #615e54; border-radius: 50%; }
-  .dots [aria-pressed=true] span { background: white; }
-  @media(max-width: 670px) {
-    .hero-frame { min-height: 620px; padding: 119px var(--inset) 26px; grid-template-columns: 1fr; gap: 16px; }
-    .hero-text { padding-top: 0; }
-    h2 { font-size: clamp(3.65rem,12.9vw,5.4rem); }
-    .hero-text p { font-size: 1rem; max-width: 27ch; }
-    .feature { grid-row: 2; justify-self: start; }
-    .feature img { width: 54px; }
-    .explore { grid-row: 3; }
-    .dots { right: 3px; }
-    .backdrop { object-position: 61% 45%; }
+  .home-hero { position: relative; isolation: isolate; background: #1b1916; color: #fffdf6; }
+  .hero-photo { position: absolute; z-index: -2; inset: 0 0 0 auto; width: 69%; height: 100%; object-fit: cover; object-position: 54% 62%; }
+  .home-hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #1b1916 31%, rgb(27 25 22 / 93%) 38%, transparent 68%), linear-gradient(180deg, rgb(15 14 12 / 65%), transparent 29%); }
+  .hero-frame { margin-inline: auto; max-width: 1680px; min-height: clamp(400px, 36vw, 530px); padding: 116px var(--inset) clamp(22px, 2.4vw, 42px); display: grid; align-content: end; }
+  h1 { margin: 0; font: 720 clamp(3.2rem, 5.7vw, 6.3rem)/.97 var(--font-sans-stack); letter-spacing: -.06em; text-wrap: balance; }
+  h1 span { display: block; }
+  p { margin: 16px 0 8px; max-width: 35ch; font-size: clamp(1rem, 1.18vw, 1.2rem); line-height: 1.42; }
+  .explore { display: inline-flex; gap: .6em; align-items: center; width: fit-content; min-height: 44px; font-size: .94rem; font-weight: 600; }
+  .explore .link-label { text-decoration: underline; }
+  @media (max-width: 670px) {
+    .hero-frame { min-height: 455px; padding-block: 115px 18px; }
+    .hero-photo { width: 100%; object-position: 64% 52%; }
+    .home-hero::after { background: linear-gradient(180deg, rgb(16 14 12 / 75%), transparent 36%), linear-gradient(90deg, rgb(18 16 13 / 79%), rgb(18 16 13 / 42%) 64%, transparent), linear-gradient(0deg, rgb(18 16 13 / 77%), transparent 65%); }
+    h1 { font-size: clamp(2.8rem, 9.5vw, 3.8rem); }
+    p { max-width: 31ch; margin-top: 13px; }
   }
 </style>
-<script>
-  for (const edition of document.querySelectorAll<HTMLElement>("[data-edition]")) {
-    const controls = edition.querySelector<HTMLElement>("[data-selectors]");
-    if (!controls) continue;
-    const buttons = Array.from(controls.querySelectorAll("button"));
-    const slides = edition.querySelectorAll<HTMLElement>("[data-slide]");
-    buttons.forEach((button, index) => {
-      button.addEventListener("click", () => {
-        slides.forEach((slide, i) => { slide.hidden = i !== index; });
-        buttons.forEach((item, i) => item.setAttribute("aria-pressed", String(i === index)));
-      });
-    });
-    controls.hidden = false;
-  }
-</script>
