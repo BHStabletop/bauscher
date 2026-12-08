@@ -11,15 +11,14 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
     <img class="hero-photo" src="/images/kollektionen/rays-am-tisch.webp"
       srcset="/images/kollektionen/rays-am-tisch-klein.webp 690w, /images/kollektionen/rays-am-tisch.webp 1245w"
       sizes="(max-width: 670px) 100vw, 66vw" width="1245" height="1759" fetchpriority="high" alt={copy.heroAlt} />
-    <div class="frame hero-inner">
+    <div class="frame hero-inner catalog-hero-frame">
       <div>
-        <p class="edition">{copy.edition}</p>
         <h1>{copy.title}</h1>
         <p class="lead">{copy.intro}</p>
       </div>
       <div class="hero-links">
-        <a href="#uebersicht"><span aria-hidden="true">↓</span> {copy.browse}</a>
-        <a href="#purity-rays">PURITY RAYS <span aria-hidden="true">↓</span></a>
+        <a href="#uebersicht">{copy.browse}</a>
+        <a href="#purity-rays">PURITY RAYS</a>
       </div>
     </div>
   </header>
@@ -37,20 +36,15 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
           <p>{group.intro[lang]}</p>
         </div>
         <div class:list={["ranges", { "service-ranges": group.id === "buffet-service" }]}>
-          {group.ranges.map(range => {
-            const Tag = range.shop === false ? "div" : "a";
-            const url = range.shop === false ? undefined : shop + (range.shop ?? range.id) + "/";
-            return (
-              <article class="range" id={range.id} aria-labelledby={`${range.id}-title`}>
-                <Tag class="range-top" href={url} aria-labelledby={url ? `${range.id}-title` : undefined}>
-                  <img src={range.image ?? `/images/kollektionen/${range.id}.webp`} width="720" height="576" loading="lazy" decoding="async" alt={range.alt[lang]} />
-                  <h3 id={`${range.id}-title`}>{range.name}{url && <span aria-hidden="true">↗</span>}</h3>
-                </Tag>
-                <p>{range.description[lang]}</p>
-                {range.id === "purity-rays" && <a class="related" href={shop + "purity/"}>{copy.purityLink} <span aria-hidden="true">↗</span></a>}
-              </article>
-            );
-          })}
+          {group.ranges.map(range => (
+            <article class="range" id={range.id} aria-labelledby={`${range.id}-title`}>
+              <a class="range-top" href={shop + (range.shop ?? range.id) + "/"} aria-labelledby={`${range.id}-title`}>
+                <img src={range.image ?? `/images/kollektionen/${range.id}.webp`} width="720" height="576" loading="lazy" decoding="async" alt={range.alt[lang]} />
+                <h3 id={`${range.id}-title`}>{range.name}<span aria-hidden="true">↗</span></h3>
+              </a>
+              <p>{range.description[lang]}</p>
+            </article>
+          ))}
         </div>
       </section>
     ))}
@@ -74,11 +68,11 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
   .hero { position: relative; isolation: isolate; background: #15110e; color: #fffdf6; }
   .hero-photo { position: absolute; z-index: -2; inset: 0 0 0 auto; width: 66%; height: 100%; object-fit: cover; object-position: 54% 51%; }
   .hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #15110e 34%, rgb(21 17 14 / 90%) 40%, transparent 68%), linear-gradient(180deg, rgb(15 12 10 / 69%), rgb(15 12 10 / 47%) 13%, transparent 29%, transparent 73%, rgb(15 12 10 / 66%)); }
-  .hero-inner { display: grid; align-content: end; gap: clamp(44px, 5vw, 80px); min-height: clamp(510px, 43vw, 715px); padding-block: 145px clamp(28px, 3vw, 54px); }
-  .edition { margin-bottom: 15px; font-size: .9rem; font-weight: 600; }
+  .hero-inner { display: grid; align-content: end; gap: clamp(44px, 5vw, 80px); padding-block: 145px clamp(28px, 3vw, 54px); }
   .lead { max-width: 35ch; margin-top: 21px; font-size: clamp(1.02rem, 1.35vw, 1.35rem); line-height: 1.45; }
   .hero-links { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .hero-links a, .contents a, .related { display: inline-flex; gap: .55em; align-items: center; min-height: 44px; font-weight: 600; font-size: .94rem; }
+  .hero-links a, .contents a { display: inline-flex; gap: .55em; align-items: center; min-height: 44px; font-weight: 600; font-size: .94rem; }
+  .hero-links a { text-decoration: underline; text-underline-offset: .24em; }
   .hero-links a:last-child { font-size: .82rem; }
   a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: .24em; }
   .contents { display: flex; flex-wrap: wrap; column-gap: clamp(24px, 3vw, 56px); padding-block: 12px; border-bottom: 1px solid #c8c4b8; }
@@ -94,7 +88,6 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
   h3 { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-top: 14px; letter-spacing: -.035em; font-size: clamp(1.25rem, 1.55vw, 1.75rem); line-height: 1.12; }
   h3 span { font-size: .8em; font-weight: 500; }
   .range p { max-width: 47ch; margin-top: 8px; font-size: 1rem; }
-  .related { font-size: .85rem; text-decoration: underline; text-underline-offset: .25em; }
   .further { display: grid; grid-template-columns: .9fr 1.1fr; gap: 8%; }
   .further h2 { max-width: 14ch; }
   .further ul { list-style: none; margin: 0; padding: 0; }
@@ -106,8 +99,7 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
     h1 { font-size: clamp(2.85rem, 10.7vw, 4.5rem); }
     .hero-photo { width: 100%; object-position: 50% 40%; }
     .hero::after { background: linear-gradient(180deg, rgb(17 13 10 / 52%), transparent 30%, rgb(17 13 10 / 55%) 49%, rgb(17 13 10 / 95%) 68%, #15110e); }
-    .hero-inner { min-height: 595px; padding-block: 285px 19px; gap: 18px; }
-    .edition { margin-bottom: 10px; }
+    .hero-inner { padding-block: 285px 19px; gap: 18px; }
     .lead { max-width: 33ch; margin-top: 16px; }
     .contents { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
     .section-head, .further { grid-template-columns: 1fr; gap: 16px; }

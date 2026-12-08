@@ -3,8 +3,8 @@ import { getLangFromUrl, useTranslations, getLocalizedPath } from "../i18n/ui";
 import { INSTAGRAM_URL, INSTAGRAM_HANDLE } from "../consts";
 import Logo from "./Logo.astro";
 
-interface Props { catalog?: boolean }
-const { catalog = false } = Astro.props;
+interface Props { catalog?: boolean; contactHref: string }
+const { catalog = false, contactHref } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
@@ -20,7 +20,7 @@ const t = useTranslations(lang);
     <nav class="pg-footer__links" aria-label="Footer">
       <a href={getLocalizedPath("/impressum", lang)}>{t("footer.impressum")}</a>
       <a href={getLocalizedPath("/datenschutz", lang)}>{t("footer.datenschutz")}</a>
-      <a href={getLocalizedPath("/#kontakt", lang)}>{t("nav.contact")}</a>
+      <a href={contactHref}>{t("nav.contact")}</a>
     </nav>
 
     <a class="pg-btn pg-btn--dark pg-footer__insta" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={t("footer.instagram")}>

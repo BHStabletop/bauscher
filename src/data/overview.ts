@@ -6,7 +6,7 @@ interface Range {
   id: string;
   name: string;
   image?: string;
-  shop?: string | false;
+  shop?: string;
   description: Localized;
   alt: Localized;
 }
@@ -23,23 +23,19 @@ export const overview = {
     title: "Kollektionen",
     intro: "Ein Teller mit feinem Relief für das Bankett, eine stapelbare Schale für das Mittagsgeschäft. Entdecken Sie Porzellan für Ihren Tisch und Ihren Service.",
     description: "Die BAUSCHER-Kollektionen aus dem Katalog 2027. Entdecken Sie Formen und Reliefs für Tisch, Buffet und Service.",
-    edition: "Katalog 2027",
     browse: "Zur Übersicht",
     heroAlt: "Ein weißer PURITY RAYS Teller mit fächerförmigem Relief auf dunklem Holz.",
     navigation: "Bereiche der Kollektionsübersicht",
     further: "Weitere Kollektionen",
-    purityLink: "Zur Kollektion PURITY",
   },
   en: {
     title: "Collections",
     intro: "A finely embossed plate for a banquet, a stackable bowl for the lunch rush. Explore porcelain for the way you set your table and run your service.",
     description: "The BAUSCHER collections from the 2027 catalogue. Explore shapes and reliefs for the table, buffet and service.",
-    edition: "Catalogue 2027",
     browse: "Browse the collections",
     heroAlt: "A white PURITY RAYS plate with a fan-like embossed rim on dark wood.",
     navigation: "Collection overview sections",
     further: "More collections",
-    purityLink: "Explore the PURITY collection",
   },
 } as const;
 
@@ -58,7 +54,7 @@ export const groups: Group[] = [
       },
       {
         id: "purity-rays", name: "PURITY RAYS",
-        shop: false,
+        shop: "purity",
         description: { de: "Feine Linien laufen fächerförmig über die Fahne des Tellers. Die glatte Mitte lässt dem Gericht Raum.", en: "Fine lines fan out across the rim. The smooth centre leaves an open space for plating." },
         alt: { de: "Zwei weiße Teller mit feinem Linienrelief und ein Glas Weißwein.", en: "Two white plates with fine linear relief beside a glass of white wine." },
       },

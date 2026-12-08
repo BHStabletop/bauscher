@@ -5,7 +5,7 @@ import Header from "../components/Header.astro";
 import CatalogHeader from "../components/CatalogHeader.astro";
 import { home } from "../data/home";
 import Footer from "../components/Footer.astro";
-import { getLangFromUrl, useTranslations } from "../i18n/ui";
+import { getLangFromUrl, getLocalizedPath, useTranslations } from "../i18n/ui";
 import { GTM_ID } from "../consts";
 
 interface Props {
@@ -23,6 +23,7 @@ const {
   description = page === "home" ? home[lang].description : t("site.description"),
 } = Astro.props;
 const catalog = page !== undefined;
+const contactHref = page === "brand" ? "#kontakt" : getLocalizedPath("/#kontakt", lang);
 ---
 
 <html lang={lang}>
@@ -96,11 +97,11 @@ const catalog = page !== undefined;
   <body class:list={["font-sans antialiased", { "catalog-edition": catalog }]}>
     {/* GTM noscript fallback - will only work if user has given consent */}
 
-    {catalog ? <CatalogHeader /> : <Header />}
+    {catalog ? <CatalogHeader {contactHref} /> : <Header />}
     <main>
       <slot />
     </main>
-    <Footer {catalog} />
+    <Footer {catalog} {contactHref} />
     <CookieBanner />
   </body>
 </html>

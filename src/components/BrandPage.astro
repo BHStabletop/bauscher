@@ -1,4 +1,5 @@
 ---
+import { CONTACT_EMAIL } from "../consts";
 import { brand } from "../data/brand";
 import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
 
@@ -8,12 +9,12 @@ const copy = brand[lang];
 <article class="brand">
   <header class="hero">
     <img class="hero-photo" src="/images/marke/am-pass.webp" width="830" height="1173" alt={copy.heroAlt} fetchpriority="high" />
-    <div class="frame hero-inner">
+    <div class="frame hero-inner catalog-hero-frame">
       <div>
         <h1>{copy.title}</h1>
         <p>{copy.intro}</p>
       </div>
-      <a class="story-link" href="#geschichte"><span aria-hidden="true">↓</span> {copy.storyLink}</a>
+      <a class="story-link" href="#geschichte">{copy.storyLink}</a>
     </div>
   </header>
 
@@ -44,6 +45,29 @@ const copy = brand[lang];
     </div>
   </section>
 
+  <section class="frame quality" aria-labelledby="quality-title">
+    <img src="/images/startseite/handwerk.webp" width="829" height="1173" loading="lazy" alt={copy.qualityAlt} />
+    <div>
+      <p class="label">{copy.qualityLabel}</p>
+      <h2 id="quality-title">{copy.qualityTitle}</h2>
+      <p class="body-copy">{copy.qualityText}</p>
+    </div>
+  </section>
+
+  <section class="service-notes" aria-labelledby="service-title">
+    <div class="frame service-grid">
+      <h2 id="service-title">{copy.serviceTitle}</h2>
+      <div>
+        <h3>{copy.serviceBanquet}</h3>
+        <p>{copy.serviceBanquetText}</p>
+      </div>
+      <div>
+        <h3>{copy.serviceBuffet}</h3>
+        <p>{copy.serviceBuffetText}</p>
+      </div>
+    </div>
+  </section>
+
   <section class="frame range" aria-labelledby="range-title">
     <img class="range-photo" src="/images/marke/formen.webp" width="780" height="1100" loading="lazy" alt={copy.rangeAlt} />
     <div class="chapter">
@@ -55,22 +79,49 @@ const copy = brand[lang];
       </div>
     </div>
   </section>
+  <section class="frame decor" aria-labelledby="decor-title">
+    <div class="decor-head">
+      <h2 id="decor-title">{copy.decorTitle}</h2>
+      <p class="body-copy">{copy.decorIntro}</p>
+    </div>
+    <div class="decor-pair">
+      <figure>
+        <img src="/images/marke/gradient.webp" width="830" height="1172" loading="lazy" alt={copy.gradientAlt} />
+        <figcaption><strong>GRADIENT</strong>{copy.gradientText}</figcaption>
+      </figure>
+      <figure>
+        <img src="/images/marke/nostalgia.webp" width="829" height="1173" loading="lazy" alt={copy.nostalgiaAlt} />
+        <figcaption><strong>NOSTALGIA</strong>{copy.nostalgiaText}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="kontakt" class="brand-contact" aria-labelledby="contact-title">
+    <div class="frame contact-inner">
+      <img src="/images/marke/restaurantservice.webp" width="830" height="1173" loading="lazy" alt={copy.contactAlt} />
+      <div>
+        <h2 id="contact-title">{copy.contactTitle}</h2>
+        <p class="body-copy">{copy.contactText}</p>
+        <a class="contact-link" href={`mailto:${CONTACT_EMAIL}`}>{copy.contactLink}</a>
+      </div>
+    </div>
+  </section>
 </article>
 
 <style>
   .brand { background: #f2efe9; color: #202019; }
   .frame { width: min(100%, 1680px); margin-inline: auto; padding-inline: var(--inset); }
   h1, h2 { margin: 0; font-family: var(--font-sans-stack); font-weight: 720; }
-  h1 { max-width: 7.5ch; font-size: clamp(4.5rem, 8.6vw, 9.5rem); letter-spacing: -.065em; line-height: .96; }
+  h1 { max-width: 7.5ch; font-size: clamp(4rem, 7.05vw, 8.25rem); letter-spacing: -.065em; line-height: .96; }
   h2 { font-size: clamp(2.4rem, 4.25vw, 5rem); letter-spacing: -.055em; line-height: 1.02; }
   p, figure { margin: 0; }
   .hero { position: relative; isolation: isolate; color: #fffdf6; background: #151413; }
   .hero-photo { position: absolute; z-index: -2; inset: 0 0 0 auto; width: 66%; height: 100%; object-fit: cover; object-position: 50% 49%; }
   .hero::after { content: ""; z-index: -1; position: absolute; inset: 0; background: linear-gradient(90deg, #151413 30%, rgb(21 20 19 / 95%) 35%, transparent 68%), linear-gradient(180deg, rgb(10 9 8 / 55%), transparent 26%); }
-  .hero-inner { display: grid; align-content: end; gap: clamp(38px, 5vw, 80px); min-height: clamp(580px, 53vw, 800px); padding-block: 145px clamp(32px, 4vw, 65px); }
-  .hero-inner p { margin-top: 24px; max-width: 33ch; font-size: clamp(1.02rem, 1.3vw, 1.35rem); line-height: 1.43; }
+  .hero-inner { display: grid; align-content: end; gap: clamp(16px, 1.55vw, 28px); padding-block: 108px clamp(28px, 3vw, 54px); }
+  .hero-inner p { margin-top: 18px; max-width: 33ch; font-size: clamp(1.02rem, 1.3vw, 1.35rem); line-height: 1.43; }
   .story-link, .collection-link { display: inline-flex; align-items: center; gap: .65em; min-height: 44px; width: fit-content; font-size: .96rem; font-weight: 600; }
-  .story-link:hover, .collection-link { text-decoration: underline; text-underline-offset: .3em; }
+  .story-link, .collection-link { text-decoration: underline; text-underline-offset: .3em; }
   .collection-link { margin-top: 18px; }
   .collection-link:hover { text-decoration-thickness: 2px; }
   .history, .range { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 9%; padding-block: clamp(58px, 8vw, 140px); }
@@ -90,11 +141,41 @@ const copy = brand[lang];
   .range-photo { width: 86%; height: auto; }
   .range .chapter { padding-block: 2% 5%; }
 
+  .quality, .decor { padding-block: clamp(54px, 7vw, 115px); }
+  .quality, .decor-head, .decor-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8%; }
+  .quality { align-items: center; }
+  .quality img { width: 85%; aspect-ratio: 1.12; object-fit: cover; object-position: center 57%; }
+  .quality h2 { margin-top: 20px; max-width: 13ch; }
+  .service-notes { background: #e5e1d8; }
+  .service-grid { display: grid; grid-template-columns: 1.05fr 1fr 1fr; gap: 5%; padding-block: clamp(42px, 5vw, 86px); }
+  .service-grid h2 { max-width: 11ch; }
+  .service-grid h3 { margin: 0 0 12px; font: 650 clamp(1.25rem, 1.65vw, 1.75rem)/1.12 var(--font-sans-stack); letter-spacing: -.035em; }
+  .service-grid p, .decor figcaption { font-size: 1rem; line-height: 1.5; }
+  .decor-head { align-items: end; margin-bottom: clamp(24px, 3vw, 50px); }
+  .decor-head .body-copy { margin: 0; }
+  .decor-pair { gap: 4%; }
+  .decor-pair img { aspect-ratio: 1.22; object-fit: cover; object-position: 50% 58%; }
+  .decor figcaption { max-width: 47ch; color: inherit; margin-top: 14px; }
+  .decor figcaption strong { display: block; margin-bottom: 5px; }
+  .brand-contact { background: #282821; color: #fffdf6; }
+  .contact-inner { display: grid; grid-template-columns: .65fr 1fr; align-items: center; gap: 10%; padding-block: clamp(42px, 5vw, 82px); }
+  .contact-inner img { width: 100%; aspect-ratio: 1.25; object-fit: cover; object-position: center 45%; }
+  .contact-inner h2 { max-width: 17ch; }
+  .contact-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 20px; padding: 8px 18px; background: #f2efe9; color: #202019; font-weight: 650; font-size: 1rem; }
+  .contact-link:hover { text-decoration: underline; text-underline-offset: .22em; }
+
   @media (max-width: 670px) {
+    .quality, .service-grid, .decor-head, .decor-pair, .contact-inner { grid-template-columns: 1fr; gap: 24px; }
+    .quality img { width: 100%; }
+    .quality h2 { margin-top: 12px; }
+    .service-grid h2 { max-width: none; }
+    .service-grid h3 { margin-bottom: 7px; }
+    .decor-pair { gap: 32px; }
+    .contact-inner img { aspect-ratio: 1.85; }
     h1 { font-size: clamp(3.8rem, 13vw, 5.5rem); }
     .hero-photo { width: 100%; object-position: center 42%; }
     .hero::after { background: linear-gradient(180deg, rgb(17 16 15 / 70%), transparent 32%, rgb(17 16 15 / 83%) 67%, #151413); }
-    .hero-inner { min-height: 645px; padding-block: 220px 25px; gap: 20px; }
+    .hero-inner { padding-block: 150px 19px; gap: 20px; }
     .hero-inner p { max-width: 32ch; margin-top: 16px; }
     .history, .range, .kiln-copy { grid-template-columns: 1fr; gap: 25px; }
     .history .chapter, .range .chapter { padding: 0; }

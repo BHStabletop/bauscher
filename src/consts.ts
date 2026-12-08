@@ -3,5 +3,7 @@
 // Example: "GTM-XXXXXXX"
 export const GTM_ID = "";
 
+export const CONTACT_EMAIL = "info@bhs-tabletop.de";
+
 export const INSTAGRAM_URL = "https://www.instagram.com/bauscher.tableware/";
 export const INSTAGRAM_HANDLE = "bauscher.tableware";

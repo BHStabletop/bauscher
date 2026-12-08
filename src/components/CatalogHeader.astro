@@ -1,6 +1,8 @@
 ---
 import { getLangFromUrl, getLocalizedPath, useTranslations } from "../i18n/ui";
 
+interface Props { contactHref: string }
+const { contactHref } = Astro.props;
 const pagePath = getLocalizedPath(Astro.url.pathname, "de").replace(/\/$/, "");
 
 const lang = getLangFromUrl(Astro.url);
@@ -14,7 +16,7 @@ const t = useTranslations(lang);
     <nav aria-label={t("nav.main")}>
       <a href={getLocalizedPath("/kollektionen/", lang)} aria-current={pagePath === "/kollektionen" ? "page" : undefined}>{t("nav.collections")}</a>
       <a href={getLocalizedPath("/ueber-die-marke/", lang)} aria-current={pagePath === "/ueber-die-marke" ? "page" : undefined}>{t("nav.about")}</a>
-      <a href={getLocalizedPath("/#kontakt", lang)}>{t("nav.contact")}</a>
+      <a href={contactHref}>{t("nav.contact")}</a>
     </nav>
     <div class="languages" aria-label={lang === "de" ? "Sprachauswahl" : "Choose language"}>
       <a href={getLocalizedPath(Astro.url.pathname, "de")} lang="de" hreflang="de" aria-current={lang === "de" ? "page" : undefined}>DE</a>

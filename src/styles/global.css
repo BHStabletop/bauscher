@@ -193,7 +193,11 @@ img {
   }
 }
 
-/* Catalogue palette for the homepage and brand story. */
+/* Shared height for editorial page headers. Navigation links use text without down arrows. */
+.catalog-hero-frame { min-height: clamp(510px, 43vw, 715px); }
+@media (max-width: 670px) { .catalog-hero-frame { min-height: 595px; } }
+
+/* Catalogue palette for the redesigned pages. */
 body.catalog-edition {
   --inset: clamp(20px, 8.2vw, 138px);
   --font-sans-stack: "Work Sans", "Helvetica Neue", Arial, sans-serif;

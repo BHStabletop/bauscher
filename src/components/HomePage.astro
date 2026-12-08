@@ -1,5 +1,6 @@
 ---
 import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
+import { CONTACT_EMAIL } from "../consts";
 import { home } from "../data/home";
 import HomeHero from "./HomeHero.astro";
 import FeedWall from "./FeedWall.astro";
@@ -72,7 +73,7 @@ const details = [
       <p class="label">{copy.contactLabel}</p>
       <h2 id="contact-title">{copy.contactTitle}</h2>
       <p>{copy.contactText}</p>
-      <a class="quiet-link" href="mailto:info@bhs-tabletop.de">{copy.contactAction} <span aria-hidden="true">↗</span></a>
+      <a class="quiet-link" href={`mailto:${CONTACT_EMAIL}`}>{copy.contactAction} <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 </div>
