@@ -57,9 +57,10 @@ export const ui = {
     "footer.instagram": "BAUSCHER auf Instagram",
 
     // Cookie banner
-    "cookie.title": "Wir verwenden Cookies",
+    "cookie.title": "Cookie-Einstellungen",
+    "cookie.analytics": "Mit Ihrer Zustimmung verwenden wir Google Analytics über den Google Tag Manager, um zu erfahren, wie unsere Website genutzt wird.",
     "cookie.text":
-      "Wir nutzen notwendige Cookies, damit diese Website funktioniert. Mit Ihrer Zustimmung nutzen wir außerdem Google Analytics (über Google Tag Manager), um die Nutzung der Website zu verstehen und zu verbessern, und zeigen eingebettete YouTube-Videos an. Mehr dazu in unserer",
+      "Wir speichern Ihre Auswahl in diesem Browser. Sie können sie jederzeit über die Cookie-Einstellungen am Seitenende ändern. Mehr dazu in unserer",
     "cookie.privacyLink": "Datenschutzerklärung",
     "cookie.acceptAll": "Alle akzeptieren",
     "cookie.rejectAll": "Nur notwendige",
@@ -121,9 +122,10 @@ export const ui = {
     "footer.cookieSettings": "Cookie settings",
     "footer.instagram": "BAUSCHER on Instagram",
 
-    "cookie.title": "We use cookies",
+    "cookie.title": "Cookie settings",
+    "cookie.analytics": "With your consent, we use Google Analytics through Google Tag Manager to understand how people use our website.",
     "cookie.text":
-      "We use necessary cookies to make this site work. With your consent, we also use Google Analytics (via Google Tag Manager) to understand and improve how the site is used, and display embedded YouTube videos. Learn more in our",
+      "We save your choice in this browser. You can change it at any time using the cookie settings at the bottom of the page. Learn more in our",
     "cookie.privacyLink": "privacy policy",
     "cookie.acceptAll": "Accept all",
     "cookie.rejectAll": "Necessary only",

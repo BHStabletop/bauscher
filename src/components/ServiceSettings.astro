@@ -12,8 +12,8 @@ const settings = [
   },
   {
     image: "/images/einsatzbereiche/restaurant.webp",
-    de: { name: "Restaurant", text: "Beim Anrichten bleibt Platz für Beilagen, Kräuter und Sauce.", alt: "Hände richten ein Gericht auf einem weißen Teller an." },
-    en: { name: "Restaurants", text: "Room on the plate for garnishes, fresh herbs and sauce.", alt: "Hands adding the finishing touches to a dish on a white plate." },
+    de: { name: "Restaurant", text: "Ein Service für die ganze Karte, vom Mittagstisch bis zum Menü am Abend.", alt: "Hände richten ein Gericht auf einem weißen Teller an." },
+    en: { name: "Restaurants", text: "One range for the whole menu, from a quick lunch to a full evening meal.", alt: "Hands adding the finishing touches to a dish on a white plate." },
   },
   {
     image: "/images/einsatzbereiche/airflow-tablett.webp",
@@ -28,7 +28,10 @@ const settings = [
 ];
 ---
 <section id="einsatzbereiche" aria-labelledby="settings-title">
-  <h2 id="settings-title">{lang === "de" ? "Einsatzgebiete" : "Service settings"}</h2>
+  <h2 id="settings-title">{lang === "de" ? "Einsatzbereiche" : "Service settings"}</h2>
+  <p class="settings-intro">{lang === "de"
+    ? "Professionelles Hotel- und Gastronomiegeschirr für jeden Betrieb."
+    : "Professional tableware for every kind of operation."}</p>
   <ul>
     {settings.map(setting => (
       <li>
@@ -41,7 +44,8 @@ const settings = [
 </section>
 <style>
   section { width: min(100%, 1680px); margin-inline: auto; padding: 0 var(--inset) clamp(64px, 7.5vw, 126px); }
-  h2 { margin: 0 0 clamp(24px, 3vw, 46px); }
+  h2 { margin: 0; }
+  .settings-intro { margin: 12px 0 clamp(24px, 3vw, 46px); font-size: var(--type-body); }
   ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(16px, 1.9vw, 32px); list-style: none; margin: 0; padding: 0; }
   li { min-width: 0; display: grid; grid-template-rows: subgrid; grid-row: span 3; }
   img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }

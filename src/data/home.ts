@@ -5,12 +5,12 @@ export const home = {
     "all": "Alle Kollektionen",
     "series": [
       "Fahnen- und Coupteller für den ganzen Tag.",
-      "Sicher stapeln, auch auf engem Raum.",
+      "Markante Facetten prägen die EDGE-Teller. Breite Stapelflächen geben ihnen im Regal Halt.",
       "Glatte Formen und feines Stäbchenrelief."
     ],
     "seriesAlts": ["Weißes PURITY-Gedeck mit Sauciere und angerichtetem Teller.", "Fischgericht auf einem EDGE-Teller, dahinter eine facettierte Schale.", "SCOPE-Teller und Kaffeetassen auf einem runden Tisch."],
     "heritageTitle": "Hotelporzellan aus Weiden. Seit 1881.",
-    "heritageText": "1881 gründeten August und Conrad Bauscher in Weiden eine Porzellanfabrik für die Hotellerie. Bis heute beschäftigt uns dieselbe Frage. Wie muss ein Teller geformt sein, damit er das Gericht zur Geltung bringt und beim Servieren gut in der Hand liegt?",
+    "heritageText": "1881 gründeten August und Conrad Bauscher in Weiden eine Porzellanfabrik für die Hotellerie. Bis heute fragen wir uns, wie ein Teller das Gericht zur Geltung bringen und zugleich den Service erleichtern kann.",
     "serviceAlt": "Ein Koch richtet ein Fischgericht auf einem weißen Porzellanteller an.",
     "storyLink": "Mehr über BAUSCHER",
     "details": "Porzellan im Detail",
@@ -18,7 +18,7 @@ export const home = {
     "objects": [
       "Kaffeeservice",
       "Fahnenteller",
-      "Schalen und Bowls"
+      "Schalen"
     ],
     "objectAlts": [
       "Weiße Kaffeekanne, Tasse und Untertasse auf grauem Grund.",
@@ -34,17 +34,17 @@ export const home = {
     "performanceTitle": "Für viele Jahre im Service.",
     "performanceAlt": "Salbeigrüne und weiße Teller, Schalen und Tassen der Kollektion EDGE, übereinandergestapelt.",
     "performanceText": [
-      "Ein Teller soll beim Servieren gut in der Hand liegen und nach dem Abräumen sicher auf dem Stapel stehen. Solche Handgriffe bestimmen, wie wir Rand und Fuß gestalten.",
-      "Robuste Kanten bewähren sich Tag für Tag. Die klaren Formen lassen dem Gericht Raum, auch wenn sich die Speisekarte über die Jahre verändert."
+      "Ein Teller soll beim Servieren gut in der Hand liegen und nach dem Abräumen sicher auf dem Stapel stehen. Für diese Prozesssicherheit stimmen wir Rand und Fuß aufeinander ab.",
+      "Auch in der Spülküche muss sich Profiporzellan bewähren. BAUSCHER entwickelt es für Tausende Spülgänge im täglichen Betrieb."
     ],
     "design": {
       "title": "Zeitloses Design. Langlebiges Porzellan.",
-      "text": "In der weißen PURITY-Schale fallen das tiefe Rot der Vorspeise und die zarten grünen Blätter sofort ins Auge. Die sanfte Rundung lässt Platz zum Anrichten. Beim Brennen erhält das Porzellan seine dichte Oberfläche, die dem täglichen Spülen standhält.",
+      "text": "Die sanft gerundete PURITY-Schale passt zum klassischen Fahnenteller ebenso wie zur schlichten Coupform. Der warme Weißton von Noble China verbindet die Stücke zu einem Gedeck. Das Porzellan ist spülmaschinenfest.",
       "alt": "Zwei weiße PURITY-Schalen mit einer dunkelroten Vorspeise, daneben rosafarbene Gläser."
     },
     "functionStory": {
       "title": "Funktion formt Design.",
-      "text": "Am Frühstückstisch schenkt der Service Tee ein, beim Bankett trägt er Teller an den Tisch. Bei der B1100-Teekanne liegen Griff und Ausguss auf einer Linie. Beim MAÎTRE-Teller lässt der breite Rand Platz für die Finger. Die Küche kann die ganze Tellermitte zum Anrichten nutzen.",
+      "text": "Beim Frühstück schenkt das Serviceteam Tee aus der B1100-Kanne ein. Griff und Ausguss liegen auf einer Linie. Beim Bankett bietet der breite Rand des MAÎTRE-Tellers Platz für die Finger. Die Mitte bleibt frei zum Anrichten.",
       "link": "So prüfen wir unser Porzellan",
       "alt": "Weiße B1100-Teekannen von oben. Die runden Deckel, kurzen Griffe und Ausgüsse sind deutlich zu sehen."
     },
@@ -53,7 +53,7 @@ export const home = {
     "newsItems": {
       "rays": {
         "title": "PURITY RAYS",
-        "text": "Feine Linien fächern sich auf der Tellerfahne auf. Die Mitte bleibt glatt und lässt Platz zum Anrichten.",
+        "text": "Feine Linien fächern sich auf dem Tellerrand auf und fangen das Licht ein. Die Mitte bleibt glatt.",
         "alt": "Zwei weiße Teller mit fächerförmigem Linienrelief und einem Glas Weißwein."
       },
       "gradient": {
@@ -63,7 +63,7 @@ export const home = {
       }
     },
     "referenceTitle": "Referenzen",
-    "referenceIntro": "Ob auf dem Kreuzfahrtschiff oder in der Betriebsgastronomie, BAUSCHER ist dort im Einsatz, wo Küche und Service Hand in Hand arbeiten.",
+    "referenceIntro": "Im Hotel in Thun deckt das Serviceteam den Tisch für das Abendmenü. In der Zentralküche am Niederrhein stellen die Mitarbeitenden Mahlzeiten auf Tabletts zusammen.",
     "referenceLink": "Zu den Referenzberichten",
     "references": [
       {
@@ -72,7 +72,7 @@ export const home = {
       },
       {
         "name": "Evangelisches Klinikum Niederrhein",
-        "text": "Für die Zentralküche musste das Geschirr zu den vorhandenen Staplern und zur Kontaktwärme auf dem Tablett passen. Nach Tests entschied sich das Klinikum für AIRFLOW mit planem Tellerboden."
+        "text": "Die Zentralküche brauchte Geschirr, das in die vorhandenen Geschirrstapler passt und sich auf dem Tablett durch Kontaktwärme erhitzen lässt. Nach Tests entschied sich das Klinikum für AIRFLOW mit planem Tellerboden."
       }
     ],
     "contactAlt": "Eine Servicekraft trägt ein Tablett mit Gläsern durch das Restaurant.",
@@ -81,7 +81,7 @@ export const home = {
       {
         "icon": "kante",
         "title": "Robuste Kanten",
-        "text": "Die hohe Kantenschlagfestigkeit schützt den Tellerrand, wenn Teller beim Abräumen aneinanderstoßen."
+        "text": "Die hohe Kantenschlagfestigkeit schützt den Rand, wenn Teller beim Abräumen aneinanderstoßen."
       },
       {
         "icon": "stapel",
@@ -91,7 +91,7 @@ export const home = {
       {
         "icon": "nachkauf",
         "title": "Planbar nachkaufen",
-        "text": "Viele Kollektionen bleiben über Jahre im Sortiment. So lassen sich einzelne Teile verlässlich nachkaufen."
+        "text": "Die lange Verfügbarkeit vieler Kollektionen gibt Ihnen Investitionssicherheit. Fehlt ein Teller, können Sie ihn passend zum vorhandenen Service nachkaufen."
       }
     ],
     "referenceAlt": "Weiß gedeckte Tische und violette Gläser im Gastraum des Restaurant & Hotel Schlossberg Thun."
@@ -102,12 +102,12 @@ export const home = {
     "all": "All collections",
     "series": [
       "Rim and coupe plates for all-day dining.",
-      "Stable stacks, even in a small space.",
+      "Distinctive facets shape the EDGE plates. Broad stacking surfaces keep them steady on the shelf.",
       "Smooth forms and fine linear relief."
     ],
     "seriesAlts": ["White PURITY place setting with a sauce boat and a plated dish.", "Fish served on an EDGE plate with a faceted bowl behind it.", "SCOPE plates and coffee cups on a round table."],
     "heritageTitle": "Hotel porcelain from Weiden. Since 1881.",
-    "heritageText": "In 1881, August and Conrad Bauscher founded a porcelain factory in Weiden to serve hotels. One question still guides our work today. How do you shape a plate that frames the food and sits comfortably in the server’s hand?",
+    "heritageText": "In 1881, August and Conrad Bauscher founded a porcelain factory in Weiden to serve hotels. We still ask how the shape of a plate can frame the food and make it easier to serve.",
     "serviceAlt": "A chef finishes a fish dish on a white porcelain plate.",
     "storyLink": "More about BAUSCHER",
     "details": "Porcelain in detail",
@@ -131,17 +131,17 @@ export const home = {
     "performanceTitle": "For years of service.",
     "performanceAlt": "A stack of sage-green and white plates, bowls and cups from the EDGE collection.",
     "performanceText": [
-      "A plate should feel secure in the hand on the way to the table and stack neatly once it’s cleared. Those everyday movements guide the way we shape its rim and foot.",
-      "Durable rims stand up to daily use. The clean lines keep the focus on the food, even as the menu changes over the years."
+      "A plate should feel secure in the hand on the way to the table and stack neatly once it’s cleared. We design the rim and foot together so the team can rely on both, service after service.",
+      "Professional porcelain also has to stand up to daily washing. BAUSCHER designs it for thousands of dishwasher cycles."
     ],
     "design": {
       "title": "Timeless design. Lasting porcelain.",
-      "text": "The deep red of the starter and its delicate green leaves stand out against the white PURITY bowl. Its gentle curve leaves room to plate the dish. Firing gives the porcelain a dense surface that stands up to daily washing.",
+      "text": "The gentle curve of the PURITY bowl pairs well with both classic rim plates and simple coupe shapes. The warm white of Noble China brings the pieces together in a place setting. The porcelain is dishwasher-safe.",
       "alt": "Two white PURITY bowls holding a deep red starter, with pink glasses alongside."
     },
     "functionStory": {
       "title": "Function shapes design.",
-      "text": "Pouring tea at breakfast calls for a different grip from carrying plates at a banquet. On the B1100 teapot, the handle sits in line with the spout. The wide rim of a MAÎTRE plate gives the server room to hold it, leaving the centre free for the chef to arrange the dish.",
+      "text": "At breakfast, the service team pours tea from the B1100 pot. Its handle sits in line with its spout. At a banquet, the wide rim of a MAÎTRE plate gives the server room to hold it, leaving the centre free for plating.",
       "link": "How we check our porcelain",
       "alt": "White B1100 teapots seen from above, showing their round lids, short handles and spouts."
     },
@@ -150,7 +150,7 @@ export const home = {
     "newsItems": {
       "rays": {
         "title": "PURITY RAYS",
-        "text": "Fine lines fan out across the rim. The centre stays smooth, giving the kitchen an open surface for plating.",
+        "text": "Fine lines fan out across the rim and catch the light. The centre stays smooth.",
         "alt": "Two white plates with fan-like embossed rims beside a glass of white wine."
       },
       "gradient": {
@@ -160,7 +160,7 @@ export const home = {
       }
     },
     "referenceTitle": "References",
-    "referenceIntro": "From cruise ships to staff restaurants, BAUSCHER is in service wherever kitchen and front-of-house teams work closely together.",
+    "referenceIntro": "At the hotel in Thun, the team sets the tables for dinner. At the hospital on the Lower Rhine, the central kitchen assembles meals on trays.",
     "referenceLink": "Read the case studies",
     "references": [
       {
@@ -169,7 +169,7 @@ export const home = {
       },
       {
         "name": "Evangelisches Klinikum Niederrhein",
-        "text": "The central kitchen needed tableware to fit its existing stacking equipment and contact-heated trays. After trials, the hospital chose AIRFLOW plates with flat bases."
+        "text": "The central kitchen needed tableware that would fit its existing dish stackers and work with the trays’ contact-heating system. After trials, the hospital chose AIRFLOW plates with flat bases."
       }
     ],
     "contactAlt": "A member of the restaurant team carrying a tray of glasses.",
@@ -188,7 +188,7 @@ export const home = {
       {
         "icon": "nachkauf",
         "title": "Reliable replenishment",
-        "text": "Many collections stay in the range for years, so you can reorder individual pieces with confidence."
+        "text": "Many collections stay in the range for years. If a plate needs replacing, you can order one to match the service you already own."
       }
     ],
     "referenceAlt": "Tables set with white linen and violet glasses in the dining room at Restaurant & Hotel Schlossberg Thun."
