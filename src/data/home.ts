@@ -8,6 +8,7 @@ export const home = {
       "Sicher stapeln, auch auf engem Raum.",
       "Glatte Formen und feines Stäbchenrelief."
     ],
+    "seriesAlts": ["Weißes PURITY-Gedeck mit Sauciere und angerichtetem Teller.", "Fischgericht auf einem EDGE-Teller, dahinter eine facettierte Schale.", "SCOPE-Teller und Kaffeetassen auf einem runden Tisch."],
     "heritageTitle": "Hotelporzellan aus Weiden. Seit 1881.",
     "heritageText": "1881 gründeten August und Conrad Bauscher in Weiden eine Porzellanfabrik für die Hotellerie. Bis heute beschäftigt uns dieselbe Frage. Wie muss ein Teller geformt sein, damit er das Gericht zur Geltung bringt und beim Servieren gut in der Hand liegt?",
     "serviceAlt": "Ein Koch richtet ein Fischgericht auf einem weißen Porzellanteller an.",
@@ -28,13 +29,13 @@ export const home = {
     "contactText": "Sie planen eine Erstausstattung oder möchten Ihr Sortiment ergänzen? Wir beraten Sie bei der Auswahl.",
     "contactAction": "Kontakt aufnehmen",
     "instagramTitle": "BAUSCHER auf Instagram",
-    "heroIntro": "Ein letzter Löffel Sauce, dann trägt der Service das Gericht zum Gast. BAUSCHER entwickelt Porzellan für diesen Alltag.",
+    "heroIntro": "Ein letzter Löffel Sauce, dann trägt der Service das Gericht zum Gast. BAUSCHER entwickelt Porzellan, auf das Sie sich in diesem Alltag verlassen können.",
     "heroLink": "Was unser Porzellan auszeichnet",
     "performanceTitle": "Für viele Jahre im Service.",
     "performanceAlt": "Salbeigrüne und weiße Teller, Schalen und Tassen der Kollektion EDGE, übereinandergestapelt.",
     "performanceText": [
       "Ein Teller soll beim Servieren gut in der Hand liegen und nach dem Abräumen sicher auf dem Stapel stehen. Solche Handgriffe bestimmen, wie wir Rand und Fuß gestalten.",
-      "Robuste Kanten bewähren sich Tag für Tag. Die klaren Formen lassen dem Gericht Raum – auch wenn sich die Speisekarte über die Jahre verändert."
+      "Robuste Kanten bewähren sich Tag für Tag. Die klaren Formen lassen dem Gericht Raum, auch wenn sich die Speisekarte über die Jahre verändert."
     ],
     "newsTitle": "Neuheiten",
     "newsIntro": "Ein Relief, das Licht einfängt, und ein Dekor, das Farbe an den Rand bringt.",
@@ -46,11 +47,12 @@ export const home = {
       },
       "gradient": {
         "title": "GRADIENT auf EDGE",
-        "text": "Auf den facettierten Tassen liegt der Farbverlauf außen. Bei Tellern folgt er der Innenkontur, in Salbeigrün oder Beige.",
+        "text": "Auf den facettierten Tassen liegt der Farbverlauf außen. Bei Tellern folgt er der Innenkontur, in SAGE oder BEIGE.",
         "alt": "EDGE-Tassen, Schalen und Teller mit zarten Farbverläufen."
       }
     },
     "referenceTitle": "Referenzen",
+    "referenceIntro": "Ob auf dem Kreuzfahrtschiff oder in der Betriebsgastronomie, BAUSCHER ist dort im Einsatz, wo Küche und Service Hand in Hand arbeiten.",
     "referenceLink": "Zu den Referenzberichten",
     "references": [
       {
@@ -68,7 +70,7 @@ export const home = {
       {
         "icon": "kante",
         "title": "Robuste Kanten",
-        "text": "Stoßen Teller beim Abräumen aneinander, platzt der Rand weniger leicht ab."
+        "text": "Die hohe Kantenschlagfestigkeit schützt den Tellerrand, wenn Teller beim Abräumen aneinanderstoßen."
       },
       {
         "icon": "stapel",
@@ -77,8 +79,8 @@ export const home = {
       },
       {
         "icon": "nachkauf",
-        "title": "Einzeln nachkaufen",
-        "text": "Viele Serien lassen sich auch Jahre später um einzelne Stücke ergänzen."
+        "title": "Planbar nachkaufen",
+        "text": "Viele Kollektionen bleiben über Jahre im Sortiment. So lassen sich einzelne Teile verlässlich nachkaufen."
       }
     ],
     "referenceAlt": "Weiß gedeckte Tische und violette Gläser im Gastraum des Restaurant & Hotel Schlossberg Thun."
@@ -92,6 +94,7 @@ export const home = {
       "Stable stacks, even in a small space.",
       "Smooth forms and fine linear relief."
     ],
+    "seriesAlts": ["White PURITY place setting with a sauce boat and a plated dish.", "Fish served on an EDGE plate with a faceted bowl behind it.", "SCOPE plates and coffee cups on a round table."],
     "heritageTitle": "Hotel porcelain from Weiden. Since 1881.",
     "heritageText": "In 1881, August and Conrad Bauscher founded a porcelain factory in Weiden to serve hotels. One question still guides our work today. How do you shape a plate that frames the food and sits comfortably in the server’s hand?",
     "serviceAlt": "A chef finishes a fish dish on a white porcelain plate.",
@@ -112,7 +115,7 @@ export const home = {
     "contactText": "Planning an opening or adding to an existing range? Our team can help you choose your tableware.",
     "contactAction": "Contact our team",
     "instagramTitle": "BAUSCHER on Instagram",
-    "heroIntro": "One last spoonful of sauce, then a server carries the dish to the table. BAUSCHER designs porcelain for this daily routine.",
+    "heroIntro": "One last spoonful of sauce, then a server carries the dish to the table. BAUSCHER designs porcelain you can rely on in this daily routine.",
     "heroLink": "What sets our porcelain apart",
     "performanceTitle": "For years of service.",
     "performanceAlt": "A stack of sage-green and white plates, bowls and cups from the EDGE collection.",
@@ -130,11 +133,12 @@ export const home = {
       },
       "gradient": {
         "title": "GRADIENT on EDGE",
-        "text": "Colour washes across the outside of the faceted cups. On plates, the gradient follows the inner contour in sage or beige.",
+        "text": "Colour washes across the outside of the faceted cups. On plates, the gradient follows the inner contour in SAGE or BEIGE.",
         "alt": "EDGE cups, bowls and plates with soft colour gradients."
       }
     },
     "referenceTitle": "References",
+    "referenceIntro": "From cruise ships to staff restaurants, BAUSCHER is in service wherever kitchen and front-of-house teams work closely together.",
     "referenceLink": "Read the case studies",
     "references": [
       {
@@ -152,7 +156,7 @@ export const home = {
       {
         "icon": "kante",
         "title": "Durable rims",
-        "text": "Rims resist chipping when plates knock together as tables are cleared."
+        "text": "High edge-chip resistance helps protect the rims when plates knock together as tables are cleared."
       },
       {
         "icon": "stapel",
@@ -161,8 +165,8 @@ export const home = {
       },
       {
         "icon": "nachkauf",
-        "title": "Easy to replenish",
-        "text": "Many ranges let you add individual pieces years after the first order."
+        "title": "Reliable replenishment",
+        "text": "Many collections stay in the range for years, so you can reorder individual pieces with confidence."
       }
     ],
     "referenceAlt": "Tables set with white linen and violet glasses in the dining room at Restaurant & Hotel Schlossberg Thun."

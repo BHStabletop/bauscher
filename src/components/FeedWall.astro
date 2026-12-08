@@ -1,18 +1,21 @@
 ---
 import { getLangFromUrl, useTranslations } from "../i18n/ui";
 
-const t = useTranslations(getLangFromUrl(Astro.url));
+import snapshot from "../data/instagram.json";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 ---
 
 <div class="feed" data-feed>
-  <div class="wall" data-wall hidden>
-    {Array.from({ length: 9 }, () => (
-      <a class="tile" target="_blank" rel="noopener noreferrer" hidden>
-        <img alt="" width="360" height="400" loading="lazy" decoding="async" />
+  <div class="wall" data-wall>
+    {snapshot.slice(0, 9).map(post => (
+      <a class="tile" href={post.permalink} target="_blank" rel="noopener noreferrer">
+        <img src={`/images/instagram/${post.id}.webp`} alt={post.alt[lang]} width="360" height="400" loading="lazy" decoding="async" />
       </a>
     ))}
   </div>
-  <p data-feed-status data-empty={t("instagram.empty")} data-error={t("instagram.error")} role="status" hidden></p>
+  <p data-feed-status data-empty={t("instagram.empty")} role="status" hidden></p>
   <div class="controls" data-controls hidden>
     <button type="button" data-prev aria-label={t("feed.prev")}>←</button>
     <span aria-live="polite" aria-atomic="true" data-page></span>
@@ -34,11 +37,15 @@ const t = useTranslations(getLangFromUrl(Astro.url));
   @media (max-width: 670px) {
     .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .wall .tile { grid-column: auto; }
+    .wall .tile:nth-child(n+5) { display: none; }
   }
 </style>
 
 <script>
-  type Post = { permalink: string; mediaUrl: string; caption?: string };
+  import snapshot from "../data/instagram.json";
+
+  type Post = { id: string; permalink: string };
+  const photos = new Map(snapshot.map(post => [post.id, post]));
 
   async function initFeed(feed: HTMLElement) {
     const wall = feed.querySelector<HTMLElement>("[data-wall]")!;
@@ -46,39 +53,36 @@ const t = useTranslations(getLangFromUrl(Astro.url));
     const controls = feed.querySelector<HTMLElement>("[data-controls]")!;
     const status = feed.querySelector<HTMLElement>("[data-feed-status]")!;
     const counter = feed.querySelector<HTMLElement>("[data-page]")!;
-    let posts: Post[];
-    try {
-      const response = await fetch("/api/instagram");
-      if (!response.ok) throw new Error();
-      const data = await response.json();
-      posts = data.posts.filter((post: Post) =>
-        /^https:\/\/(?:www\.)?instagram\.com\/(?:p|reels?)\//i.test(post.permalink) &&
-        /^https:\/\//i.test(post.mediaUrl)
-      );
-    } catch {
-      status.textContent = status.dataset.error!;
-      status.hidden = false;
-      return;
-    }
-    if (!posts.length) {
-      status.textContent = status.dataset.empty!;
-      status.hidden = false;
-      return;
-    }
+    const lang = document.documentElement.lang === "en" ? "en" : "de";
+    let posts: Post[] = snapshot;
 
     const compact = window.matchMedia("(max-width: 670px)");
     let page = 0;
     function render() {
       const pageSize = compact.matches ? 4 : tiles.length;
       const pages = Math.ceil(posts.length / pageSize);
+      if (!pages) {
+        wall.hidden = controls.hidden = true;
+        status.textContent = status.dataset.empty!;
+        status.hidden = false;
+        return;
+      }
+      status.hidden = true;
       page = (page + pages) % pages;
       tiles.forEach((tile, i) => {
         const post = posts[(page * pageSize + i) % posts.length];
         tile.hidden = i >= Math.min(pageSize, posts.length);
         if (tile.hidden) return;
         tile.href = post.permalink;
-        tile.setAttribute("aria-label", post.caption?.slice(0, 140) || "Instagram");
-        tile.querySelector("img")!.src = post.mediaUrl;
+        const photo = photos.get(post.id);
+        const img = tile.querySelector("img")!;
+        img.alt = photo?.alt[lang] ?? (lang === "de" ? "Neuer Bildbeitrag von BAUSCHER auf Instagram" : "New photo from BAUSCHER on Instagram");
+        const src = photo ? `/images/instagram/${post.id}.webp` : `/api/instagram-image/${post.id}`;
+        img.onerror = () => {
+          posts = posts.filter(item => item.id !== post.id);
+          render();
+        };
+        if (img.getAttribute("src") !== src) img.src = src;
       });
       wall.hidden = false;
       controls.hidden = pages === 1;
@@ -89,6 +93,20 @@ const t = useTranslations(getLangFromUrl(Astro.url));
     controls.querySelector("[data-next]")!.addEventListener("click", () => { page++; render(); });
     compact.addEventListener("change", () => { page = 0; render(); });
     render();
+    try {
+      const response = await fetch("/api/instagram");
+      if (!response.ok) return;
+      const data = await response.json();
+      if (!Array.isArray(data.posts)) return;
+      posts = data.posts.filter((post: Post) =>
+        /^\d{10,24}$/.test(post.id) &&
+        /^https:\/\/(?:www\.)?instagram\.com\/(?:p|reels?)\/[A-Za-z0-9_-]+\/?$/.test(post.permalink)
+      );
+      page = 0;
+      render();
+    } catch {
+      // The local selection also works while the brand feed is unavailable.
+    }
   }
 
   const feed = document.querySelector<HTMLElement>("[data-feed]");

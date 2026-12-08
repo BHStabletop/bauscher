@@ -1,4 +1,5 @@
 ---
+import AssortmentGrid from "./AssortmentGrid.astro";
 import AssortmentHero from "./AssortmentHero.astro";
 import { brand } from "../data/brand";
 import { decors, featuredDecors } from "../data/decors";
@@ -14,32 +15,26 @@ const copy = decors[lang];
   </AssortmentHero>
 
   <section id="fokusdekore" class="frame" aria-labelledby="decors-title">
-    <h2 id="decors-title">{copy.focus}</h2>
-    <ul class="tiles">
-      {featuredDecors.map(decor => (
-        <li id={decor.slug}>
-          <a class="tile" href={copy.shop + (decor.brandLanding ? "" : copy.directory + "/") + decor.slug + "/"}>
-            <img src={`/images/dekore/${decor.slug}.webp`} width="500" height="281" loading="lazy" decoding="async" alt="" />
-            <h3><span class="link-label">{decor.name}</span><span aria-hidden="true">↗</span></h3>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <div class="section-head">
+      <h2 id="decors-title">{copy.focus}</h2>
+      <p>{copy.focusIntro}</p>
+    </div>
+    <AssortmentGrid items={featuredDecors.map(decor => ({
+      id: decor.slug, name: decor.name, image: `/images/dekore/${decor.slug}.webp`,
+      href: copy.shop + (decor.brandLanding ? "" : copy.directory + "/") + decor.slug + "/",
+      description: decor.description[lang], alt: decor.alt[lang],
+    }))} />
     <a class="all" href={copy.catalogue}><span class="link-label">{copy.all}</span><span aria-hidden="true">↗</span></a>
   </section>
 </article>
 
 <style>
   .decors { background: #f2efe9; color: #202019; }
-  .frame { width: min(100%, 1680px); margin-inline: auto; padding: clamp(64px, 7.5vw, 126px) var(--inset); }
-  h2 { margin: 0 0 clamp(26px, 3.3vw, 52px); }
-  .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(32px, 4vw, 60px) clamp(18px, 2.4vw, 38px); }
-  .tile { display: block; text-decoration: none; }
-  .tile img { width: 100%; height: auto; }
-  h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 12px 0 0; font-size: var(--type-product); }
-  h3 [aria-hidden] { font-size: .73em; }
+  .frame { width: min(100%, 1680px); margin-inline: auto; padding: clamp(48px, 5.2vw, 88px) var(--inset); }
+  .section-head { display: grid; grid-template-columns: 1.12fr .88fr; gap: 8%; align-items: end; margin-bottom: clamp(24px, 2.8vw, 46px); }
+  .section-head h2, .section-head p { margin: 0; }
+  .section-head p { max-width: 44ch; font-size: var(--type-body); line-height: 1.5; }
   .all { display: inline-flex; align-items: center; gap: .6em; min-height: 44px; margin-top: clamp(32px, 4vw, 60px); font-size: .94rem; font-weight: 600; }
   .all .link-label { text-decoration-line: underline; }
-  @media (max-width: 1000px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 499px) { .tiles { grid-template-columns: 1fr; } }
+  @media (max-width: 670px) { .section-head { grid-template-columns: 1fr; gap: 16px; } }
 </style>

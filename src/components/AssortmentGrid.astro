@@ -1,0 +1,36 @@
+---
+interface Item {
+  id: string;
+  name: string;
+  href: string;
+  image: string;
+  alt: string;
+  description: string;
+}
+interface Props { items: Item[]; compact?: boolean }
+const { items, compact = false } = Astro.props;
+---
+<div class:list={["ranges", { "service-ranges": compact }]}>
+  {items.map(item => (
+    <article class="range" id={item.id} aria-labelledby={`${item.id}-title`}>
+      <a class="range-top" href={item.href} aria-labelledby={`${item.id}-title`}>
+        <img src={item.image} width="720" height="576" loading="lazy" decoding="async" alt={item.alt} />
+        <h3 id={`${item.id}-title`}><span class="link-label">{item.name}</span><span aria-hidden="true">↗</span></h3>
+      </a>
+      <p>{item.description}</p>
+    </article>
+  ))}
+</div>
+
+<style>
+  .ranges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 3.2vw, 55px) clamp(18px, 2.4vw, 38px); }
+  .range { scroll-margin-block-start: 18px; }
+  .range-top { display: block; text-decoration: none; }
+  .range-top img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; }
+  h3 { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin: 14px 0 0; font-size: var(--type-product); line-height: 1.12; }
+  h3 [aria-hidden] { font-size: .8em; font-weight: 500; }
+  .range p { max-width: 47ch; margin: 8px 0 0; line-height: 1.5; font-size: var(--type-body); }
+  @media (min-width: 1100px) { .service-ranges { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .ranges { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 499px) { .ranges { grid-template-columns: 1fr; } }
+</style>

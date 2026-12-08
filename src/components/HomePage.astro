@@ -19,7 +19,7 @@ const images = "/images/startseite";
 const collections = ["PURITY", "EDGE", "SCOPE"];
 const details = [
   { image: "kaffeeservice", collection: "PURITY", slug: "purity" },
-  { image: "reflections-teller", collection: "PURITY Reflections", slug: "purity-reflections" },
+  { image: "reflections-teller", collection: "PURITY REFLECTIONS", slug: "purity-reflections" },
   { image: "scope-detail", collection: "SCOPE", slug: "scope" }
 ];
 ---
@@ -81,6 +81,7 @@ const details = [
     <div class="frame references-inner">
       <div class="reference-photo">
         <h2 id="references-title">{copy.referenceTitle}</h2>
+        <p>{copy.referenceIntro}</p>
         <img src="/images/startseite/schlossberg-thun-gastraum.webp" width="960" height="1160" loading="lazy" alt={copy.referenceAlt} />
       </div>
       <div class="cases">
@@ -104,7 +105,7 @@ const details = [
       {collections.map((name,i) => (
         <a class="card" href={getLocalizedPath(`/kollektionen/#${name.toLowerCase()}`, lang)}>
           <div class="card-image">
-            <img src={`${images}/${name.toLowerCase()}.webp`} alt="" loading="lazy" width="720" height="1017" />
+            <img src={`${images}/${name.toLowerCase()}.webp`} alt={copy.seriesAlts[i]} width="720" height="1017" />
             <h3>{name}</h3>
           </div>
           <p>{copy.series[i]}</p>
@@ -191,6 +192,7 @@ const details = [
   .references { color: #fffdf6; background: #2b2c25; }
   .references-inner { display: grid; grid-template-columns: .9fr 1.1fr; gap: 9%; align-items: center; }
   .references h2 { max-width: 12ch; }
+  .reference-photo p { max-width: 46ch; margin: 14px 0 0; font-size: var(--type-body); }
   .reference-photo img { width: 100%; height: auto; aspect-ratio: 1.15; object-fit: cover; object-position: center 57%; margin-top: clamp(24px, 2.5vw, 40px); }
   .cases { display: grid; align-content: start; gap: clamp(28px, 3.2vw, 56px); }
   .cases .quiet-link { justify-self: start; }

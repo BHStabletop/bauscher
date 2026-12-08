@@ -21,8 +21,8 @@ interface Group {
 export const overview = {
   de: {
     title: "Kollektionen",
-    intro: "Ein Teller mit feinem Relief für das Bankett, eine stapelbare Schale für das Mittagsgeschäft. Entdecken Sie Porzellan für Ihren Tisch und Ihren Service.",
-    description: "Die BAUSCHER-Kollektionen aus dem Katalog 2027. Entdecken Sie Formen und Reliefs für Tisch, Buffet und Service.",
+    intro: "Hotelporzellan für Tisch, Buffet und Service. Ein Teller mit feinem Relief für das Bankett, eine stapelbare Schale für das Mittagsgeschäft. Entdecken Sie Kollektionen, die sich über Jahre ergänzen lassen.",
+    description: "Hotelporzellan und Gastronomiegeschirr von BAUSCHER. Entdecken Sie stapelbare Teller, Schalen und Platten für Tisch, Buffet und Service.",
     browse: "Zur Übersicht",
     heroAlt: "Ein weißer PURITY RAYS Teller mit fächerförmigem Relief auf dunklem Holz.",
     navigation: "Bereiche der Kollektionsübersicht",
@@ -30,8 +30,8 @@ export const overview = {
   },
   en: {
     title: "Collections",
-    intro: "A finely embossed plate for a banquet, a stackable bowl for the lunch rush. Explore porcelain for the way you set your table and run your service.",
-    description: "The BAUSCHER collections from the 2027 catalogue. Explore shapes and reliefs for the table, buffet and service.",
+    intro: "Hotel porcelain for the table, the buffet and service. A finely embossed plate for a banquet, a stackable bowl for the lunch rush. Explore collections you can add to for years.",
+    description: "Hotel porcelain and restaurant tableware from BAUSCHER. Explore stackable plates, bowls and serving pieces for the table and buffet.",
     browse: "Browse the collections",
     heroAlt: "A white PURITY RAYS plate with a fan-like embossed rim on dark wood.",
     navigation: "Collection overview sections",

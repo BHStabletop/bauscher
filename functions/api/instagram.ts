@@ -1,4 +1,4 @@
-interface Env {
+export interface Env {
   IG_ACCESS_TOKEN: string;
   IG_BUSINESS_ID: string;
   // Optional override: only posts whose caption contains this hashtag are returned
@@ -18,7 +18,9 @@ interface InstagramMedia {
   comments_count?: number;
 }
 
-export const onRequestGet: PagesFunction<Env> = async ({ env, request }) => {
+export const onRequestGet: PagesFunction<Env> = ({ env, request }) => getFeed(env, request);
+
+export async function getFeed(env: Env, request: Request): Promise<Response> {
   const cache = caches.default;
   const cacheKey = new Request(request.url, request);
 
@@ -30,7 +32,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ env, request }) => {
     : await loadPublicBauscherFeed();
   if (response.ok) await cache.put(cacheKey, response.clone());
   return response;
-};
+}
 
 // The personal preview uses the same published brand feed as the original Bauscher site.
 async function loadPublicBauscherFeed(): Promise<Response> {

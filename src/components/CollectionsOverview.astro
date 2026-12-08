@@ -1,4 +1,5 @@
 ---
+import AssortmentGrid from "./AssortmentGrid.astro";
 import AssortmentHero from "./AssortmentHero.astro";
 import { groups, furtherRanges, overview } from "../data/overview";
 import { getLangFromUrl } from "../i18n/ui";
@@ -27,17 +28,11 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
           <h2 id={`${group.id}-title`}>{group.title[lang]}</h2>
           <p>{group.intro[lang]}</p>
         </div>
-        <div class:list={["ranges", { "service-ranges": group.id === "buffet-service" }]}>
-          {group.ranges.map(range => (
-            <article class="range" id={range.id} aria-labelledby={`${range.id}-title`}>
-              <a class="range-top" href={shop + (range.shop ?? range.id) + "/"} aria-labelledby={`${range.id}-title`}>
-                <img src={range.image ?? `/images/kollektionen/${range.id}.webp`} width="720" height="576" loading="lazy" decoding="async" alt={range.alt[lang]} />
-                <h3 id={`${range.id}-title`}><span class="link-label">{range.name}</span><span aria-hidden="true">↗</span></h3>
-              </a>
-              <p>{range.description[lang]}</p>
-            </article>
-          ))}
-        </div>
+        <AssortmentGrid items={group.ranges.map(range => ({
+          id: range.id, name: range.name, href: shop + (range.shop ?? range.id) + "/",
+          image: range.image ?? `/images/kollektionen/${range.id}.webp`,
+          alt: range.alt[lang], description: range.description[lang],
+        }))} compact={group.id === "buffet-service"} />
       </section>
     ))}
 
@@ -53,7 +48,7 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
 <style>
   .overview { background: #f2efe9; color: #202019; }
   .frame { width: min(100%, 1680px); margin-inline: auto; padding-inline: var(--inset); }
-  h1, h2, h3 { margin: 0; }
+  h2 { margin: 0; }
   p { margin: 0; }
   .contents a { display: inline-flex; gap: .55em; align-items: center; min-height: 44px; font-weight: 600; font-size: .94rem; }
   .contents a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .24em; }
@@ -61,26 +56,16 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
   .contents a { font-size: .9rem; }
   .range-section, .further { padding-block: clamp(48px, 5.2vw, 88px); border-bottom: 1px solid #c8c4b8; }
   .section-head { display: grid; grid-template-columns: 1.12fr .88fr; gap: 8%; align-items: end; margin-bottom: clamp(24px, 2.8vw, 46px); }
-  .section-head p, .range p { line-height: 1.5; }
+  .section-head p { line-height: 1.5; }
   .section-head p { max-width: 44ch; font-size: var(--type-body); }
-  .ranges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 3.2vw, 55px) clamp(18px, 2.4vw, 38px); }
-  .range { scroll-margin-block-start: 18px; }
-  .range-top { display: block; text-decoration: none; }
-  .range-top img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; }
-  h3 { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-top: 14px; font-size: var(--type-product); line-height: 1.12; }
-  h3 [aria-hidden] { font-size: .8em; font-weight: 500; }
-  .range p { max-width: 47ch; margin-top: 8px; font-size: var(--type-body); }
   .further { display: grid; grid-template-columns: .9fr 1.1fr; gap: 8%; }
   .further h2 { max-width: 14ch; }
   .further ul { list-style: none; margin: 0; padding: 0; }
   .further li { border-top: 1px solid #c8c4b8; }
   .further a { display: flex; justify-content: space-between; align-items: center; min-height: 50px; padding-block: 10px; font-size: 1rem; font-weight: 650; }
-  @media (min-width: 1100px) { .service-ranges { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  @media (max-width: 900px) { .ranges { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 670px) {
     .contents { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
     .section-head, .further { grid-template-columns: 1fr; gap: 16px; }
     .further ul { margin-top: 12px; }
   }
-  @media (max-width: 499px) { .ranges { grid-template-columns: 1fr; } }
 </style>

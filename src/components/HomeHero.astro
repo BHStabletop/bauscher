@@ -1,34 +1,15 @@
 ---
+import AssortmentHero from "./AssortmentHero.astro";
 import { home } from "../data/home";
 import type { Lang } from "../i18n/ui";
 
 interface Props { lang: Lang }
-const { lang } = Astro.props;
-const copy = home[lang];
+const copy = home[Astro.props.lang];
 ---
-<header class="home-hero">
-  <img class="hero-photo" src="/images/startseite/service.webp"
-    srcset="/images/startseite/service-klein.webp 800w, /images/startseite/service.webp 1600w"
-    sizes="(max-width: 670px) 100vw, 69vw" width="1600" height="1133" alt={copy.serviceAlt} fetchpriority="high" />
-  <div class="hero-frame catalog-hero-frame">
-    <h1 lang="en">YOUR TRUSTED<br /> PARTNER</h1>
-    <p>{copy.heroIntro}</p>
-    <a class="explore" href="#lasting-performance"><span class="link-label">{copy.heroLink}</span><span aria-hidden="true">→</span></a>
-  </div>
-</header>
-<style>
-  .home-hero { position: relative; isolation: isolate; background: #1b1916; color: #fffdf6; }
-  .hero-photo { position: absolute; z-index: -2; inset: 0 0 0 auto; width: 69%; height: 100%; object-fit: cover; object-position: 54% 62%; }
-  .home-hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #1b1916 31%, rgb(27 25 22 / 93%) 38%, transparent 68%), linear-gradient(180deg, rgb(15 14 12 / 65%), transparent 29%); }
-  .hero-frame { margin-inline: auto; max-width: 1680px; padding: clamp(100px, 7vw, 116px) var(--inset) clamp(22px, 2.4vw, 42px); display: grid; align-content: end; }
-  h1 { margin: 0; }
-  p { margin: 16px 0 8px; max-width: 35ch; font-size: var(--type-intro); line-height: 1.42; }
-  .explore { display: inline-flex; gap: .6em; align-items: center; width: fit-content; min-height: 44px; font-size: .94rem; font-weight: 600; }
-  .explore .link-label { text-decoration: underline; }
-  @media (max-width: 670px) {
-    .hero-frame { padding-block: 115px 18px; }
-    .hero-photo { width: 100%; object-position: 64% 52%; }
-    .home-hero::after { background: linear-gradient(180deg, rgb(16 14 12 / 75%), transparent 36%), linear-gradient(90deg, rgb(18 16 13 / 79%), rgb(18 16 13 / 42%) 64%, transparent), linear-gradient(0deg, rgb(18 16 13 / 77%), transparent 65%); }
-    p { max-width: 31ch; margin-top: 13px; }
-  }
-</style>
+<AssortmentHero home title="YOUR TRUSTED PARTNER" intro={copy.heroIntro}
+  image="/images/startseite/service.webp"
+  srcset="/images/startseite/service-klein.webp 800w, /images/startseite/service.webp 1600w"
+  width={1600} height={1133} alt={copy.serviceAlt}>
+  <Fragment slot="heading">YOUR TRUSTED<br /> PARTNER</Fragment>
+  <a class="home-link" href="#lasting-performance"><span class="link-label">{copy.heroLink}</span><span aria-hidden="true">→</span></a>
+</AssortmentHero>
