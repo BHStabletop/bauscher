@@ -42,6 +42,12 @@ export const home = {
       "text": "In der weißen PURITY-Schale fallen das tiefe Rot der Vorspeise und die zarten grünen Blätter sofort ins Auge. Die sanfte Rundung lässt Platz zum Anrichten. Beim Brennen erhält das Porzellan seine dichte Oberfläche, die dem täglichen Spülen standhält.",
       "alt": "Zwei weiße PURITY-Schalen mit einer dunkelroten Vorspeise, daneben rosafarbene Gläser."
     },
+    "functionStory": {
+      "title": "Funktion formt Design.",
+      "text": "Am Frühstückstisch schenkt der Service Tee ein, beim Bankett trägt er Teller an den Tisch. Bei der B1100-Teekanne liegen Griff und Ausguss auf einer Linie. Beim MAÎTRE-Teller lässt der breite Rand Platz für die Finger. Die Küche kann die ganze Tellermitte zum Anrichten nutzen.",
+      "link": "So prüfen wir unser Porzellan",
+      "alt": "Weiße B1100-Teekannen von oben. Die runden Deckel, kurzen Griffe und Ausgüsse sind deutlich zu sehen."
+    },
     "newsTitle": "Neuheiten",
     "newsIntro": "Ein Relief, das Licht einfängt, und ein Dekor, das Farbe an den Rand bringt.",
     "newsItems": {
@@ -132,6 +138,12 @@ export const home = {
       "title": "Timeless design. Lasting porcelain.",
       "text": "The deep red of the starter and its delicate green leaves stand out against the white PURITY bowl. Its gentle curve leaves room to plate the dish. Firing gives the porcelain a dense surface that stands up to daily washing.",
       "alt": "Two white PURITY bowls holding a deep red starter, with pink glasses alongside."
+    },
+    "functionStory": {
+      "title": "Function shapes design.",
+      "text": "Pouring tea at breakfast calls for a different grip from carrying plates at a banquet. On the B1100 teapot, the handle sits in line with the spout. The wide rim of a MAÎTRE plate gives the server room to hold it, leaving the centre free for the chef to arrange the dish.",
+      "link": "How we check our porcelain",
+      "alt": "White B1100 teapots seen from above, showing their round lids, short handles and spouts."
     },
     "newsTitle": "New arrivals",
     "newsIntro": "An embossed rim that catches the light and a decoration that brings colour to the edge.",
