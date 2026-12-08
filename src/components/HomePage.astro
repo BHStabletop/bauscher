@@ -25,7 +25,6 @@ const details = [
   <HomeHero {lang} />
   <section id="herkunft" class="frame story" aria-labelledby="story-title">
     <div class="story-copy">
-      <p class="label">{copy.storyLabel}</p>
       <h2 id="story-title">{copy.heritageTitle}</h2>
       <p>{copy.heritageText}</p>
       <a class="quiet-link" href={getLocalizedPath("/ueber-die-marke/", lang)}><span class="link-label">{copy.storyLink}</span> <span aria-hidden="true">→</span></a>
@@ -53,10 +52,7 @@ const details = [
 
   <section id="referenzen" class="references" aria-labelledby="references-title">
     <div class="frame references-inner">
-      <div>
-        <p class="label">{copy.referenceLabel}</p>
-        <h2 id="references-title">{copy.referenceTitle}</h2>
-      </div>
+      <h2 id="references-title">{copy.referenceTitle}</h2>
       <div class="cases">
         {copy.references.map(project => (
           <article>
@@ -109,7 +105,6 @@ const details = [
   <section id="kontakt" class="contact" aria-labelledby="contact-title">
     <img class="contact-photo" src="/images/marke/restaurantservice.webp" alt={copy.contactAlt} width="830" height="1173" loading="lazy" />
     <div class="frame">
-      <p class="label">{copy.contactLabel}</p>
       <h2 id="contact-title">{copy.contactTitle}</h2>
       <p>{copy.contactText}</p>
       <a class="quiet-link" href={`mailto:${CONTACT_EMAIL}`}><span class="link-label">{copy.contactAction}</span> <span aria-hidden="true">↗</span></a>
@@ -136,9 +131,7 @@ const details = [
   .card:hover img { transform: scale(1.025); }
   .card h3 { position: absolute; z-index: 1; inset: 14% 12px auto; color: #fffdf5; text-align: center; font-size: clamp(1.2rem,2.7vw,3rem); font-weight: 550; letter-spacing: -.035em; }
   .card p { font-size: clamp(.85rem,1.08vw,1.05rem); margin-top: 12px; }
-  .label { font-size: .87rem; font-weight: 600; }
   .story { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 9%; padding-block: clamp(44px, 5.2vw, 86px); }
-  .label + h2 { margin-top: .5rem; }
   .story h2 { max-width: 13ch; }
   .story h2 + p { max-width: 38ch; margin-block: 22px 15px; font-size: clamp(.99rem,1.15vw,1.24rem); }
   .craft { width: 100%; aspect-ratio: 1.58; height: auto; object-fit: cover; object-position: 54% 60%; }
@@ -179,7 +172,7 @@ const details = [
   .contact-photo { z-index: -2; inset-inline: auto 0; width: 64%; object-fit: cover; object-position: 55% 40%; }
   .contact:after { content: ""; z-index: -1; background: linear-gradient(90deg,#2a2a25 36%,rgba(42,42,37,.9) 43%,rgba(25,23,19,.14) 83%); }
   .contact .frame { padding-block: clamp(48px,5.6vw,96px); }
-  .contact h2 { font-size: clamp(2.8rem,5.6vw,6.1rem); max-width: 12ch; margin-block: .5rem 16px; }
+  .contact h2 { font-size: clamp(2.8rem,5.6vw,6.1rem); max-width: 12ch; margin-bottom: 16px; }
   .contact h2 + p { max-width: 35ch; font-size: 1.05rem; }
   .contact a { margin-top: 18px; }
   @media(max-width: 670px) {

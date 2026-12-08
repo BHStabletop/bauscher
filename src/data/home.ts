@@ -8,7 +8,6 @@ export const home = {
       "Sicher stapeln, auch auf engem Raum.",
       "Glatte Formen und feines Stäbchenrelief."
     ],
-    "storyLabel": "Die Marke",
     "heritageTitle": "Hotelporzellan aus Weiden. Seit 1881.",
     "heritageText": "1881 gründeten August und Conrad Bauscher in Weiden eine Porzellanfabrik für die Hotellerie. Bis heute beschäftigt uns dieselbe Frage. Wie muss ein Teller geformt sein, damit er das Gericht zur Geltung bringt und beim Servieren gut in der Hand liegt?",
     "serviceAlt": "Ein Koch richtet ein Fischgericht auf einem weißen Porzellanteller an.",
@@ -25,7 +24,6 @@ export const home = {
       "Ein Gericht auf einem weißen Teller mit facettiertem Rand.",
       "Verschiedene SCOPE-Schalen mit Speisen auf einem gedeckten Tisch."
     ],
-    "contactLabel": "Beratung",
     "contactTitle": "Porzellan für Ihren Betrieb.",
     "contactText": "Sie planen eine Erstausstattung oder möchten Ihr Sortiment ergänzen? Wir beraten Sie bei der Auswahl.",
     "contactAction": "Kontakt aufnehmen",
@@ -47,8 +45,7 @@ export const home = {
         "alt": "EDGE-Tassen, Schalen und Teller mit zarten Farbverläufen."
       }
     },
-    "referenceLabel": "Referenzen",
-    "referenceTitle": "Porzellan im Einsatz.",
+    "referenceTitle": "Referenzen",
     "referenceLink": "Zu den Referenzberichten",
     "references": [
       {
@@ -71,7 +68,6 @@ export const home = {
       "Stable stacks, even in a small space.",
       "Smooth forms and fine linear relief."
     ],
-    "storyLabel": "The brand",
     "heritageTitle": "Hotel porcelain from Weiden. Since 1881.",
     "heritageText": "In 1881, August and Conrad Bauscher founded a porcelain factory in Weiden to serve hotels. One question still guides our work today. How do you shape a plate that frames the food and sits comfortably in the server’s hand?",
     "serviceAlt": "A chef finishes a fish dish on a white porcelain plate.",
@@ -88,7 +84,6 @@ export const home = {
       "A plated dish on a white plate with a faceted rim.",
       "SCOPE bowls and plates filled with food on a set table."
     ],
-    "contactLabel": "Advice",
     "contactTitle": "Porcelain for your operation.",
     "contactText": "Planning an opening or adding to an existing range? Our team can help you choose your tableware.",
     "contactAction": "Contact our team",
@@ -110,8 +105,7 @@ export const home = {
         "alt": "EDGE cups, bowls and plates with soft colour gradients."
       }
     },
-    "referenceLabel": "References",
-    "referenceTitle": "Porcelain in service.",
+    "referenceTitle": "References",
     "referenceLink": "Read the case studies",
     "references": [
       {
