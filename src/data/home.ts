@@ -30,9 +30,11 @@ export const home = {
     "instagramTitle": "BAUSCHER auf Instagram",
     "heroIntro": "Ein letzter Löffel Sauce, dann trägt der Service das Gericht zum Gast. BAUSCHER entwickelt Porzellan für diesen Alltag.",
     "heroLink": "Was unser Porzellan auszeichnet",
+    "performanceTitle": "Für viele Jahre im Service.",
+    "performanceAlt": "Salbeigrüne und weiße Teller, Schalen und Tassen der Kollektion EDGE, übereinandergestapelt.",
     "performanceText": [
-      "Wir entwickeln Porzellan für professionelle Abläufe: präzises Handling, konsequent durchdachte Funktion und Details, die den Betrieb erleichtern.",
-      "Gleichzeitig sind unsere Kollektionen robust im täglichen Einsatz und ästhetisch zeitlos, damit Setups auch nach Jahren stimmig wirken."
+      "Ein Teller soll beim Servieren gut in der Hand liegen und nach dem Abräumen sicher auf dem Stapel stehen. Solche Handgriffe bestimmen, wie wir Rand und Fuß gestalten.",
+      "Robuste Kanten bewähren sich Tag für Tag. Die klaren Formen lassen dem Gericht Raum – auch wenn sich die Speisekarte über die Jahre verändert."
     ],
     "newsTitle": "Neuheiten",
     "newsIntro": "Ein Relief, das Licht einfängt, und ein Dekor, das Farbe an den Rand bringt.",
@@ -112,9 +114,11 @@ export const home = {
     "instagramTitle": "BAUSCHER on Instagram",
     "heroIntro": "One last spoonful of sauce, then a server carries the dish to the table. BAUSCHER designs porcelain for this daily routine.",
     "heroLink": "What sets our porcelain apart",
+    "performanceTitle": "For years of service.",
+    "performanceAlt": "A stack of sage-green and white plates, bowls and cups from the EDGE collection.",
     "performanceText": [
-      "We design porcelain for professional service. Each piece is easy to handle, with a clear purpose and details that make everyday work easier.",
-      "Our collections stand up to daily use. Their timeless design keeps a table setting looking right, even years later."
+      "A plate should feel secure in the hand on the way to the table and stack neatly once it’s cleared. Those everyday movements guide the way we shape its rim and foot.",
+      "Durable rims stand up to daily use. The clean lines keep the focus on the food, even as the menu changes over the years."
     ],
     "newsTitle": "New arrivals",
     "newsIntro": "An embossed rim that catches the light and a decoration that brings colour to the edge.",

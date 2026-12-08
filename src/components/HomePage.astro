@@ -27,10 +27,10 @@ const details = [
   <HomeHero {lang} />
   <section id="lasting-performance" class="frame story performance" aria-labelledby="performance-title">
     <div>
-      <h2 id="performance-title" lang="en">Lasting Performance.</h2>
+      <h2 id="performance-title">{copy.performanceTitle}</h2>
       {copy.performanceText.map(paragraph => <p>{paragraph}</p>)}
     </div>
-    <img class="craft" src={`${images}/handwerk.webp`} alt={brand[lang].qualityAlt} width="829" height="1173" loading="lazy" />
+    <img class="performance-photo" src={`${images}/edge-stapel.webp`} alt={copy.performanceAlt} width="1000" height="979" loading="lazy" />
   </section>
 
   <section id="vorteile" class="benefits" aria-labelledby="benefits-title">
@@ -92,7 +92,7 @@ const details = [
       <p>{copy.heritageText}</p>
       <a class="quiet-link" href={getLocalizedPath("/ueber-die-marke/", lang)}><span class="link-label">{copy.storyLink}</span> <span aria-hidden="true">→</span></a>
     </div>
-    <img class="craft" src="/images/marke/archiv.webp" width="830" height="826" alt={brand[lang].archiveAlt} loading="lazy" />
+    <img class="craft" src={`${images}/handwerk.webp`} alt={brand[lang].qualityAlt} width="829" height="1173" loading="lazy" />
   </section>
 
   <section id="kollektionen" class="frame collections" aria-labelledby="collections-title">
@@ -168,6 +168,7 @@ const details = [
   .story { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 9%; }
   .story h2 { max-width: 13ch; }
   .story p { max-width: 38ch; margin-block: 22px 15px; font-size: var(--type-story); }
+  .performance-photo { width: 100%; height: auto; }
   .performance p { max-width: 45ch; margin-block: 20px 0; }
   .performance p + p { margin-top: 12px; }
   .story + .collections { padding-top: 0; }
