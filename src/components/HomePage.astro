@@ -32,6 +32,17 @@ const details = [
     <img class="craft" src={`${images}/handwerk.webp`} alt={lang === "de" ? "Zwei Hände prüfen ein Porzellangefäß mit einem Messschieber." : "A porcelain vessel is measured by hand with a caliper."} width="829" height="1173" loading="lazy" />
   </section>
 
+  <section id="vorteile" class="benefits" aria-labelledby="benefits-title">
+    <div class="frame">
+      <h2 id="benefits-title">{copy.benefitsTitle}</h2>
+      <ul>
+        {copy.benefits.map(benefit => (
+          <li><h3>{benefit.title}</h3><p>{benefit.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section id="neuheiten" class="frame news" aria-labelledby="news-title">
     <div class="news-head">
       <h2 id="news-title">{copy.newsTitle}</h2>
@@ -52,7 +63,10 @@ const details = [
 
   <section id="referenzen" class="references" aria-labelledby="references-title">
     <div class="frame references-inner">
-      <h2 id="references-title">{copy.referenceTitle}</h2>
+      <div class="reference-photo">
+        <h2 id="references-title">{copy.referenceTitle}</h2>
+        <img src="/images/startseite/schlossberg-thun.webp" width="830" height="400" loading="lazy" alt={copy.referenceAlt} />
+      </div>
       <div class="cases">
         {copy.references.map(project => (
           <article>
@@ -135,6 +149,11 @@ const details = [
   .story h2 { max-width: 13ch; }
   .story h2 + p { max-width: 38ch; margin-block: 22px 15px; font-size: clamp(.99rem,1.15vw,1.24rem); }
   .craft { width: 100%; aspect-ratio: 1.58; height: auto; object-fit: cover; object-position: 54% 60%; }
+  .benefits { background: #e7e4dc; }
+  .benefits .frame { padding-block: clamp(32px, 3.8vw, 64px); }
+  .benefits ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 72px); margin: clamp(22px, 2.4vw, 38px) 0 0; padding: 0; list-style: none; }
+  .benefits h3 { font-size: clamp(1.25rem, 1.7vw, 1.85rem); letter-spacing: -.035em; }
+  .benefits p { margin-top: 8px; max-width: 34ch; font-size: 1rem; }
   .news { padding-block: clamp(42px, 5vw, 82px); border-top: 1px solid #ccc9bf; }
   .news-head { display: grid; grid-template-columns: 1.15fr .85fr; gap: 7%; align-items: end; margin-bottom: clamp(24px, 3vw, 46px); }
   .news-head p, .news-item p, .cases p { max-width: 46ch; font-size: clamp(1rem, 1.12vw, 1.15rem); }
@@ -148,7 +167,9 @@ const details = [
   .references { color: #fffdf6; background: #2b2c25; }
   .references-inner { display: grid; grid-template-columns: .9fr 1.1fr; gap: 9%; padding-block: clamp(46px, 5.4vw, 88px); }
   .references h2 { max-width: 12ch; }
-  .cases article { border-top: 1px solid #747469; padding-block: 18px 24px; }
+  .reference-photo img { width: 100%; height: auto; margin-top: clamp(18px, 2vw, 32px); }
+  .cases { display: grid; align-content: start; gap: clamp(20px, 2vw, 32px); }
+  .cases .quiet-link { justify-self: start; }
   .cases h3 { font-size: clamp(1.35rem, 2vw, 2.2rem); letter-spacing: -.035em; }
   .cases p { margin-top: 10px; }
   .editorial { display: grid; grid-template-columns: 1fr 1fr; align-items: start; column-gap: clamp(36px,9vw,154px); row-gap: clamp(28px,3vw,54px); padding-bottom: clamp(65px,9vw,155px); }
@@ -183,7 +204,7 @@ const details = [
     .card { flex: 0 0 76%; scroll-snap-align: start; }
     .card h3 { font-size: 1.8rem; }
     .story { grid-template-columns: 1fr; gap: 22px; }
-    .news-head, .news-grid, .references-inner { grid-template-columns: 1fr; }
+    .benefits ul, .news-head, .news-grid, .references-inner { grid-template-columns: 1fr; }
     .news-head { gap: 12px; }
     .news-grid { gap: 32px; }
     .news-item:nth-child(2) { padding: 0; }

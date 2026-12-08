@@ -57,7 +57,23 @@ export const home = {
         "text": "Für die Zentralküche musste das Geschirr zu den vorhandenen Staplern und zur Kontaktwärme auf dem Tablett passen. Nach Tests entschied sich das Klinikum für AIRFLOW mit planem Tellerboden."
       }
     ],
-    "contactAlt": "Eine Servicekraft trägt ein Tablett mit Gläsern durch das Restaurant."
+    "contactAlt": "Eine Servicekraft trägt ein Tablett mit Gläsern durch das Restaurant.",
+    "benefitsTitle": "Warum BAUSCHER?",
+    "benefits": [
+      {
+        "title": "Robuste Kanten",
+        "text": "Stoßen Teller beim Abräumen aneinander, platzt der Rand weniger leicht ab."
+      },
+      {
+        "title": "Sicher stapeln",
+        "text": "Teller stehen stabil aufeinander und brauchen wenig Platz im Regal."
+      },
+      {
+        "title": "Einzeln nachkaufen",
+        "text": "Viele Serien lassen sich auch Jahre später um einzelne Stücke ergänzen."
+      }
+    ],
+    "referenceAlt": "Ein Dessert mit Sorbet auf einem weißen Teller im Restaurant & Hotel Schlossberg Thun."
   },
   "en": {
     "description": "Porcelain from Weiden for hotels and restaurants. Discover BAUSCHER, new tableware and projects in professional service.",
@@ -117,6 +133,22 @@ export const home = {
         "text": "The central kitchen needed tableware to fit its existing stacking equipment and contact-heated trays. After trials, the hospital chose AIRFLOW plates with flat bases."
       }
     ],
-    "contactAlt": "A member of the restaurant team carrying a tray of glasses."
+    "contactAlt": "A member of the restaurant team carrying a tray of glasses.",
+    "benefitsTitle": "Why BAUSCHER?",
+    "benefits": [
+      {
+        "title": "Durable rims",
+        "text": "Rims resist chipping when plates knock together as tables are cleared."
+      },
+      {
+        "title": "Stable stacks",
+        "text": "Plates sit securely on top of each other and take up less shelf space."
+      },
+      {
+        "title": "Easy to replenish",
+        "text": "Many ranges let you add individual pieces years after the first order."
+      }
+    ],
+    "referenceAlt": "A plated dessert with sorbet at Restaurant & Hotel Schlossberg Thun."
   }
 } as const;
