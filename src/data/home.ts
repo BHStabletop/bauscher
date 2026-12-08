@@ -30,11 +30,8 @@ export const home = {
     "contactText": "Sie planen eine Erstausstattung oder möchten Ihr Sortiment ergänzen? Wir beraten Sie bei der Auswahl.",
     "contactAction": "Kontakt aufnehmen",
     "instagramTitle": "BAUSCHER im Einsatz",
-    "heroTitle": [
-      "Vom Pass",
-      "an den Tisch."
-    ],
-    "heroIntro": "Ein letzter Löffel Sauce, dann übernimmt der Service. BAUSCHER macht Porzellan für die Menschen auf beiden Seiten des Passes.",
+    "heroTitle": "Porzellan für Hotels und Restaurants.",
+    "heroIntro": "Ein letzter Löffel Sauce, dann trägt der Service das Gericht zum Gast. BAUSCHER entwickelt Porzellan für diesen Alltag.",
     "heroLink": "Unsere Geschichte",
     "newsTitle": "Neuheiten",
     "newsIntro": "Ein Relief, das Licht einfängt, und ein Dekor, das Farbe an den Rand bringt.",
@@ -96,11 +93,8 @@ export const home = {
     "contactText": "Planning an opening or adding to an existing range? Our team can help you choose your tableware.",
     "contactAction": "Contact our team",
     "instagramTitle": "BAUSCHER in service",
-    "heroTitle": [
-      "From the pass",
-      "to the table."
-    ],
-    "heroIntro": "One last spoonful of sauce, then the server takes over. BAUSCHER makes porcelain for the people on both sides of the pass.",
+    "heroTitle": "Porcelain for hotels and restaurants.",
+    "heroIntro": "One last spoonful of sauce, then a server carries the dish to the table. BAUSCHER designs porcelain for this daily routine.",
     "heroLink": "Our story",
     "newsTitle": "New arrivals",
     "newsIntro": "An embossed rim that catches the light and a decoration that brings colour to the edge.",

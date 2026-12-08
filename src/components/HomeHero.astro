@@ -11,7 +11,7 @@ const copy = home[lang];
     srcset="/images/startseite/service-klein.webp 800w, /images/startseite/service.webp 1600w"
     sizes="(max-width: 670px) 100vw, 69vw" width="1600" height="1133" alt={copy.serviceAlt} fetchpriority="high" />
   <div class="hero-frame">
-    <h1><span>{copy.heroTitle[0]}</span>{" "}<span>{copy.heroTitle[1]}</span></h1>
+    <h1>{copy.heroTitle}</h1>
     <p>{copy.heroIntro}</p>
     <a class="explore" href="#herkunft"><span class="link-label">{copy.heroLink}</span><span aria-hidden="true">→</span></a>
   </div>
@@ -21,8 +21,7 @@ const copy = home[lang];
   .hero-photo { position: absolute; z-index: -2; inset: 0 0 0 auto; width: 69%; height: 100%; object-fit: cover; object-position: 54% 62%; }
   .home-hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #1b1916 31%, rgb(27 25 22 / 93%) 38%, transparent 68%), linear-gradient(180deg, rgb(15 14 12 / 65%), transparent 29%); }
   .hero-frame { margin-inline: auto; max-width: 1680px; min-height: clamp(400px, 36vw, 530px); padding: 116px var(--inset) clamp(22px, 2.4vw, 42px); display: grid; align-content: end; }
-  h1 { margin: 0; font: 720 clamp(3.2rem, 5.7vw, 6.3rem)/.97 var(--font-sans-stack); letter-spacing: -.06em; text-wrap: balance; }
-  h1 span { display: block; }
+  h1 { margin: 0; max-width: 16ch; font: 720 clamp(2.9rem, 4.8vw, 5.3rem)/.97 var(--font-sans-stack); letter-spacing: -.06em; text-wrap: balance; }
   p { margin: 16px 0 8px; max-width: 35ch; font-size: clamp(1rem, 1.18vw, 1.2rem); line-height: 1.42; }
   .explore { display: inline-flex; gap: .6em; align-items: center; width: fit-content; min-height: 44px; font-size: .94rem; font-weight: 600; }
   .explore .link-label { text-decoration: underline; }
@@ -30,7 +29,7 @@ const copy = home[lang];
     .hero-frame { min-height: 455px; padding-block: 115px 18px; }
     .hero-photo { width: 100%; object-position: 64% 52%; }
     .home-hero::after { background: linear-gradient(180deg, rgb(16 14 12 / 75%), transparent 36%), linear-gradient(90deg, rgb(18 16 13 / 79%), rgb(18 16 13 / 42%) 64%, transparent), linear-gradient(0deg, rgb(18 16 13 / 77%), transparent 65%); }
-    h1 { font-size: clamp(2.8rem, 9.5vw, 3.8rem); }
+    h1 { font-size: clamp(2.5rem, 8.5vw, 3.6rem); }
     p { max-width: 31ch; margin-top: 13px; }
   }
 </style>
