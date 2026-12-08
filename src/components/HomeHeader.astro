@@ -1,0 +1,44 @@
+---
+import { getLangFromUrl, getLocalizedPath, useTranslations } from "../i18n/ui";
+import { home } from "../data/home";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+<header class="catalog-header">
+  <div class="catalog-bar">
+    <a class="wordmark" href={getLocalizedPath("/", lang)} aria-label={`BAUSCHER · ${t("nav.home")}`}>
+      <img src="/images/startseite/bauscher-germany.png" alt="BAUSCHER Germany" width="468" height="86" />
+    </a>
+    <nav aria-label={t("nav.main")}>
+      <a href="#kollektionen">{t("nav.collections")}</a>
+      <a href="#herkunft">{home[lang].origin}</a>
+      <a href="#kontakt">{t("nav.contact")}</a>
+    </nav>
+    <div class="languages" aria-label={lang === "de" ? "Sprachauswahl" : "Choose language"}>
+      <a href="/" lang="de" hreflang="de" aria-current={lang === "de" ? "page" : undefined}>DE</a>
+      <span aria-hidden="true">/</span>
+      <a href="/en/" lang="en" hreflang="en" aria-current={lang === "en" ? "page" : undefined}>EN</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .catalog-header { position: absolute; inset: 0 0 auto; z-index: 4; color: #fffdf6; }
+  .catalog-bar { width: min(100%,1680px); margin: auto; min-height: 100px; padding: 0 var(--inset); display: flex; align-items: center; gap: clamp(20px,3vw,54px); }
+  .wordmark { margin-right: auto; }
+  .wordmark img { width: clamp(142px,13vw,200px); height: auto; }
+  nav,.languages { display: flex; align-items: center; }
+  nav { gap: clamp(20px,2.5vw,45px); }
+  nav a,.languages a { display: inline-flex; align-items: center; min-height: 44px; font-size: .92rem; font-weight: 600; text-decoration: none; text-shadow: 0 1px 5px #3c382f; }
+  nav a:hover,.languages a:hover { text-decoration: underline; text-underline-offset: .3em; }
+  .languages { gap: 7px; }
+  .languages a { font-size: .79rem; }
+  .languages [aria-current] { text-decoration: underline; text-underline-offset: .3em; }
+  .languages span { font-size: .72rem; }
+  @media(max-width: 670px) {
+    .catalog-bar { flex-wrap: wrap; gap: 0; align-content: center; padding-top: 10px; min-height: 94px; }
+    nav { flex-basis: 100%; justify-content: flex-start; order: 2; gap: 22px; }
+    nav a { min-height: 38px; font-size: .85rem; }
+  }
+</style>

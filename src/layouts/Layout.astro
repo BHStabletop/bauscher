@@ -2,11 +2,14 @@
 import "../styles/global.css";
 import CookieBanner from "../components/CookieBanner.astro";
 import Header from "../components/Header.astro";
+import HomeHeader from "../components/HomeHeader.astro";
+import { home } from "../data/home";
 import Footer from "../components/Footer.astro";
 import { getLangFromUrl, useTranslations } from "../i18n/ui";
 import { GTM_ID } from "../consts";
 
 interface Props {
+  homepage?: boolean;
   title?: string;
   description?: string;
 }
@@ -14,13 +17,17 @@ interface Props {
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const { title = t("site.title"), description = t("site.description") } = Astro.props;
+const {
+  homepage = false,
+  title = t("site.title"),
+  description = homepage ? home[lang].description : t("site.description"),
+} = Astro.props;
 ---
 
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/png" href={homepage ? "/images/startseite/marke.png" : "/favicon.png"} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
@@ -84,14 +91,14 @@ const { title = t("site.title"), description = t("site.description") } = Astro.p
       )
     }
   </head>
-  <body class="font-sans antialiased">
+  <body class:list={["font-sans antialiased", { "home-edition": homepage }]}>
     {/* GTM noscript fallback - will only work if user has given consent */}
 
-    <Header />
+    {homepage ? <HomeHeader /> : <Header />}
     <main>
       <slot />
     </main>
-    <Footer />
+    <Footer homepage={homepage} />
     <CookieBanner />
   </body>
 </html>
