@@ -29,7 +29,11 @@ export const home = {
     "contactAction": "Kontakt aufnehmen",
     "instagramTitle": "BAUSCHER auf Instagram",
     "heroIntro": "Ein letzter Löffel Sauce, dann trägt der Service das Gericht zum Gast. BAUSCHER entwickelt Porzellan für diesen Alltag.",
-    "heroLink": "Unsere Geschichte",
+    "heroLink": "Was unser Porzellan auszeichnet",
+    "performanceText": [
+      "Wir entwickeln Porzellan für professionelle Abläufe: präzises Handling, konsequent durchdachte Funktion und Details, die den Betrieb erleichtern.",
+      "Gleichzeitig sind unsere Kollektionen robust im täglichen Einsatz und ästhetisch zeitlos, damit Setups auch nach Jahren stimmig wirken."
+    ],
     "newsTitle": "Neuheiten",
     "newsIntro": "Ein Relief, das Licht einfängt, und ein Dekor, das Farbe an den Rand bringt.",
     "newsItems": {
@@ -107,7 +111,11 @@ export const home = {
     "contactAction": "Contact our team",
     "instagramTitle": "BAUSCHER on Instagram",
     "heroIntro": "One last spoonful of sauce, then a server carries the dish to the table. BAUSCHER designs porcelain for this daily routine.",
-    "heroLink": "Our story",
+    "heroLink": "What sets our porcelain apart",
+    "performanceText": [
+      "We design porcelain for professional service. Each piece is easy to handle, with a clear purpose and details that make everyday work easier.",
+      "Our collections stand up to daily use. Their timeless design keeps a table setting looking right, even years later."
+    ],
     "newsTitle": "New arrivals",
     "newsIntro": "An embossed rim that catches the light and a decoration that brings colour to the edge.",
     "newsItems": {

@@ -67,7 +67,7 @@ const t = useTranslations(lang);
   }
   .pg-footer__links a {
     font-weight: 700;
-    font-size: 1.25rem;
+    font-size: 1rem;
     text-decoration: none;
   }
   .pg-footer__links a:hover,
@@ -75,6 +75,7 @@ const t = useTranslations(lang);
     opacity: 0.75;
   }
   .pg-footer__insta {
+    font-size: .9rem;
     grid-area: insta;
     justify-self: end;
     width: 300px;
@@ -101,7 +102,7 @@ const t = useTranslations(lang);
 
   @media (max-width: 760px) {
     .pg-footer__inner {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       grid-template-areas: "logo" "links" "insta" "copy" "cookies";
     }
     .pg-footer__insta {

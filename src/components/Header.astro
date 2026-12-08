@@ -174,7 +174,7 @@ const items = [
   .pg-menu__num {
     font-family: var(--font-display-stack);
     font-weight: 700;
-    font-size: clamp(3.5rem, 2rem + 5vw, 7.5rem);
+    font-size: var(--type-title);
     line-height: 0.8;
     color: rgba(255, 255, 255, 0.4);
   }
@@ -183,7 +183,7 @@ const items = [
     text-align: right;
     font-family: var(--font-display-stack);
     font-weight: 700;
-    font-size: clamp(2rem, 1.2rem + 2.8vw, 3.75rem);
+    font-size: var(--type-section);
     line-height: 1;
     text-decoration: none;
   }
@@ -203,7 +203,7 @@ const items = [
     gap: 10px clamp(24px, 3.4vw, 48px);
   }
   .pg-menu__sub a {
-    font-size: clamp(1rem, 0.9rem + 0.3vw, 1.25rem);
+    font-size: 1rem;
     text-transform: uppercase;
     letter-spacing: 0.03em;
     text-decoration: none;
@@ -217,7 +217,7 @@ const items = [
     justify-content: flex-end;
     align-items: center;
     gap: 12px clamp(24px, 3.4vw, 50px);
-    font-size: 1.25rem;
+    font-size: 1rem;
   }
   .pg-menu__meta > :first-child {
     margin-right: auto;
@@ -235,9 +235,6 @@ const items = [
   @media (max-width: 640px) {
     .pg-menu__item {
       grid-template-columns: 1fr;
-    }
-    .pg-menu__num {
-      font-size: 2.5rem;
     }
     .pg-menu__link {
       justify-self: start;
