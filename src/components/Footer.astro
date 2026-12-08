@@ -39,8 +39,8 @@ const t = useTranslations(lang);
 
 <style>
   .pg-footer {
-    background: var(--color-accent);
-    color: #fff;
+    background: var(--color-ground);
+    color: var(--color-text);
   }
   .pg-footer__inner {
     max-width: var(--page-max);
@@ -59,6 +59,7 @@ const t = useTranslations(lang);
     grid-area: logo;
     text-decoration: none;
   }
+  .pg-footer__logo :global(img) { filter: brightness(0); }
   .pg-footer__links {
     grid-area: links;
     display: flex;

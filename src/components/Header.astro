@@ -112,6 +112,8 @@ const items = [
     height: 3px;
     background: #fff;
   }
+  :global(body:has(.pg-prose)) .pg-header::before { display: none; }
+  :global(body:has(.pg-prose)) .pg-burger span { background: var(--color-text); }
   .pg-burger span:nth-child(1) {
     top: 8px;
   }

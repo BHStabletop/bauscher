@@ -149,7 +149,7 @@ const details = [
 </div>
 
 <style>
-  .catalog-home { background: #f2efe9; color: #202019; }
+  .catalog-home { background: var(--color-ground); color: var(--color-text); }
   .frame { width: min(100%, 1680px); padding-inline: var(--inset); margin-inline: auto; }
   h2,h3 { margin: 0; line-height: 1.06; }
   p { margin: 0; line-height: 1.48; }
@@ -174,7 +174,7 @@ const details = [
   .performance p + p { margin-top: 12px; }
   .performance + .story { padding-top: 0; }
   .craft { width: 100%; aspect-ratio: 1.58; height: auto; object-fit: cover; object-position: 54% 60%; }
-  .benefits { background: #e7e4dc; }
+  .benefits { background: var(--color-surface); }
   .benefits .frame { padding-block: clamp(50px, 5.6vw, 94px); }
   .benefits ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 72px); margin: clamp(28px, 3.2vw, 52px) 0 0; padding: 0; list-style: none; }
   .benefit-icon { display: block; width: 48px; height: 48px; margin-bottom: 16px; }
@@ -189,7 +189,7 @@ const details = [
   .news-item:nth-child(2) img { aspect-ratio: 1.2; object-position: 50% 63%; }
   .news-item h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-block: 14px 8px; font-size: var(--type-product); }
   .news-item h3 [aria-hidden] { font-size: .73em; font-weight: 500; }
-  .references { color: #fffdf6; background: #2b2c25; }
+  .references { background: var(--color-surface); }
   .references-inner { display: grid; grid-template-columns: .9fr 1.1fr; gap: 9%; align-items: center; }
   .references h2 { max-width: 12ch; }
   .reference-photo p { max-width: 46ch; margin: 14px 0 0; font-size: var(--type-body); }
@@ -212,7 +212,7 @@ const details = [
   .object-2 img { aspect-ratio: .84; }
   .object-3 { grid-column: 1; grid-row: 3; width: 67%; justify-self: center; padding-top: 9%; }
   .object-3 img { aspect-ratio: 1.05; }
-  .live-feed { background: #e7e4dc; }
+  .live-feed { background: var(--color-surface); }
   .contact { isolation: isolate; position: relative; color: #fffdf5; background: #2a2a25; }
   .contact-photo,.contact:after { position: absolute; inset: 0; width: 100%; height: 100%; }
   .contact-photo { z-index: -2; inset-inline: auto 0; width: 64%; object-fit: cover; object-position: 55% 40%; }

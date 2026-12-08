@@ -13,13 +13,14 @@
 }
 
 :root {
-  --color-ground: #000000;
-  --color-surface: #141414;
-  --color-text: #ffffff;
-  --color-text-muted: rgba(255, 255, 255, 0.72);
+  /* Bauscher catalogue 2027: white pages and grey-green section backgrounds. */
+  --color-ground: #ffffff;
+  --color-surface: #babeb5;
+  --color-text: #202019;
+  --color-text-muted: #50534c;
   --color-accent: #8a1c2b; /* PLATZHALTER */
   --color-accent-contrast: #ffffff;
-  --color-rule: rgba(255, 255, 255, 0.45);
+  --color-rule: #b7bab1;
   --color-placeholder: #d9d9d9;
 
   --font-sans-stack:
@@ -140,7 +141,7 @@ img {
   transform: scale(0.985);
 }
 .pg-btn--dark {
-  background: var(--color-ground);
+  background: var(--color-text);
 }
 
 /* Versal-Label für Kollektions- und Serienname (Figma: 22px Bold, +1.1px) */
@@ -224,15 +225,11 @@ body.catalog-edition {
   --inset: clamp(20px, 8.2vw, 138px);
   --font-sans-stack: "Helvetica Neue", Arial, sans-serif;
   --color-accent: #37372f;
-  --color-surface: #20231f;
   font-family: var(--font-sans-stack);
 }
 body.catalog-edition .pg-footer {
   --content-inset: var(--inset);
-  background: #f2efe9;
-  color: #24231e;
 }
-body.catalog-edition .pg-footer__logo img { filter: invert(1); }
 body.catalog-edition .pg-footer__inner { max-width: 1680px; }
 body.catalog-edition .pg-footer__insta { color: inherit; background: transparent; border: 1px solid #838278; width: fit-content; height: 45px; }
 body.catalog-edition .pg-cookie {
@@ -241,7 +238,7 @@ body.catalog-edition .pg-cookie {
   padding: 18px 20px;
   max-height: 65svh;
   overflow-y: auto;
-  background: #f8f6f1;
+  background: var(--color-ground);
   color: #22231f;
   border: 1px solid #c6c2b7;
   box-shadow: 0 3px 20px #211d131c;
@@ -251,5 +248,5 @@ body.catalog-edition .pg-cookie__text, body.catalog-edition .pg-cookie__text a, 
 body.catalog-edition .pg-cookie__actions { gap: 8px; }
 body.catalog-edition .pg-cookie .pg-btn { background: #2c2d26; color: #fff; padding: 0 12px; height: 42px; border-radius: 0; font-size: .84rem; }
 body.catalog-edition .pg-cookie .pg-btn--secondary { background: transparent; color: #24251f; border: 1px solid #77786b; }
-body.catalog-edition :focus-visible { outline: 3px solid #aa814b; outline-offset: 3px; }
+body.catalog-edition :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 @media (max-width: 670px) { body.catalog-edition { --inset: clamp(20px, 5.5vw, 36px); } }
