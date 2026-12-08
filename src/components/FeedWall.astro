@@ -9,7 +9,7 @@ const t = useTranslations(lang);
 
 <div class="feed" data-feed>
   <div class="wall" data-wall>
-    {snapshot.slice(0, 9).map(post => (
+    {snapshot.slice(0, 10).map(post => (
       <a class="tile" href={post.permalink} target="_blank" rel="noopener noreferrer">
         <img src={`/images/instagram/${post.id}.webp`} alt={post.alt[lang]} width="360" height="400" loading="lazy" decoding="async" />
       </a>
@@ -25,10 +25,8 @@ const t = useTranslations(lang);
 
 <style>
   .feed [hidden] { display: none; }
-  .wall { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(8px, 1.25vw, 22px); }
-  .tile { display: block; grid-column: span 2; background: var(--color-ground); }
-  .tile:first-child { grid-column: 2 / span 2; }
-  .tile:nth-child(5) { grid-column: 1 / span 2; }
+  .wall { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.25vw, 22px); }
+  .tile { display: block; background: var(--color-ground); }
   .tile img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 10; object-fit: cover; }
   .controls { display: flex; justify-content: flex-end; align-items: center; gap: .75rem; margin-top: 20px; }
   .controls button { width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 50%; background: transparent; color: inherit; font: inherit; cursor: pointer; }
@@ -36,7 +34,6 @@ const t = useTranslations(lang);
   .controls span { font-size: .9rem; font-variant-numeric: tabular-nums; }
   @media (max-width: 670px) {
     .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .wall .tile { grid-column: auto; }
     .wall .tile:nth-child(n+5) { display: none; }
   }
 </style>
