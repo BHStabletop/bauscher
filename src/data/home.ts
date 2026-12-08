@@ -60,14 +60,17 @@ export const home = {
     "benefitsTitle": "Warum BAUSCHER?",
     "benefits": [
       {
+        "icon": "kante",
         "title": "Robuste Kanten",
         "text": "Stoßen Teller beim Abräumen aneinander, platzt der Rand weniger leicht ab."
       },
       {
+        "icon": "stapel",
         "title": "Sicher stapeln",
         "text": "Teller stehen stabil aufeinander und brauchen wenig Platz im Regal."
       },
       {
+        "icon": "nachkauf",
         "title": "Einzeln nachkaufen",
         "text": "Viele Serien lassen sich auch Jahre später um einzelne Stücke ergänzen."
       }
@@ -135,14 +138,17 @@ export const home = {
     "benefitsTitle": "Why BAUSCHER?",
     "benefits": [
       {
+        "icon": "kante",
         "title": "Durable rims",
         "text": "Rims resist chipping when plates knock together as tables are cleared."
       },
       {
+        "icon": "stapel",
         "title": "Stable stacks",
         "text": "Plates sit securely on top of each other and take up less shelf space."
       },
       {
+        "icon": "nachkauf",
         "title": "Easy to replenish",
         "text": "Many ranges let you add individual pieces years after the first order."
       }

@@ -4,7 +4,13 @@
    BAUSCHER design tokens – PLATZHALTER bis zum Figma-Design
    --------------------------------------------------------------------------- */
 
-/* PLATZHALTER: Hausschriften von BAUSCHER folgen mit dem Design (Dateien nach /public/fonts, @font-face hier). */
+@font-face {
+  font-family: "Work Sans";
+  src: url("/fonts/work-sans/latin-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 
 :root {
   --color-ground: #000000;
@@ -19,7 +25,7 @@
   --font-sans-stack:
     "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial,
     sans-serif;
-  --font-display-stack: Georgia, "Times New Roman", serif;
+  --font-display-stack: "Work Sans", "Helvetica Neue", Arial, sans-serif;
 
   /* Figma-Raster 1440px: Inhalt beginnt bei 250px, rechte Kante bei 1190px */
   --page-max: 1440px;
@@ -55,7 +61,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display-stack);
-  font-weight: 700;
+  font-weight: 400;
   text-wrap: balance;
 }
 
@@ -203,7 +209,7 @@ a:is(:hover, :focus-visible) .link-label { text-decoration-line: underline; }
 /* Catalogue palette for the redesigned pages. */
 body.catalog-edition {
   --inset: clamp(20px, 8.2vw, 138px);
-  --font-sans-stack: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-sans-stack: "Helvetica Neue", Arial, sans-serif;
   --color-accent: #37372f;
   --color-surface: #20231f;
   font-family: var(--font-sans-stack);

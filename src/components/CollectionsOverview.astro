@@ -61,9 +61,9 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
 <style>
   .overview { background: #f2efe9; color: #202019; }
   .frame { width: min(100%, 1680px); margin-inline: auto; padding-inline: var(--inset); }
-  h1, h2, h3 { margin: 0; font-family: var(--font-sans-stack); font-weight: 720; }
-  h1 { font-size: clamp(3.2rem, 7.8vw, 8.65rem); line-height: .96; letter-spacing: -.065em; }
-  h2 { font-size: clamp(2.15rem, 3.9vw, 4.3rem); line-height: 1.01; letter-spacing: -.055em; }
+  h1, h2, h3 { margin: 0; }
+  h1 { font-size: clamp(3.2rem, 7.8vw, 8.65rem); line-height: .96; }
+  h2 { font-size: clamp(2.15rem, 3.9vw, 4.3rem); line-height: 1.01; }
   p { margin: 0; }
   .hero { position: relative; isolation: isolate; background: #15110e; color: #fffdf6; }
   .hero-photo { position: absolute; z-index: -2; inset: 0 0 0 auto; width: 66%; height: 100%; object-fit: cover; object-position: 54% 51%; }
@@ -85,7 +85,7 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
   .range { scroll-margin-block-start: 18px; }
   .range-top { display: block; text-decoration: none; }
   .range-top img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; }
-  h3 { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-top: 14px; letter-spacing: -.035em; font-size: clamp(1.25rem, 1.55vw, 1.75rem); line-height: 1.12; }
+  h3 { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-top: 14px; font-size: clamp(1.25rem, 1.55vw, 1.75rem); line-height: 1.12; }
   h3 [aria-hidden] { font-size: .8em; font-weight: 500; }
   .range p { max-width: 47ch; margin-top: 8px; font-size: 1rem; }
   .further { display: grid; grid-template-columns: .9fr 1.1fr; gap: 8%; }

@@ -38,7 +38,13 @@ const details = [
       <h2 id="benefits-title">{copy.benefitsTitle}</h2>
       <ul>
         {copy.benefits.map(benefit => (
-          <li><h3>{benefit.title}</h3><p>{benefit.text}</p></li>
+          <li>
+            <svg class="benefit-icon" width="48" height="48" aria-hidden="true" focusable="false">
+              <use href={`/images/startseite/vorteile.svg#${benefit.icon}`} />
+            </svg>
+            <h3>{benefit.title}</h3>
+            <p>{benefit.text}</p>
+          </li>
         ))}
       </ul>
     </div>
@@ -135,7 +141,7 @@ const details = [
 <style>
   .catalog-home { background: #f2efe9; color: #202019; }
   .frame { width: min(100%, 1680px); padding-inline: var(--inset); margin-inline: auto; }
-  h2,h3 { margin: 0; font-family: inherit; letter-spacing: -.055em; font-weight: 720; line-height: 1.03; }
+  h2,h3 { margin: 0; line-height: 1.06; }
   h2 { font-size: clamp(1.8rem, 3.2vw, 3.5rem); }
   p { margin: 0; line-height: 1.48; }
   .section-top { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: clamp(26px,3.3vw,52px); }
@@ -149,7 +155,7 @@ const details = [
   .card-image:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,rgba(32,29,23,.66), transparent 61%); }
   .card-image img { width: 100%; aspect-ratio: .77; height: auto; object-fit: cover; transition: transform .35s ease; }
   .card:hover img { transform: scale(1.025); }
-  .card h3 { position: absolute; z-index: 1; inset: 14% 12px auto; color: #fffdf5; text-align: center; font-size: clamp(1.2rem,2.7vw,3rem); font-weight: 550; letter-spacing: -.035em; }
+  .card h3 { position: absolute; z-index: 1; inset: 14% 12px auto; color: #fffdf5; text-align: center; font-size: clamp(1.2rem,2.7vw,3rem); }
   .card p { font-size: clamp(.85rem,1.08vw,1.05rem); margin-top: 12px; }
   .story { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 9%; }
   .story h2 { max-width: 13ch; }
@@ -158,7 +164,8 @@ const details = [
   .benefits { background: #e7e4dc; }
   .benefits .frame { padding-block: clamp(50px, 5.6vw, 94px); }
   .benefits ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 72px); margin: clamp(28px, 3.2vw, 52px) 0 0; padding: 0; list-style: none; }
-  .benefits h3 { font-size: clamp(1.25rem, 1.7vw, 1.85rem); letter-spacing: -.035em; }
+  .benefit-icon { display: block; width: 48px; height: 48px; margin-bottom: 16px; }
+  .benefits h3 { font-size: clamp(1.25rem, 1.7vw, 1.85rem); }
   .benefits p { margin-top: 8px; max-width: 34ch; font-size: 1rem; }
   .news { border-top: 1px solid #ccc9bf; }
   .news-head { display: grid; grid-template-columns: 1.15fr .85fr; gap: 7%; align-items: end; margin-bottom: clamp(24px, 3vw, 46px); }
@@ -176,7 +183,7 @@ const details = [
   .reference-photo img { width: 100%; height: auto; aspect-ratio: 1.15; object-fit: cover; object-position: center 57%; margin-top: clamp(24px, 2.5vw, 40px); }
   .cases { display: grid; align-content: start; gap: clamp(28px, 3.2vw, 56px); }
   .cases .quiet-link { justify-self: start; }
-  .cases h3 { font-size: clamp(1.35rem, 2vw, 2.2rem); letter-spacing: -.035em; }
+  .cases h3 { font-size: clamp(1.35rem, 2vw, 2.2rem); }
   .cases p { margin-top: 10px; }
   .editorial { display: grid; grid-template-columns: 1fr 1fr; align-items: start; column-gap: clamp(36px,9vw,154px); row-gap: clamp(28px,3vw,54px); padding-bottom: clamp(65px,9vw,155px); }
   .editorial-title { grid-column: 2; grid-row: 1; align-self: start; max-width: 26ch; }
@@ -209,6 +216,8 @@ const details = [
     .card h3 { font-size: 1.8rem; }
     .story { grid-template-columns: 1fr; gap: 32px; }
     .benefits ul, .news-head, .news-grid, .references-inner { grid-template-columns: 1fr; }
+    .benefits li { display: grid; grid-template-columns: 42px minmax(0, 1fr); column-gap: 16px; }
+    .benefit-icon { grid-row: span 2; width: 42px; height: 42px; margin: 0; }
     .news-head { gap: 12px; }
     .news-grid { gap: 40px; }
     .news-item:nth-child(2) { padding: 0; }
