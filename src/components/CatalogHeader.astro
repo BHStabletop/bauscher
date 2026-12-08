@@ -7,23 +7,37 @@ const pagePath = getLocalizedPath(Astro.url.pathname, "de").replace(/\/$/, "");
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const links = [
+  { href: getLocalizedPath("/kollektionen/", lang), label: t("nav.collections"), active: pagePath === "/kollektionen" },
+  { href: getLocalizedPath("/dekore/", lang), label: t("nav.decors"), active: pagePath === "/dekore" },
+  { href: getLocalizedPath("/ueber-die-marke/", lang), label: t("nav.about"), active: pagePath === "/ueber-die-marke" },
+  { href: contactHref, label: t("nav.contact"), active: false },
+];
 ---
 <header class="catalog-header">
   <div class="catalog-bar">
     <a class="wordmark" href={getLocalizedPath("/", lang)} aria-label={`BAUSCHER · ${t("nav.home")}`}>
       <img src="/images/startseite/bauscher-germany.png" alt="BAUSCHER Germany" width="468" height="86" />
     </a>
-    <nav aria-label={t("nav.main")}>
-      <a href={getLocalizedPath("/kollektionen/", lang)} aria-current={pagePath === "/kollektionen" ? "page" : undefined}>{t("nav.collections")}</a>
-      <a href={getLocalizedPath("/dekore/", lang)} aria-current={pagePath === "/dekore" ? "page" : undefined}>{t("nav.decors")}</a>
-      <a href={getLocalizedPath("/ueber-die-marke/", lang)} aria-current={pagePath === "/ueber-die-marke" ? "page" : undefined}>{t("nav.about")}</a>
-      <a href={contactHref}>{t("nav.contact")}</a>
+    <nav class="desktop-nav" aria-label={t("nav.main")}>
+      {links.map(({ href, label, active }) => <a {href} aria-current={active ? "page" : undefined}>{label}</a>)}
     </nav>
     <div class="languages" aria-label={lang === "de" ? "Sprachauswahl" : "Choose language"}>
       <a href={getLocalizedPath(Astro.url.pathname, "de")} lang="de" hreflang="de" aria-current={lang === "de" ? "page" : undefined}>DE</a>
       <span aria-hidden="true">/</span>
       <a href={getLocalizedPath(Astro.url.pathname, "en")} lang="en" hreflang="en" aria-current={lang === "en" ? "page" : undefined}>EN</a>
     </div>
+    <button class="menu-toggle" type="button" popovertarget="catalog-mobile-nav">
+      <span class="sr-only when-closed">{t("nav.menu")}</span>
+      <span class="sr-only when-open">{t("nav.close")}</span>
+      <svg width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path class="when-closed" d="M1 5h24M1 12h24M1 19h24" />
+        <path class="when-open" d="m5 4 16 16M21 4 5 20" />
+      </svg>
+    </button>
+    <nav id="catalog-mobile-nav" popover="auto" aria-label={t("nav.main")}>
+      {links.map(({ href, label, active }) => <a {href} aria-current={active ? "page" : undefined}>{label}</a>)}
+    </nav>
   </div>
 </header>
 
@@ -32,21 +46,48 @@ const t = useTranslations(lang);
   .catalog-bar { width: min(100%,1680px); margin: auto; min-height: 100px; padding: 0 var(--inset); display: flex; align-items: center; gap: clamp(20px,3vw,54px); }
   .wordmark { margin-right: auto; }
   .wordmark img { width: clamp(142px,13vw,200px); height: auto; }
-  nav,.languages { display: flex; align-items: center; }
-  nav { gap: clamp(20px,2.5vw,45px); }
+  .desktop-nav,.languages { display: flex; align-items: center; }
+  .desktop-nav { gap: clamp(20px,2.5vw,45px); }
   nav a,.languages a { display: inline-flex; align-items: center; min-height: 44px; font-size: .92rem; font-weight: 600; text-decoration: none; text-shadow: 0 1px 5px #3c382f; }
   nav a[aria-current],nav a:hover,.languages a:hover { text-decoration: underline; text-underline-offset: .3em; }
   .languages { gap: 7px; }
   .languages a { font-size: .79rem; }
   .languages [aria-current] { text-decoration: underline; text-underline-offset: .3em; }
   .languages span { font-size: .72rem; }
-  @media(max-width: 780px) {
-    .catalog-bar { flex-wrap: wrap; gap: 0; align-content: center; padding-top: 10px; min-height: 94px; }
-    nav { flex-basis: 100%; justify-content: flex-start; order: 2; gap: clamp(7px,3vw,18px); }
-    nav a { min-height: 38px; font-size: .85rem; white-space: nowrap; }
-  }
-  @media (max-width: 359px) {
-    .catalog-bar { padding-inline: 10px; }
-    nav { justify-content: space-between; gap: 5px; }
+  .menu-toggle, #catalog-mobile-nav, .when-open { display: none; }
+
+  @media (max-width: 780px) {
+    .catalog-header { --bar-height: 68px; }
+    .catalog-bar { min-height: var(--bar-height); gap: 14px; }
+    .desktop-nav { display: none; }
+    .menu-toggle { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
+    .catalog-header:has(:popover-open) { background: #000; }
+    .catalog-header:has(:popover-open) .when-open { display: block; }
+    .catalog-header:has(:popover-open) .when-closed { display: none; }
+    #catalog-mobile-nav:popover-open { display: grid; position: absolute; inset: var(--bar-height) 0 auto; width: auto; margin: 0; padding: 4px var(--inset) 20px; border: 0; background: #000; color: #fff; max-height: calc(100dvh - var(--bar-height)); overflow-y: auto; }
+    #catalog-mobile-nav a { min-height: 48px; font-family: var(--font-display-stack); font-weight: 400; font-size: 1.4rem; text-shadow: none; }
+    @supports not selector(:popover-open) {
+      .menu-toggle { display: none; }
+      .catalog-bar { flex-wrap: wrap; gap: 0; padding-block: 10px; }
+      .desktop-nav { display: flex; flex-basis: 100%; order: 2; gap: 12px; }
+      .desktop-nav a { font-size: .85rem; }
+    }
   }
 </style>
+
+<script>
+  const mobileNav = document.getElementById("catalog-mobile-nav");
+  if (mobileNav && typeof mobileNav.hidePopover === "function") {
+    const closeMenu = () => {
+      if (mobileNav.matches(":popover-open")) mobileNav.hidePopover();
+    };
+    mobileNav.addEventListener("click", event => {
+      if (event.target instanceof Element && event.target.closest("a")) closeMenu();
+    });
+    document.addEventListener("focusin", event => {
+      if (event.target instanceof Element && !event.target.closest("#catalog-mobile-nav, .menu-toggle")) closeMenu();
+    });
+    window.matchMedia("(max-width: 780px)").addEventListener("change", closeMenu);
+    window.addEventListener("pageshow", closeMenu);
+  }
+</script>
