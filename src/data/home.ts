@@ -30,7 +30,6 @@ export const home = {
     "contactAction": "Kontakt aufnehmen",
     "instagramTitle": "BAUSCHER auf Instagram",
     "heroIntro": "Ein letzter Löffel Sauce, dann trägt der Service das Gericht zum Gast. BAUSCHER entwickelt Porzellan, auf das Sie sich in diesem Alltag verlassen können.",
-    "heroLink": "Was unser Porzellan auszeichnet",
     "performanceTitle": "Für viele Jahre im Service.",
     "performanceAlt": "Salbeigrüne und weiße Teller, Schalen und Tassen der Kollektion EDGE, übereinandergestapelt.",
     "performanceText": [
@@ -127,7 +126,6 @@ export const home = {
     "contactAction": "Contact our team",
     "instagramTitle": "BAUSCHER on Instagram",
     "heroIntro": "One last spoonful of sauce, then a server carries the dish to the table. BAUSCHER designs porcelain you can rely on in this daily routine.",
-    "heroLink": "What sets our porcelain apart",
     "performanceTitle": "For years of service.",
     "performanceAlt": "A stack of sage-green and white plates, bowls and cups from the EDGE collection.",
     "performanceText": [
