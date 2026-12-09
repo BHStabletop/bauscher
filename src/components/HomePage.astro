@@ -1,6 +1,6 @@
 ---
 import { getLangFromUrl, getLocalizedPath, useTranslations } from "../i18n/ui";
-import { INSTAGRAM_URL } from "../consts";
+import { EXTERNAL_LINK_ATTRS, INSTAGRAM_URL } from "../consts";
 import { brand } from "../data/brand";
 import { home } from "../data/home";
 import HomeHero from "./HomeHero.astro";
@@ -13,8 +13,8 @@ const t = useTranslations(lang);
 const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/bauscher/`;
 const referencesUrl = shop + (lang === "de" ? "info/referenzen/" : "info/references/");
 const novelties = [
-  { ...copy.newsItems.rays, href: getLocalizedPath("/kollektionen/#purity-rays", lang), image: "/images/kollektionen/purity-rays.webp", width: 720, height: 576, arrow: "→" },
-  { ...copy.newsItems.gradient, href: shop + "gradient/", image: "/images/marke/gradient.webp", width: 830, height: 1172, arrow: "↗" },
+  { ...copy.newsItems.rays, href: getLocalizedPath("/kollektionen/#purity-rays", lang), image: "/images/kollektionen/purity-rays.webp", width: 720, height: 576, external: false },
+  { ...copy.newsItems.gradient, href: shop + "gradient/", image: "/images/marke/gradient.webp", width: 830, height: 1172, external: true },
 ];
 const images = "/images/startseite";
 const collections = ["PURITY", "EDGE", "SCOPE"];
@@ -84,9 +84,9 @@ const details = [
     <div class="news-grid">
       {novelties.map((item, index) => (
         <article class="news-item">
-          <a href={item.href} aria-labelledby={`news-${index}`}>
+          <a href={item.href} {...(item.external ? EXTERNAL_LINK_ATTRS : {})} aria-labelledby={`news-${index}`}>
             <img src={item.image} width={item.width} height={item.height} alt={item.alt} loading="lazy" />
-            <h3 id={`news-${index}`}><span class="link-label">{item.title}</span><span aria-hidden="true">{item.arrow}</span></h3>
+            <h3 id={`news-${index}`}><span class="link-label">{item.title}</span><span aria-hidden="true">{item.external ? "↗" : "→"}</span></h3>
           </a>
           <p>{item.text}</p>
         </article>
@@ -108,7 +108,7 @@ const details = [
             <p>{project.text}</p>
           </article>
         ))}
-        <a class="quiet-link" href={referencesUrl}><span class="link-label">{copy.referenceLink}</span><span aria-hidden="true">↗</span></a>
+        <a class="quiet-link" href={referencesUrl} {...EXTERNAL_LINK_ATTRS}><span class="link-label">{copy.referenceLink}</span><span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
@@ -137,7 +137,7 @@ const details = [
       <p>{copy.detailsIntro}</p>
     </div>
     {details.map((item, i) => (
-      <a class={`object object-${i + 1}`} href={shop + item.slug + "/"}>
+      <a class={`object object-${i + 1}`} href={shop + item.slug + "/"} {...EXTERNAL_LINK_ATTRS}>
         <img src={`${images}/${item.image}.webp`} alt={copy.objectAlts[i]} loading="lazy" />
         <strong>{copy.objects[i]}</strong>
         <span>{item.collection}</span>
@@ -169,7 +169,7 @@ const details = [
     <div class="frame">
       <h2 id="contact-title">{copy.contactTitle}</h2>
       <p>{copy.contactText}</p>
-      <a class="quiet-link" href={copy.contactHref}><span class="link-label">{copy.contactAction}</span> <span aria-hidden="true">↗</span></a>
+      <a class="quiet-link" href={copy.contactHref} {...EXTERNAL_LINK_ATTRS}><span class="link-label">{copy.contactAction}</span> <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 </div>

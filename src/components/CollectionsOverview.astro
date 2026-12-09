@@ -1,4 +1,5 @@
 ---
+import { EXTERNAL_LINK_ATTRS } from "../consts";
 import AssortmentGrid from "./AssortmentGrid.astro";
 import AssortmentHero from "./AssortmentHero.astro";
 import { groups, furtherRanges, overview } from "../data/overview";
@@ -39,7 +40,7 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
     <section class="further" id="weitere" aria-labelledby="further-title">
       <h2 id="further-title">{copy.further}</h2>
       <ul>
-        {furtherRanges.map(range => <li><a href={shop + range.id + "/"}><span class="link-label">{range.name}</span> <span aria-hidden="true">↗</span></a></li>)}
+        {furtherRanges.map(range => <li><a href={shop + range.id + "/"} {...EXTERNAL_LINK_ATTRS}><span class="link-label">{range.name}</span> <span aria-hidden="true">↗</span></a></li>)}
       </ul>
     </section>
   </div>
