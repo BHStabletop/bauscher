@@ -30,15 +30,17 @@ const { title, home = false, intro, image, srcset, width, height, alt } = Astro.
   .hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #000 34%, rgb(0 0 0 / 90%) 40%, transparent 68%), linear-gradient(180deg, rgb(0 0 0 / 69%), rgb(0 0 0 / 47%) 13%, transparent 29%, transparent 73%, rgb(0 0 0 / 66%)); }
   /* Keep the intro at the same height on pages with and without hero links. */
   .hero-inner { display: grid; grid-template-rows: auto minmax(44px, auto); align-content: end; gap: clamp(44px, 5vw, 80px); padding-block: 145px clamp(28px, 3vw, 54px); }
+  .home-hero .hero-inner { align-content: center; row-gap: clamp(18px, 2vw, 28px); }
   .home-hero .hero-photo { object-position: 54% 62%; }
   .heritage { display: block; margin-top: 7px; font-size: .79rem; letter-spacing: .09em; }
   .lead { max-width: 35ch; margin-top: 21px; font-size: var(--type-intro); line-height: 1.45; }
   .hero-links { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .hero-links :global(a) { display: inline-flex; gap: .55em; align-items: center; min-height: 44px; font-weight: 600; font-size: .94rem; text-decoration: underline; text-underline-offset: .24em; }
-  .hero-links :global(a + a) { font-size: .82rem; }
+  .hero-links > :global(a) { display: inline-flex; gap: .55em; align-items: center; min-height: 44px; font-weight: 600; font-size: .94rem; text-decoration: underline; text-underline-offset: .24em; }
+  .hero-links > :global(a + a) { font-size: .82rem; }
   @media (max-width: 670px) {
     .hero-photo { width: 100%; object-position: 50% 40%; }
     .hero::after { background: linear-gradient(180deg, rgb(0 0 0 / 52%), transparent 30%, rgb(0 0 0 / 55%) 49%, rgb(0 0 0 / 95%) 68%, #000); }
+    .home-hero::after { background: linear-gradient(180deg, rgb(0 0 0 / 52%), rgb(0 0 0 / 46%) 36%, rgb(0 0 0 / 82%) 68%, #000); }
     .hero-inner { padding-block: 130px 19px; gap: 18px; }
     .lead { max-width: 33ch; margin-top: 16px; }
   }

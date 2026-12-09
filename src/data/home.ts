@@ -28,8 +28,11 @@ export const home = {
     "contactTitle": "Porzellan für Ihren Betrieb.",
     "contactText": "Sie planen eine Erstausstattung oder möchten Ihr Sortiment ergänzen? Wir beraten Sie bei der Auswahl.",
     "contactAction": "Kontakt aufnehmen",
+    "contactHref": "https://www.bhs-tabletop.com/de-de/kontakt-beratung/ansprechpartner/#/",
     "instagramTitle": "BAUSCHER auf Instagram",
     "heroIntro": "Ein letzter Löffel Sauce, dann trägt der Service das Gericht zum Gast. BAUSCHER entwickelt Porzellan, auf das Sie sich in diesem Alltag verlassen können.",
+    "heroCollections": "Kollektionen ansehen",
+    "heroConsultation": "Beratung anfragen",
     "performanceTitle": "Für viele Jahre im Service.",
     "performanceAlt": "Salbeigrüne und weiße Teller, Schalen und Tassen der Kollektion EDGE, übereinandergestapelt.",
     "performanceText": [
@@ -123,8 +126,11 @@ export const home = {
     "contactTitle": "Porcelain for your operation.",
     "contactText": "Planning an opening or adding to an existing range? Our team can help you choose your tableware.",
     "contactAction": "Contact our team",
+    "contactHref": "https://www.bhs-tabletop.com/en-en/contact-consultation/contact/#/",
     "instagramTitle": "BAUSCHER on Instagram",
     "heroIntro": "One last spoonful of sauce, then a server carries the dish to the table. BAUSCHER designs porcelain you can rely on in this daily routine.",
+    "heroCollections": "View collections",
+    "heroConsultation": "Request a consultation",
     "performanceTitle": "For years of service.",
     "performanceAlt": "A stack of sage-green and white plates, bowls and cups from the EDGE collection.",
     "performanceText": [

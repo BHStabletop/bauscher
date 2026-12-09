@@ -1,6 +1,6 @@
 ---
 import { getLangFromUrl, getLocalizedPath, useTranslations } from "../i18n/ui";
-import { CONTACT_EMAIL, INSTAGRAM_URL } from "../consts";
+import { INSTAGRAM_URL } from "../consts";
 import { brand } from "../data/brand";
 import { home } from "../data/home";
 import HomeHero from "./HomeHero.astro";
@@ -169,7 +169,7 @@ const details = [
     <div class="frame">
       <h2 id="contact-title">{copy.contactTitle}</h2>
       <p>{copy.contactText}</p>
-      <a class="quiet-link" href={`mailto:${CONTACT_EMAIL}`}><span class="link-label">{copy.contactAction}</span> <span aria-hidden="true">↗</span></a>
+      <a class="quiet-link" href={copy.contactHref}><span class="link-label">{copy.contactAction}</span> <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 </div>
