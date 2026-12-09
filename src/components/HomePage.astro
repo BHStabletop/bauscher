@@ -52,9 +52,6 @@ const details = [
       <h2 id="function-title">{copy.functionStory.title}</h2>
       <div class="function-body">
         <p>{copy.functionStory.text}</p>
-        <a class="quiet-link" href={getLocalizedPath("/ueber-die-marke/#qualitaet", lang)}>
-          <span class="link-label">{copy.functionStory.link}</span><span aria-hidden="true">→</span>
-        </a>
       </div>
     </div>
     <img src={`${images}/b1100-kannen.webp`} alt={copy.functionStory.alt} width="950" height="1069" loading="lazy" decoding="async" />
@@ -235,7 +232,6 @@ const details = [
   .function-copy h2 { max-width: 13ch; }
   .function-body { margin-top: clamp(20px, 2.8vw, 46px); max-width: 38ch; }
   .function-body p { font-size: var(--type-story); }
-  .function-body a { margin-top: 16px; }
   .editorial + .story { padding-top: 0; }
   .craft { width: 100%; aspect-ratio: 1.58; height: auto; object-fit: cover; object-position: 54% 60%; }
   .benefits { background: var(--color-usp); }

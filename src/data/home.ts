@@ -44,7 +44,6 @@ export const home = {
     "functionStory": {
       "title": "Funktion formt Design.",
       "text": "Beim Frühstück schenkt das Serviceteam Tee aus der B1100-Kanne ein. Griff und Ausguss liegen auf einer Linie. Beim Bankett bietet der breite Rand des MAÎTRE-Tellers Platz für die Finger. Die Mitte bleibt frei zum Anrichten.",
-      "link": "So prüfen wir unser Porzellan",
       "alt": "Weiße B1100-Teekannen von oben. Die runden Deckel, kurzen Griffe und Ausgüsse sind deutlich zu sehen."
     },
     "newsTitle": "Neuheiten",
@@ -140,7 +139,6 @@ export const home = {
     "functionStory": {
       "title": "Function shapes design.",
       "text": "At breakfast, the service team pours tea from the B1100 pot. Its handle sits in line with its spout. At a banquet, the wide rim of a MAÎTRE plate gives the server room to hold it, leaving the centre free for plating.",
-      "link": "How we check our porcelain",
       "alt": "White B1100 teapots seen from above, showing their round lids, short handles and spouts."
     },
     "newsTitle": "New arrivals",
