@@ -1,0 +1,29 @@
+---
+import { frankfurt } from "../data/references";
+import { getLocalizedPath, type Lang } from "../i18n/ui";
+interface Props { lang: Lang; teaser?: boolean }
+const { lang, teaser = false } = Astro.props;
+const copy = frankfurt[lang];
+---
+<section id="referenzen" class="reference" aria-labelledby="frankfurt-title">
+  <img class="scene" src={teaser ? "/images/referenzen/frankfurter-hof-team.webp" : "/images/referenzen/frankfurter-hof-pass.webp"}
+    width={teaser ? 1017 : 1021} height={teaser ? 664 : 672} loading="lazy" alt={teaser ? copy.teamAlt : copy.alt} />
+  <div class="voice">
+    <h2 id="frankfurt-title"><img src={frankfurt.logo} alt={frankfurt.name} width="160" height="66" loading="lazy" /></h2>
+    <figure>
+      <blockquote>{lang === "de" ? "„" : "“"}{copy.quote}{lang === "de" ? "“" : "”"}</blockquote>
+      <figcaption><strong>Holger Jackisch</strong>, Executive Chef<br />{frankfurt.name}</figcaption>
+    </figure>
+    {teaser && <a href={getLocalizedPath("/referenzen/", lang)}>{copy.link} <span aria-hidden="true">→</span></a>}
+  </div>
+</section>
+<style>
+  .reference { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1680px; margin: auto; padding: clamp(42px, 5vw, 80px) var(--inset); align-items: center; gap: clamp(28px, 5vw, 84px); }
+  .scene { width: 100%; height: auto; aspect-ratio: 1.48; object-fit: cover; }
+  h2, figure, blockquote { margin: 0; }
+  h2 img { display: block; width: auto; max-width: 175px; height: 88px; object-fit: contain; object-position: left; }
+  blockquote { margin-top: 20px; font-size: clamp(1.13rem, 1.7vw, 1.8rem); line-height: 1.35; letter-spacing: -.018em; }
+  figcaption { margin-top: 16px; font-size: .9rem; line-height: 1.45; }
+  a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; gap: .55em; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+  @media (max-width: 740px) { .reference { grid-template-columns: 1fr; } }
+</style>

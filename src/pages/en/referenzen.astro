@@ -1,0 +1,9 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ReferencesPage from "../../components/ReferencesPage.astro";
+import { frankfurt } from "../../data/references";
+const copy = frankfurt.en;
+---
+<Layout page="references" title={`${copy.title} | BAUSCHER`} description={copy.intro}>
+  <ReferencesPage />
+</Layout>

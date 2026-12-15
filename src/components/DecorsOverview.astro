@@ -21,7 +21,7 @@ const copy = decors[lang];
       <p>{copy.focusIntro}</p>
     </div>
     <AssortmentGrid items={featuredDecors.map(decor => ({
-      id: decor.slug, name: decor.name, image: `/images/dekore/${decor.slug}.webp`,
+      material: decor.slug === "pearls", id: decor.slug, name: decor.name, image: `/images/dekore/${decor.slug}.webp`,
       href: copy.shop + (decor.brandLanding ? "" : copy.directory + "/") + decor.slug + "/",
       description: decor.description[lang], alt: decor.alt[lang],
     }))} />

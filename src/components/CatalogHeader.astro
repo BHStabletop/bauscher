@@ -1,8 +1,8 @@
 ---
 import { getLangFromUrl, getLocalizedPath, useTranslations } from "../i18n/ui";
 
-interface Props { contactHref: string }
-const { contactHref } = Astro.props;
+interface Props { contactHref: string; overlay: boolean }
+const { contactHref, overlay } = Astro.props;
 const pagePath = getLocalizedPath(Astro.url.pathname, "de").replace(/\/$/, "");
 
 const lang = getLangFromUrl(Astro.url);
@@ -11,10 +11,11 @@ const links = [
   { href: getLocalizedPath("/kollektionen/", lang), label: t("nav.collections"), active: pagePath === "/kollektionen" },
   { href: getLocalizedPath("/dekore/", lang), label: t("nav.decors"), active: pagePath === "/dekore" },
   { href: getLocalizedPath("/ueber-die-marke/", lang), label: t("nav.about"), active: pagePath === "/ueber-die-marke" },
+  { href: getLocalizedPath("/referenzen/", lang), label: t("nav.references"), active: pagePath === "/referenzen" },
   { href: contactHref, label: t("nav.contact"), active: false },
 ];
 ---
-<header class="catalog-header">
+<header class:list={["catalog-header", { overlay }]}>
   <div class="catalog-bar">
     <a class="wordmark" href={getLocalizedPath("/", lang)} aria-label={`BAUSCHER · ${t("nav.home")}`}>
       <img src="/images/startseite/bauscher-germany.png" alt="BAUSCHER Germany" width="468" height="86" />
@@ -42,7 +43,8 @@ const links = [
 </header>
 
 <style>
-  .catalog-header { position: absolute; inset: 0 0 auto; z-index: 4; color: #fff; }
+  .catalog-header { position: relative; background: #000; color: #fff; z-index: 4; }
+  .catalog-header.overlay { position: absolute; background: transparent; inset: 0 0 auto; z-index: 4; color: #fff; }
   .catalog-bar { width: min(100%,1680px); margin: auto; min-height: 100px; padding: 0 var(--inset); display: flex; align-items: center; gap: clamp(20px,3vw,54px); }
   .wordmark { margin-right: auto; }
   .wordmark img { width: clamp(142px,13vw,200px); height: auto; }
@@ -56,7 +58,7 @@ const links = [
   .languages span { font-size: .72rem; }
   .menu-toggle, #catalog-mobile-nav, .when-open { display: none; }
 
-  @media (max-width: 780px) {
+  @media (max-width: 950px) {
     .catalog-header { --bar-height: 68px; }
     .catalog-bar { min-height: var(--bar-height); gap: 14px; }
     .desktop-nav { display: none; }
@@ -87,7 +89,7 @@ const links = [
     document.addEventListener("focusin", event => {
       if (event.target instanceof Element && !event.target.closest("#catalog-mobile-nav, .menu-toggle")) closeMenu();
     });
-    window.matchMedia("(max-width: 780px)").addEventListener("change", closeMenu);
+    window.matchMedia("(max-width: 950px)").addEventListener("change", closeMenu);
     window.addEventListener("pageshow", closeMenu);
   }
 </script>

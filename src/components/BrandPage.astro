@@ -1,5 +1,7 @@
 ---
-import { CONTACT_EMAIL } from "../consts";
+import AssortmentHero from "./AssortmentHero.astro";
+import FeedWall from "./FeedWall.astro";
+import { CONTACT_EMAIL, INSTAGRAM_URL } from "../consts";
 import { brand } from "../data/brand";
 import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
 
@@ -7,16 +9,9 @@ const lang = getLangFromUrl(Astro.url);
 const copy = brand[lang];
 ---
 <article class="brand">
-  <header class="hero">
-    <img class="hero-photo" src="/images/marke/am-pass.webp" width="830" height="1173" alt={copy.heroAlt} fetchpriority="high" />
-    <div class="frame hero-inner catalog-hero-frame">
-      <div>
-        <h1>{copy.title}</h1>
-        <p>{copy.intro}</p>
-      </div>
-      <a class="story-link" href="#geschichte">{copy.storyLink}</a>
-    </div>
-  </header>
+  <AssortmentHero title={copy.title} intro={copy.intro} image="/images/marke/am-pass.webp" width={830} height={1173} alt={copy.heroAlt}>
+    <a href="#geschichte">{copy.storyLink}</a>
+  </AssortmentHero>
 
   <section id="geschichte" class="frame history" aria-labelledby="history-title">
     <div class="chapter">
@@ -40,6 +35,16 @@ const copy = brand[lang];
         </div>
         <p class="body-copy">{copy.kilnText}</p>
       </div>
+    </div>
+  </section>
+
+  <section class="frame production" aria-labelledby="production-title">
+    <h2 id="production-title">{lang === "de" ? "Ein Blick in die Fertigung." : "Inside the factory."}</h2>
+    <div>
+      <figure><img src="/images/marke/fertigung-team.webp" width="830" height="1173" alt={lang === "de" ? "Das Fertigungsteam zwischen Regalen mit Porzellan." : "The production team between racks of porcelain."} loading="lazy" />
+        <figcaption>{lang === "de" ? "Die Menschen hinter dem Porzellan." : "The people who make the porcelain."}</figcaption></figure>
+      <figure><img src="/images/marke/fertigung-halle.webp" width="830" height="1173" alt={lang === "de" ? "Regalreihen mit Porzellanteilen und Geräte in der Werkhalle." : "Racks of porcelain and production equipment on the factory floor."} loading="lazy" />
+        <figcaption>{lang === "de" ? "Einblick in die Werkhalle." : "On the factory floor."}</figcaption></figure>
     </div>
   </section>
 
@@ -92,6 +97,11 @@ const copy = brand[lang];
     </div>
   </section>
 
+  <section id="instagram" class="frame social" aria-labelledby="instagram-title">
+    <div><h2 id="instagram-title">{lang === "de" ? "BAUSCHER auf Instagram" : "BAUSCHER on Instagram"}</h2>
+      <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">{lang === "de" ? "Mehr auf Instagram" : "More on Instagram"} ↗</a></div>
+    <FeedWall />
+  </section>
   <section id="kontakt" class="brand-contact" aria-labelledby="contact-title">
     <div class="frame contact-inner">
       <img src="/images/marke/restaurantservice.webp" width="830" height="1173" loading="lazy" alt={copy.contactAlt} />
@@ -109,13 +119,8 @@ const copy = brand[lang];
   .frame { width: min(100%, 1680px); margin-inline: auto; padding-inline: var(--inset); }
   h1, h2 { margin: 0; }
   p, figure { margin: 0; }
-  .hero { position: relative; isolation: isolate; color: #fff; background: #000; }
-  .hero-photo { position: absolute; z-index: -2; inset: 0 0 0 auto; width: 66%; height: 100%; object-fit: cover; object-position: 50% 49%; }
-  .hero::after { content: ""; z-index: -1; position: absolute; inset: 0; background: linear-gradient(90deg, #000 30%, rgb(0 0 0 / 95%) 35%, transparent 68%), linear-gradient(180deg, rgb(0 0 0 / 55%), transparent 26%); }
-  .hero-inner { display: grid; align-content: end; gap: clamp(16px, 1.55vw, 28px); padding-block: 108px clamp(28px, 3vw, 54px); }
-  .hero-inner p { margin-top: 18px; max-width: 33ch; font-size: var(--type-intro); line-height: 1.43; }
-  .story-link, .collection-link { display: inline-flex; align-items: center; gap: .65em; min-height: 44px; width: fit-content; font-size: .94rem; font-weight: 600; }
-  .story-link, .collection-link .link-label { text-decoration: underline; text-underline-offset: .3em; }
+  .collection-link { display: inline-flex; align-items: center; gap: .65em; min-height: 44px; width: fit-content; font-size: .94rem; font-weight: 600; }
+  .collection-link .link-label { text-decoration: underline; text-underline-offset: .3em; }
   .collection-link { margin-top: 18px; }
   .collection-link:is(:hover, :focus-visible) .link-label { text-decoration-thickness: 2px; }
   .history, .range { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 9%; padding-block: clamp(58px, 8vw, 140px); }
@@ -135,6 +140,13 @@ const copy = brand[lang];
   .range-photo { width: 86%; height: auto; }
   .range .chapter { padding-block: 2% 5%; }
 
+  .social { padding-bottom: clamp(48px, 6vw, 90px); }
+  .social > div:first-child { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: baseline; margin-bottom: 24px; }
+  .social a { text-decoration: underline; }
+  .production { padding-block: clamp(48px, 6vw, 90px) 0; }
+  .production div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 3vw, 48px); margin-top: 24px; }
+  .production img { aspect-ratio: 1.13; object-fit: cover; object-position: center 50%; }
+  @media (max-width: 550px) { .production div { grid-template-columns: 1fr; } }
   .quality, .decor { padding-block: clamp(54px, 7vw, 115px); }
   .quality, .decor-head, .decor-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8%; }
   .quality { align-items: center; }
@@ -165,10 +177,6 @@ const copy = brand[lang];
     .service-grid h3 { margin-bottom: 7px; }
     .decor-pair { gap: 32px; }
     .contact-inner img { aspect-ratio: 1.85; }
-    .hero-photo { width: 100%; object-position: center 42%; }
-    .hero::after { background: linear-gradient(180deg, rgb(0 0 0 / 70%), transparent 32%, rgb(0 0 0 / 83%) 67%, #000); }
-    .hero-inner { padding-block: 150px 19px; gap: 20px; }
-    .hero-inner p { max-width: 32ch; margin-top: 16px; }
     .history, .range, .kiln-copy { grid-template-columns: 1fr; gap: 25px; }
     .history .chapter, .range .chapter { padding: 0; }
     .range .chapter { grid-row: 1; }

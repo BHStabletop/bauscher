@@ -1,0 +1,36 @@
+---
+import { EXTERNAL_LINK_ATTRS } from "../consts";
+import { home } from "../data/home";
+import { frankfurt } from "../data/references";
+import { getLangFromUrl } from "../i18n/ui";
+import ReferenceQuote from "./ReferenceQuote.astro";
+const lang = getLangFromUrl(Astro.url);
+const copy = home[lang];
+const cases = [
+  { ...copy.references[0], logo: "schlossberg-thun", photo: "/images/startseite/schlossberg-thun-gastraum.webp", alt: copy.referenceAlt },
+  { ...copy.references[1], logo: "klinikum-niederrhein", photo: "/images/einsatzbereiche/airflow-tablett.webp", alt: lang === "de" ? "AIRFLOW-Geschirr auf einem Speisentablett." : "AIRFLOW tableware on a meal tray." },
+];
+const reports = lang === "de" ? "https://www.bhs-tabletop.com/de-de/bauscher/info/referenzen/" : "https://www.bhs-tabletop.com/en-en/bauscher/info/references/";
+---
+<header class="intro"><div><h1>{frankfurt[lang].title}</h1><p>{frankfurt[lang].intro}</p></div></header>
+<ReferenceQuote {lang} />
+<section class="cases" aria-label={lang === "de" ? "Weitere Referenzen" : "More references"}>
+  {cases.map(project => <article>
+    <img class="photo" src={project.photo} alt={project.alt} width="720" height="480" loading="lazy" />
+    <div><img class="logo" src={`/images/referenzen/${project.logo}.svg`} alt="" loading="lazy" width="160" height="80" />
+      <h2>{project.name}</h2><p>{project.text}</p></div>
+  </article>)}
+  <a href={reports} {...EXTERNAL_LINK_ATTRS}>{copy.referenceLink} <span aria-hidden="true">↗</span></a>
+</section>
+<style>
+  .intro { background: #101010; color: white; }
+  .intro div,.cases { max-width: 1680px; margin: auto; padding: clamp(36px, 4vw, 66px) var(--inset); }
+  h1,h2,p { margin: 0; }
+  p { max-width: 54ch; line-height: 1.5; margin-top: 14px; }
+  .cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 5%; border-top: 1px solid #d5d1c7; }
+  .photo { width: 100%; height: auto; aspect-ratio: 1.85; object-fit: cover; }
+  .logo { height: 64px; width: 150px; object-fit: contain; object-position: left; margin: 22px 0 16px; }
+  h2 { font-size: var(--type-product); }
+  a { width: fit-content; font-weight: 600; text-decoration: underline; text-underline-offset: .24em; }
+  @media (max-width: 670px) { .cases { grid-template-columns: 1fr; } }
+</style>

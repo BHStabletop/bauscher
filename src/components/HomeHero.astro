@@ -1,4 +1,5 @@
 ---
+import { EXTERNAL_LINK_ATTRS } from "../consts";
 import AssortmentHero from "./AssortmentHero.astro";
 import { home } from "../data/home";
 import { getLocalizedPath, type Lang } from "../i18n/ui";
@@ -7,14 +8,14 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const copy = home[lang];
 ---
-<AssortmentHero home title="YOUR TRUSTED PARTNER" intro={copy.heroIntro}
+<AssortmentHero home title="your trusted partner" intro={copy.heroIntro}
   image="/images/startseite/service.webp"
   srcset="/images/startseite/service-klein.webp 800w, /images/startseite/service.webp 1600w"
   width={1600} height={1133} alt={copy.serviceAlt}>
-  <Fragment slot="heading">YOUR TRUSTED<br /> PARTNER</Fragment>
   <div class="hero-actions">
     <a class="action-primary" href={getLocalizedPath("/kollektionen/", lang)}>{copy.heroCollections}</a>
-    <a class="action-secondary" href="#kontakt">{copy.heroConsultation}</a>
+    <a class="action-secondary" href={copy.contactHref} {...EXTERNAL_LINK_ATTRS}>{copy.heroConsultation}</a>
+    <a class="catalogue" href={copy.catalogueHref} {...EXTERNAL_LINK_ATTRS}>{copy.heroCatalogue} <span aria-hidden="true">↗</span></a>
   </div>
 </AssortmentHero>
 
@@ -31,6 +32,7 @@ const copy = home[lang];
     font-weight: 600;
     text-decoration: none;
   }
+  .hero-actions .catalogue { border-color: transparent; padding-inline: 5px; gap: .4em; text-decoration: underline; text-underline-offset: .25em; }
   .action-primary { background: #fff; color: #000; }
   .action-secondary { background: transparent; color: #fff; }
   .action-primary:hover { background: #e8e8e8; }

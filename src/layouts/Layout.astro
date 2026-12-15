@@ -9,7 +9,7 @@ import { getLangFromUrl, getLocalizedPath, useTranslations } from "../i18n/ui";
 import { GTM_ID } from "../consts";
 
 interface Props {
-  page?: "home" | "brand" | "collections" | "decors";
+  page?: "home" | "brand" | "collections" | "decors" | "references";
   title?: string;
   description?: string;
 }
@@ -97,7 +97,7 @@ const contactHref = page === "brand" ? "#kontakt" : getLocalizedPath("/#kontakt"
   <body class:list={["font-sans antialiased", { "catalog-edition": catalog }]}>
     {/* GTM noscript fallback - will only work if user has given consent */}
 
-    {catalog ? <CatalogHeader {contactHref} /> : <Header />}
+    {catalog ? <CatalogHeader {contactHref} overlay={page === "home"} /> : <Header />}
     <main>
       <slot />
     </main>

@@ -1,5 +1,6 @@
 ---
 import { EXTERNAL_LINK_ATTRS } from "../consts";
+import NobleChina from "./NobleChina.astro";
 import AssortmentGrid from "./AssortmentGrid.astro";
 import AssortmentHero from "./AssortmentHero.astro";
 import { groups, furtherRanges, overview } from "../data/overview";
@@ -26,14 +27,23 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
     {groups.map(group => (
       <section id={group.id} class="range-section" aria-labelledby={`${group.id}-title`}>
         <div class="section-head">
-          <h2 id={`${group.id}-title`}>{group.title[lang]}</h2>
+          <div>
+            {group.id === "purity-familie" && <NobleChina />}
+            {group.id === "modern-geradlinig" && <span id="tischkollektionen"></span>}
+            <h2 id={`${group.id}-title`}>{group.title[lang]}</h2>
+          </div>
           <p>{group.intro[lang]}</p>
         </div>
         <AssortmentGrid items={group.ranges.map(range => ({
-          id: range.id, name: range.name, href: shop + (range.shop ?? range.id) + "/",
+          material: range.id === "accessoires", id: range.id, name: range.name, href: shop + (range.shop ?? range.id) + "/",
           image: range.image ?? `/images/kollektionen/${range.id}.webp`,
           alt: range.alt[lang], description: range.description[lang],
         }))} compact={group.id === "buffet-service"} />
+        {group.detail && <details class="design-note">
+          <summary>{group.detail.title[lang]}</summary>
+          <div><img src={group.detail.image} alt={group.detail.alt[lang]} loading="lazy" width="360" height="270" />
+            <p>{group.detail.text[lang]}</p></div>
+        </details>}
       </section>
     ))}
 
@@ -57,6 +67,12 @@ const shop = `https://www.bhs-tabletop.com/${lang === "de" ? "de-de" : "en-en"}/
   .contents a { font-size: .9rem; }
   .range-section, .further { padding-block: clamp(48px, 5.2vw, 88px); border-bottom: 1px solid #c8c4b8; }
   .section-head { display: grid; grid-template-columns: 1.12fr .88fr; gap: 8%; align-items: end; margin-bottom: clamp(24px, 2.8vw, 46px); }
+  .section-head :global(img) { margin-bottom: 14px; }
+  .design-note { border-block: 1px solid #d5d1c7; margin-top: 30px; }
+  .design-note summary { width: fit-content; padding: 14px 0; font-weight: 600; cursor: pointer; }
+  .design-note div { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 4px 0 20px; }
+  .design-note img { width: min(250px, 100%); height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .design-note p { max-width: 46ch; line-height: 1.5; }
   .section-head p { line-height: 1.5; }
   .section-head p { max-width: 44ch; font-size: var(--type-body); }
   .further { display: grid; grid-template-columns: .9fr 1.1fr; gap: 8%; }

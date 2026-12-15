@@ -1,7 +1,10 @@
 ---
 import { EXTERNAL_LINK_ATTRS } from "../consts";
 
+import NobleChina from "./NobleChina.astro";
+
 interface Item {
+  material?: boolean;
   id: string;
   name: string;
   href: string;
@@ -20,11 +23,13 @@ const { items, compact = false } = Astro.props;
         <h3 id={`${item.id}-title`}><span class="link-label">{item.name}</span><span aria-hidden="true">↗</span></h3>
       </a>
       <p>{item.description}</p>
+      {item.material && <div class="material-mark"><NobleChina /></div>}
     </article>
   ))}
 </div>
 
 <style>
+  .material-mark { margin-top: 12px; }
   .ranges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 3.2vw, 55px) clamp(18px, 2.4vw, 38px); }
   .range { scroll-margin-block-start: 18px; }
   .range-top { display: block; text-decoration: none; }

@@ -11,12 +11,12 @@ interface Props {
 }
 const { title, home = false, intro, image, srcset, width, height, alt } = Astro.props;
 ---
-<header class:list={["hero", { "home-hero": home }]}>
-  <img class="hero-photo" src={image} {srcset} sizes={srcset ? "(max-width: 670px) 100vw, 66vw" : undefined} {width} {height} {alt} fetchpriority="high" />
+<header class:list={["hero", { "home-hero": home, "split-hero": !home }]}>
+  <img class="hero-photo" src={image} {srcset} sizes={srcset ? (home ? "(max-width: 670px) 100vw, 66vw" : "(max-width: 670px) 100vw, 54vw") : undefined} {width} {height} {alt} fetchpriority="high" />
   <div class="frame hero-inner catalog-hero-frame">
     <div>
       <h1 lang={home ? "en" : undefined}><slot name="heading">{title}</slot></h1>
-      {home && <span class="heritage" lang="en">SINCE 1881</span>}
+      {home && <span class="heritage" lang="en">since 1881</span>}
       <p class="lead">{intro}</p>
     </div>
     {Astro.slots.has("default") && <div class="hero-links"><slot /></div>}
@@ -30,6 +30,7 @@ const { title, home = false, intro, image, srcset, width, height, alt } = Astro.
   .hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #000 34%, rgb(0 0 0 / 90%) 40%, transparent 68%), linear-gradient(180deg, rgb(0 0 0 / 69%), rgb(0 0 0 / 47%) 13%, transparent 29%, transparent 73%, rgb(0 0 0 / 66%)); }
   /* Keep the intro at the same height on pages with and without hero links. */
   .hero-inner { display: grid; grid-template-rows: auto minmax(44px, auto); align-content: end; gap: clamp(44px, 5vw, 80px); padding-block: 145px clamp(28px, 3vw, 54px); }
+  .home-hero h1 { max-width: 12ch; font-size: clamp(2.7rem, 5vw, 5.2rem); }
   .home-hero .hero-inner { align-content: center; row-gap: clamp(18px, 2vw, 28px); }
   .home-hero .hero-photo { object-position: 54% 62%; }
   .heritage { display: block; margin-top: 7px; font-size: .79rem; letter-spacing: .09em; }
@@ -43,5 +44,17 @@ const { title, home = false, intro, image, srcset, width, height, alt } = Astro.
     .home-hero::after { background: linear-gradient(180deg, rgb(0 0 0 / 52%), rgb(0 0 0 / 46%) 36%, rgb(0 0 0 / 82%) 68%, #000); }
     .hero-inner { padding-block: 130px 19px; gap: 18px; }
     .lead { max-width: 33ch; margin-top: 16px; }
+  }
+
+  .split-hero { display: grid; grid-template-columns: 46% 54%; align-items: stretch; }
+  .split-hero::after { content: none; }
+  .split-hero .hero-photo { position: static; grid-area: 1 / 2; z-index: auto; width: 100%; min-height: 0; height: 100%; max-height: clamp(410px, 38vw, 650px); }
+  .split-hero .hero-inner { grid-area: 1 / 1; align-content: center; grid-template-rows: auto; min-height: clamp(410px, 38vw, 650px); padding: clamp(32px, 4vw, 64px) clamp(24px, 3vw, 54px) clamp(32px, 4vw, 64px) max(var(--inset), calc((100vw - 1680px) / 2 + var(--inset))); }
+  .split-hero h1 { font-size: clamp(2.25rem, 4.2vw, 5rem); overflow-wrap: break-word; }
+  .split-hero .hero-links { flex-wrap: wrap; justify-content: flex-start; gap: 8px 26px; }
+  @media (max-width: 670px) {
+    .split-hero { display: flex; flex-direction: column; }
+    .split-hero .hero-photo { height: clamp(195px, 50vw, 310px); }
+    .split-hero .hero-inner { min-height: auto; padding: 28px var(--inset); gap: 14px; }
   }
 </style>
