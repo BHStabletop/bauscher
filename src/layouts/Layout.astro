@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import SeoMeta from "../components/SeoMeta.astro";
 import CookieBanner from "../components/CookieBanner.astro";
 import Header from "../components/Header.astro";
 import CatalogHeader from "../components/CatalogHeader.astro";
@@ -29,12 +30,14 @@ const contactHref = page === "brand" ? "#kontakt" : getLocalizedPath("/#kontakt"
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/png" href={catalog ? "/images/startseite/marke.png" : "/favicon.png"} />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=2" />
     <meta name="robots" content="noindex" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <SeoMeta {title} {description} {lang} siteName="BAUSCHER" />
 
 
     {
