@@ -1,5 +1,4 @@
 ---
-import { GTM_ID } from "../consts";
 import { getLangFromUrl, useTranslations, getLocalizedPath } from "../i18n/ui";
 
 const lang = getLangFromUrl(Astro.url);
@@ -12,7 +11,6 @@ const privacyPath = getLocalizedPath("/datenschutz", lang);
     <div class="pg-cookie__text">
       <p class="pg-cookie__title">{t("cookie.title")}</p>
       <p>
-        {GTM_ID && t("cookie.analytics") + " "}
         {t("cookie.text")}{" "}
         <a href={privacyPath}>{t("cookie.privacyLink")}</a>.
       </p>
