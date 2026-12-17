@@ -54,8 +54,8 @@ export const featuredDecors = [
       en: "A subtle sheen gives the satin-matt surface the look of stone. Plates and platters in BLACK, GRAY and BEIGE can be set tone on tone.",
     },
     alt: {
-      de: "Dunkle und sandfarbene Teller und Platten auf einer Steinfläche.",
-      en: "Dark and sand-coloured plates and platters on a stone surface.",
+      de: "Gestapelte dunkle Teller mit gesprenkelter Steinoptik neben roten Kräuterblättern.",
+      en: "Stacked dark plates with a speckled stone look beside red herb leaves.",
     },
   },
   {
@@ -65,8 +65,8 @@ export const featuredDecors = [
       en: "Brushstrokes and speckles give the coupe shapes a hand-painted look. Colours range from vivid LAGOON to earthy SAND.",
     },
     alt: {
-      de: "Bunte Coupgeschirre mit gesprenkelten Rändern auf dunklem Holz.",
-      en: "Coloured coupe plates with speckled rims on dark wood.",
+      de: "Gestapelte Schalen und Teller in Blau, Türkis und Erdtönen mit gesprenkelten Rändern.",
+      en: "Stacked bowls and plates in blue, turquoise and earthy tones with speckled rims.",
     },
   },
   {
@@ -76,8 +76,8 @@ export const featuredDecors = [
       en: "A stylised floral pattern in warm tones runs along the edges of MARIE CHRISTINE, tying together the pot, cups and plates on a coffee table.",
     },
     alt: {
-      de: "Helle Kaffeekanne, Tassen und ein gedeckter Teller mit schmalem Dekorrand.",
-      en: "Pale coffee pot, cups and a plated dish with narrow decorative borders.",
+      de: "Teetasse und Dessertteller mit rotem Blütenrand, darauf ein Windbeutel.",
+      en: "A teacup and dessert plate with a red floral border, holding a cream puff.",
     },
   },
   {
@@ -87,8 +87,8 @@ export const featuredDecors = [
       en: "Blue flowers follow the scalloped edge of MARIE CHRISTINE, appearing on plates as well as cups and saucers.",
     },
     alt: {
-      de: "Weiße Teller mit blauem Blütenrand, von oben fotografiert.",
-      en: "White plates with blue floral borders seen from above.",
+      de: "Teller mit blauem Blütenrand und gewelltem Rand, darauf Törtchen mit Heidelbeeren.",
+      en: "A scalloped plate with a blue floral border holding tartlets topped with blueberries.",
     },
   },
   {
@@ -109,8 +109,8 @@ export const featuredDecors = [
       en: "Small illustrations run across plates and bowls, giving younger guests something to discover with each bite.",
     },
     alt: {
-      de: "Kinderteller mit kleinen bunten Motiven und einer Gabel daneben.",
-      en: "A children’s plate with small colourful motifs and a fork beside it.",
+      de: "Kinderteller mit Fuchsmotiv und Waldillustrationen, darauf Frikadellen.",
+      en: "A children’s plate with a fox and woodland illustrations, holding meatballs.",
     },
   },
 ];
